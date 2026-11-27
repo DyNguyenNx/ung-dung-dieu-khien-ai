@@ -3,17 +3,19 @@
 // của chính mình; Admin thấy tất cả (+ số tài khoản đang chờ duyệt).
 // Yêu cầu 31: Admin thấy thêm projectStats (thống kê theo dự án, 2 nguồn:
 // nhiệm vụ trong app + số liệu Luna đẩy từ Muse). Nhân viên KHÔNG có mục này.
-import { json, FEATURE_KEYS, FEATURES, requireAuth } from '../_lib/auth.js';
+import { json, FEATURE_KEYS, FEATURES, optionalAuth } from '../_lib/auth.js';
 import { publicProjects, matchProjectSlug, UNASSIGNED, PROJECT_SLUGS, TASK_STATUS_KEYS } from '../_lib/projects.js';
 
 export async function onRequestGet(context) {
-  const { user, response } = await requireAuth(context.env, context.request);
-  if (response) return response;
+  // Chế độ link (không session): văn phòng chung xem số toàn đội như admin,
+  // nhưng KHÔNG có mục chỉ admin (pendingCount, projectStats) — QA 27/11.
+  const { user } = await optionalAuth(context.env, context.request);
   const db = context.env.DB;
+  const isAdmin = !!(user && user.role === 'admin');
   // Yêu cầu 38 (bổ sung): Chăm sóc page CHỈ Admin — số liệu Dashboard của nhân
   // viên không đếm nhiệm vụ page (kể cả page cũ của chính mình).
-  const scope = user.role === 'admin' ? '' : 'AND t.user_id = ? AND t.feature != ?';
-  const args = user.role === 'admin' ? [] : [user.id, 'page'];
+  const scope = isAdmin || !user ? '' : 'AND t.user_id = ? AND t.feature != ?';
+  const args = isAdmin || !user ? [] : [user.id, 'page'];
   const count = async (sql, a = []) => (await db.prepare(sql).bind(...a).first()).n;
   const today = await count(
     `SELECT COUNT(*) AS n FROM tasks t WHERE strftime('%Y-%m-%d', t.created_at, '+7 hours') = strftime('%Y-%m-%d', 'now', '+7 hours') ${scope}`,
@@ -55,7 +57,7 @@ export async function onRequestGet(context) {
     if (byStatus[r.status] !== undefined) byStatus[r.status] = r.n;
   }
   const out = { ok: true, today, total, running, done, errors, byFeature, recent, byStatus };
-  if (user.role === 'admin') {
+  if (isAdmin) {
     out.pendingCount = await count(`SELECT COUNT(*) AS n FROM users WHERE status = 'pending'`);
     // ---------- Yêu cầu 31: thống kê theo dự án (CHỈ admin) ----------
     // Nguồn 2 — số liệu Luna đẩy từ Muse (bảng project_stats).

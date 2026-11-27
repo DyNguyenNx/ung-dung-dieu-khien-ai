@@ -382,6 +382,7 @@
         border-radius:999px; padding:0 18px; height:44px;
         display:inline-flex; align-items:center; gap:8px;
       }
+      .btn-ghost[hidden]{ display:none; }
       .btn-ghost:hover{ border-color:var(--accent); color:var(--navy); }
 
       /* Luồng xử lý */
@@ -438,6 +439,7 @@
       /* Form giao việc mới */
       .screen > .cols-ai{ margin-top:16px; }
       .assign-form{ display:grid; grid-template-columns:1fr 1fr; gap:14px 16px; }
+      .assign-form[hidden]{ display:none; }
       .field{ display:flex; flex-direction:column; gap:6px; min-width:0; position:relative; }
       .field[hidden]{ display:none; }
       .field.full{ grid-column:1 / -1; }
@@ -454,6 +456,7 @@
         border-color:var(--accent); background:var(--card);
       }
       .form-foot{ grid-column:1 / -1; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+      .form-foot[hidden]{ display:none; }
       /* Kích thước tự nhập — 2 ô Rộng × Cao trong form Thiết kế hình ảnh */
       .size-custom{ display:flex; align-items:center; gap:8px; }
       .size-custom input{ flex:1; min-width:0; }
@@ -1275,10 +1278,12 @@
         .tabbar{
           display:flex; position:fixed; left:6px; right:6px; bottom:12px; z-index:60;
           background:var(--card); border-radius:999px; box-shadow:var(--shadow);
-          padding:5px 4px; justify-content:space-between; gap:2px;
+          padding:5px 4px; gap:2px;
+          overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;
         }
+        .tabbar::-webkit-scrollbar{ display:none; }
         .tab-btn{
-          flex:1; border:0; background:transparent; border-radius:999px;
+          flex:0 0 auto; min-width:48px; padding:0 8px; border:0; background:transparent; border-radius:999px;
           color:var(--muted); min-height:52px;
           display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
           font-size:10.5px; font-weight:600; font-family:inherit;
@@ -1640,6 +1645,98 @@
       .rt-edit textarea:focus{ outline:3px solid var(--accent); outline-offset:1px; border-color:var(--accent); background:var(--card); }
       .rt-edit-foot{ display:flex; gap:10px; margin-top:11px; flex-wrap:wrap; }
       @media (max-width:720px){ .rt-actions{ margin-left:0; } .rt-frame{ min-height:52dvh; } }
+
+      /* ===== [luong-giao-viec 27/11] MÀN MỚI: link entry, brief video, dự án, skill, PIN, chi tiết nhiệm vụ ===== */
+      .link-entry{ position:fixed; inset:0; z-index:260; background:var(--bg); display:flex; align-items:flex-start; justify-content:center; padding:48px 16px 32px; overflow:auto; }
+      .link-entry[hidden]{ display:none; }
+      .link-entry-card{ width:min(480px, 100%); background:var(--card); border-radius:20px; box-shadow:var(--shadow); padding:28px 24px; text-align:center; }
+      .link-entry-card .auth-form{ text-align:left; margin-top:16px; }
+      .link-entry-status{ border-radius:12px; padding:12px 14px; font-size:14px; margin-top:12px; text-align:left; }
+      .link-entry-status.err{ background:var(--red-soft); color:var(--red); border:1.5px solid #f0c4bf; }
+      .link-entry-status.ok{ background:var(--green-soft); color:var(--green); border:1.5px solid #bfe3d0; }
+      .req{ color:var(--red); }
+      .req-optional{ color:var(--muted); font-weight:400; }
+      .video-brief{ grid-column:1 / -1; background:var(--bg-brief); border:1.5px solid var(--border-soft); border-radius:16px; padding:16px; display:grid; grid-template-columns:1fr 1fr; gap:14px 16px; }
+      .video-brief[hidden]{ display:none; }
+      .video-brief .vb-head{ grid-column:1 / -1; }
+      .video-brief .vb-head h3{ margin:0 0 6px; font-size:17px; color:var(--ink); }
+      .vb-sec{ grid-column:1 / -1; display:flex; align-items:center; gap:10px; margin-top:6px; }
+      .vb-sec[hidden]{ display:none; }
+      .vb-sec h4{ margin:0; font-size:15.5px; color:var(--ink); }
+      .vb-num{ width:28px; height:28px; flex:none; border-radius:50%; background:var(--navy); color:#fff; display:grid; place-items:center; font-size:14px; font-weight:700; }
+      .vb-switch, .vb-check{ display:flex; gap:10px; align-items:flex-start; font-weight:500; color:var(--ink); cursor:pointer; line-height:1.5; }
+      .vb-switch input, .vb-check input{ width:22px; height:22px; flex:none; margin-top:1px; accent-color:var(--accent); }
+      .vb-error{ color:var(--red); font-weight:600; }
+      .vb-timeline, .vb-scenes{ display:grid; gap:10px; }
+      .vb-tl-row, .vb-sc-row{ display:grid; grid-template-columns:64px 64px 1fr auto; gap:8px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px; }
+      .vb-tl-row input, .vb-sc-row input, .vb-sc-row textarea{ width:100%; min-height:44px; font-family:inherit; font-size:14px; color:var(--ink); background:var(--stage); border:1.5px solid var(--line); border-radius:10px; padding:8px 10px; }
+      .vb-sc-row{ grid-template-columns:1fr auto; }
+      .vb-sc-body{ display:grid; gap:8px; }
+      .vb-sc-body textarea{ min-height:64px; resize:vertical; }
+      .vb-sc-meta{ font-size:13px; color:var(--muted); }
+      .vb-sc-meta b{ color:var(--ink); }
+      .quota-row{ display:grid; grid-template-columns:1fr auto; gap:6px 12px; align-items:center; padding:12px 4px; border-top:1px solid var(--line); }
+      .quota-row:first-child{ border-top:0; }
+      .quota-row .q-name{ font-weight:700; color:var(--ink); }
+      .quota-row .q-nums{ font-size:14px; color:var(--muted); text-align:right; }
+      .quota-row .q-nums b{ color:var(--ink); font-size:16px; }
+      .quota-row .bar{ grid-column:1 / -1; height:8px; background:var(--line); border-radius:99px; overflow:hidden; }
+      .quota-row .bar i{ display:block; height:100%; background:var(--accent); }
+      .quota-row .bar i.out{ background:var(--red); }
+      .pj-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:14px; }
+      .pj-card{ background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:16px; display:grid; gap:8px; align-content:start; cursor:pointer; text-align:left; font-family:inherit; }
+      .pj-card:hover{ border-color:var(--accent); }
+      .pj-card h3{ margin:0; font-size:17px; color:var(--ink); }
+      .pj-card p{ margin:0; font-size:14px; color:var(--muted); }
+      .pj-counts{ display:flex; flex-wrap:wrap; gap:6px; }
+      .pj-counts span{ background:var(--accent-soft); color:var(--navy); border-radius:99px; padding:4px 10px; font-size:12.5px; font-weight:600; }
+      .pj-status{ font-size:12.5px; font-weight:700; color:var(--green); }
+      .pd-meta{ display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 12px; }
+      .pd-meta span{ background:var(--bg-soft); border:1px solid var(--line); border-radius:99px; padding:5px 12px; font-size:13px; color:var(--ink); }
+      .pd-tabs{ display:flex; gap:6px; flex-wrap:wrap; border-bottom:2px solid var(--line); padding-bottom:0; margin:12px 0 16px; }
+      .pd-tabs .tab-btn{ border:0; background:transparent; border-radius:12px 12px 0 0; color:var(--muted); min-height:44px; padding:10px 14px; font-size:14px; font-weight:700; font-family:inherit; cursor:pointer; }
+      .pd-tabs .tab-btn.active{ background:var(--navy); color:#fff; }
+      .pd-pane[hidden]{ display:none; }
+      .kv-card{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:10px; }
+      .kv-card h4{ margin:0 0 4px; font-size:15.5px; color:var(--ink); }
+      .kv-card p{ margin:0 0 8px; font-size:13.5px; color:var(--muted); }
+      .kv-card .form-foot{ margin-top:8px; }
+      .skill-card{ background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:16px; margin-bottom:12px; }
+      .skill-card h3{ margin:0 0 4px; font-size:17px; color:var(--ink); }
+      .skill-card h3 .skill-type{ background:var(--navy); color:#fff; border-radius:8px; padding:2px 8px; font-size:12.5px; margin-right:6px; }
+      .skill-card p{ margin:0 0 8px; font-size:14px; color:var(--muted); }
+      .skill-card ol{ margin:0 0 8px; padding-left:20px; font-size:14px; color:var(--body); }
+      .skill-card .skill-src{ font-size:13px; color:var(--muted); }
+      .skill-card .skill-src a{ color:var(--blue); font-weight:700; word-break:break-all; }
+      .skill-tag-draft{ background:var(--amber-soft); color:var(--amber); border-radius:99px; padding:3px 10px; font-size:12.5px; font-weight:700; }
+      .td-prompt{ background:var(--bg-brief); border:1.5px solid var(--border-soft); border-radius:14px; padding:14px 16px; font-size:15px; color:var(--ink); white-space:pre-wrap; word-break:break-word; }
+      .td-editor{ background:var(--bg-brief); border:1.5px solid var(--border-soft); border-radius:16px; padding:16px; margin:12px 0; display:grid; grid-template-columns:1fr 1fr; gap:14px 16px; }
+      .td-editor[hidden]{ display:none; }
+      .td-editor h3{ grid-column:1 / -1; margin:0; }
+      .td-editor .field.full, .td-editor .form-foot, .td-editor p{ grid-column:1 / -1; }
+      .review-table{ width:100%; border-collapse:collapse; margin:8px 0; }
+      .review-table th, .review-table td{ border:1px solid var(--line); padding:10px 12px; text-align:left; font-size:14px; }
+      .review-table th{ background:var(--bg-soft); color:var(--ink); }
+      .review-table td .rv-pass{ font-weight:700; color:var(--green); }
+      .review-table td .rv-fail{ font-weight:700; color:var(--red); }
+      .review-table select{ min-height:44px; font-family:inherit; font-size:14px; border:1.5px solid var(--line); border-radius:10px; padding:8px 10px; background:var(--card); color:var(--ink); }
+      .rounds-note{ font-weight:700; color:var(--ink); }
+      .rounds-note.over{ color:var(--red); }
+      .vault-row{ display:grid; grid-template-columns:1fr auto; gap:4px 12px; padding:12px 4px; border-top:1px solid var(--line); }
+      .vault-row:first-child{ border-top:0; }
+      .vault-row .v-name{ font-weight:700; color:var(--ink); }
+      .vault-row .v-val{ font-size:14px; color:var(--muted); word-break:break-all; }
+      .vault-row .v-val.masked{ letter-spacing:2px; }
+      @media (max-width:720px){
+        .video-brief{ grid-template-columns:1fr; padding:12px; }
+        .vb-tl-row{ grid-template-columns:1fr 1fr; }
+        .vb-tl-row input:nth-child(3){ grid-column:1 / -1; }
+        .td-editor{ grid-template-columns:1fr; }
+        .btn-run, .btn-ghost{ min-height:44px; }
+        .video-brief select, .video-brief input, .video-brief textarea{ min-height:44px; }
+        .assign-form .form-foot{ position:sticky; bottom:0; background:var(--card); padding:12px 0 4px; z-index:5; }
+        .review-table th:nth-child(3), .review-table td:nth-child(3){ display:none; }
+      }
     </style>
   </head>
   <body>
@@ -1849,6 +1946,30 @@
       </div>
     </div>
 
+    <!-- ============ [luong-giao-viec 27/11] VÀO VĂN PHÒNG BẰNG LINK ============
+         Màn cửa vào mới theo Word v3 đã chốt: ai có link đều vào thẳng văn phòng,
+         không đăng ký / đăng nhập / chờ duyệt. Màn đăng nhập cũ (authWrap) giữ
+         nguyên code nhưng không còn chặn cửa vào nữa. -->
+    <div class="link-entry" id="linkEntry" hidden>
+      <div class="link-entry-card">
+        <div class="auth-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+        </div>
+        <h1 class="auth-name">Vào văn phòng bằng link</h1>
+        <p class="auth-sub">Mở link là vào — không đăng ký, không đăng nhập, không chờ duyệt. Tên hiển thị lấy theo tên của Muse nhân viên.</p>
+        <div class="link-entry-status" id="linkEntryStatus" hidden></div>
+        <form class="auth-form" id="linkEntryForm" novalidate>
+          <div class="field">
+            <label for="linkDisplayName">Tên hiển thị của bạn</label>
+            <input id="linkDisplayName" type="text" placeholder="vd: Vũ Phan" autocomplete="name" />
+            <p class="hint" style="margin:6px 0 0;">Tên này gắn lên mọi nhiệm vụ bạn nhận — lấy theo tên Muse của bạn, sửa được bất cứ lúc nào.</p>
+          </div>
+          <button class="btn-run" type="submit" id="linkEntryBtn" style="width:100%; justify-content:center; height:48px; font-size:15px;">Vào văn phòng</button>
+        </form>
+        <p class="auth-alt">Mật khẩu web khách, key API và kết nối GSC/Canva không nằm ở khu vực chung — chỉ Admin mở được bằng mã PIN ở mục “Phòng riêng”.</p>
+      </div>
+    </div>
+
     <div class="app">
 
       <!-- ============ SIDEBAR VIÊN THUỐC ============ -->
@@ -1888,6 +2009,22 @@
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <span class="tip-badge" aria-hidden="true" hidden></span>
           <span class="tip">Quản lý tài khoản</span>
+        </button>
+        <button class="rail-btn" type="button" data-go="projects" aria-label="Quản lý dự án">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span class="tip">Quản lý dự án</span>
+        </button>
+        <button class="rail-btn" type="button" data-go="skills" aria-label="Bộ skill mẫu">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="tip">Bộ skill mẫu</span>
+        </button>
+        <button class="rail-btn" type="button" data-go="autojob" aria-label="Cài đặt tự nhận việc">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span class="tip">Cài đặt tự nhận việc</span>
+        </button>
+        <button class="rail-btn" type="button" data-go="admin-room" aria-label="Phòng riêng của Admin">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span class="tip">Phòng riêng của Admin</span>
         </button>
         <div class="spacer"></div>
         <div class="avatar" id="railAvatar" title="Tài khoản của anh Dy">Dy</div>
@@ -1979,6 +2116,13 @@
                 <div class="stat-label">Lỗi cần xử lý</div>
                 <div class="stat-note">2 ở web, 1 ở kênh video</div>
               </div>
+            </div>
+
+            <div class="card" id="videoQuotaCard" style="margin-top:16px;">
+              <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9.2 5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg>Hạn mức video theo từng nhân viên <span class="count-chip" id="videoQuotaWeek"></span></h2>
+              <p class="hint">Hạn mức tính <b>theo video</b> — video dài 5 cảnh vẫn tính 1 lượt. 10 lượt video/tuần cho 1 nhân viên; hết lượt thì nút giao việc ở màn Xây dựng kênh bị khóa.</p>
+              <div id="videoQuotaList"><p class="hint">Đang tải hạn mức…</p></div>
+              <p class="hint" id="videoQuotaReused" hidden></p>
             </div>
 
             <div class="card dash-detail" id="dashPanel" hidden>
@@ -2808,6 +2952,146 @@
                     <option>Trên 15 phút</option>
                   </select>
                 </div>
+                <div class="field">
+                  <label for="vb-kind">Loại nhiệm vụ</label>
+                  <select id="vb-kind">
+                    <option value="video" selected>Dựng video — hiện bảng brief 6 mục bên dưới</option>
+                    <option value="other">Việc kênh khác — chỉ dùng form thường bên trên</option>
+                  </select>
+                </div>
+
+                <!-- ===== [luong-giao-viec 27/11] BẢNG BRIEF DỰNG VIDEO — 6 TIÊU CHÍ (MÀN 11) ===== -->
+                <div class="video-brief" id="videoBrief">
+                  <div class="vb-head">
+                    <h3>Bảng brief dựng video — đủ 6 tiêu chí để giao cho AI khác làm được</h3>
+                    <p class="hint">Video ngắn ≤ 60 giây = 1 prompt hiện hành cho cả video. Video dài &gt; 60 giây = chia cảnh, mỗi cảnh 1 nhiệm vụ con riêng. Hạn mức tính <b>theo video</b> (video 5 cảnh vẫn tính 1 lượt).</p>
+                    <p class="hint" id="vb-quota-line">Đang tải số lượt video tuần này…</p>
+                  </div>
+                  <div class="field">
+                    <label for="vb-project">Dự án <span class="req">*</span></label>
+                    <select id="vb-project"><option value="">— Chọn dự án —</option></select>
+                    <p class="hint" style="margin:6px 0 0;">Kho hồ sơ nhân vật, kho cảnh/B-roll và kho dữ liệu lấy theo đúng dự án này — tránh gắn nhầm nhân vật/cảnh/giọng giữa các dự án.</p>
+                  </div>
+                  <div class="field">
+                    <label for="vb-assignee">Người nhận — tên hiển thị <span class="req">*</span></label>
+                    <input id="vb-assignee" type="text" placeholder="vd: Vũ Phan" />
+                  </div>
+                  <div class="field">
+                    <label for="vb-due">Hạn hoàn thành (giờ Việt Nam)</label>
+                    <input id="vb-due" type="datetime-local" />
+                  </div>
+                  <div class="field">
+                    <label for="vb-skill">Skill mẫu <span class="req-optional">(chọn để nạp khung kịch bản + mốc thời gian gợi ý)</span></label>
+                    <select id="vb-skill"><option value="">— Không dùng skill mẫu —</option></select>
+                    <p class="hint" style="margin:6px 0 0;">Skill mẫu tham khảo GitHub và nguồn uy tín, viết lại theo 6 tiêu chí — xem chi tiết ở màn “Bộ skill mẫu”.</p>
+                  </div>
+
+                  <div class="vb-sec"><span class="vb-num">1</span><h4>Phong cách &amp; Máy quay</h4></div>
+                  <div class="field">
+                    <label for="vb-style">Phong cách</label>
+                    <select id="vb-style">
+                      <option>Phim tài liệu lịch sử</option>
+                      <option>Giới thiệu phần mềm Piano</option>
+                      <option>Giới thiệu sản phẩm</option>
+                      <option>Kể chuyện rùng rợn</option>
+                      <option>Motion graphics</option>
+                      <option>Quay thật (live-action)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="vb-camera">Máy quay</label>
+                    <select id="vb-camera">
+                      <option>Quay cố định (static)</option>
+                      <option>Quay lia chậm (slow pan)</option>
+                      <option>Quay theo dõi (tracking)</option>
+                      <option>Góc rộng toàn cảnh</option>
+                      <option>Cận cảnh (close-up)</option>
+                      <option>Flycam từ trên cao</option>
+                    </select>
+                  </div>
+
+                  <div class="vb-sec"><span class="vb-num">2</span><h4>Prompt — prompt hiện hành duy nhất của video này</h4></div>
+                  <div class="field full">
+                    <label for="vb-prompt">Prompt <span class="req">*</span></label>
+                    <textarea id="vb-prompt" rows="4" placeholder="vd: Video giới thiệu phần mềm Piano 30 giây, dọc 720×1280, không nhạc, motion graphics theo kịch bản — Cô Ngọc Minh hướng dẫn từng bước, giọng đọc ấm, chữ lớn rõ ràng, không lỗi chính tả."></textarea>
+                    <p class="hint" style="margin:6px 0 0;">1 video chỉ có 1 prompt hiện hành. Luna sửa prompt thì bản mới thay thế bản cũ (bản cũ chỉ giữ trong lịch sử để đối chiếu).</p>
+                  </div>
+
+                  <div class="vb-sec"><span class="vb-num">3</span><h4>Ảnh tham chiếu 360°</h4></div>
+                  <div class="field">
+                    <label for="vb-ref-front">Mặt trước</label>
+                    <input id="vb-ref-front" type="file" accept="image/*" />
+                  </div>
+                  <div class="field">
+                    <label for="vb-ref-side">Góc nghiêng 45°</label>
+                    <input id="vb-ref-side" type="file" accept="image/*" />
+                  </div>
+                  <div class="field">
+                    <label for="vb-ref-full">Toàn thân</label>
+                    <input id="vb-ref-full" type="file" accept="image/*" />
+                  </div>
+
+                  <div class="vb-sec"><span class="vb-num">4</span><h4>Giữ nguyên &amp; đồng bộ nhân vật</h4></div>
+                  <div class="field">
+                    <label class="vb-switch"><input id="vb-keep-char" type="checkbox" checked /> <span>Giữ nhân vật đồng bộ xuyên suốt mọi cảnh — khuôn mặt, kiểu tóc và trang phục giống hệt</span></label>
+                  </div>
+                  <div class="field">
+                    <label for="vb-character">Hồ sơ nhân vật (kho của dự án đã chọn)</label>
+                    <select id="vb-character"><option value="">— Chọn hồ sơ nhân vật —</option></select>
+                    <p class="hint" style="margin:6px 0 0;">Chọn xong app tự đính kèm đúng bộ ảnh 360° + mô tả khuôn mặt, kiểu tóc, trang phục, phụ kiện của nhân vật đó.</p>
+                  </div>
+
+                  <div class="vb-sec"><span class="vb-num">5</span><h4>Khung hình &amp; thời lượng</h4></div>
+                  <div class="field">
+                    <label for="vb-ratio">Tỉ lệ khung hình</label>
+                    <select id="vb-ratio">
+                      <option value="9:16">Dọc 9:16 — 720×1280</option>
+                      <option value="16:9">Ngang 16:9 — 1920×1080</option>
+                      <option value="1:1">Vuông 1:1 — 1080×1080</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="vb-duration">Thời lượng (giây) <span class="req">*</span></label>
+                    <input id="vb-duration" type="number" min="1" step="1" value="30" placeholder="vd: 30" />
+                    <p class="hint" style="margin:6px 0 0;" id="vb-mode-line">Chế độ: <b>video ngắn</b> — 1 prompt cho cả video.</p>
+                  </div>
+
+                  <div class="vb-sec"><span class="vb-num">6</span><h4>Voice</h4></div>
+                  <div class="field">
+                    <label for="vb-voice">Giọng đọc</label>
+                    <select id="vb-voice">
+                      <option value="">— Chọn giọng —</option>
+                      <option>Giọng nữ ấm — Cô Ngọc Minh</option>
+                      <option>Giọng nam trầm — dẫn truyện lịch sử</option>
+                      <option>Giọng nam trẻ — giới thiệu sản phẩm</option>
+                      <option>Giọng nữ trong — quảng cáo</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="vb-voice-file">File giọng mẫu / voice reference</label>
+                    <input id="vb-voice-file" type="file" accept="audio/*" />
+                  </div>
+
+                  <div class="vb-sec"><span class="vb-num">7</span><h4>Kịch bản + Bảng mốc thời gian</h4></div>
+                  <div class="field full">
+                    <label for="vb-script">Kịch bản (chia theo cảnh)</label>
+                    <textarea id="vb-script" rows="4" placeholder="vd: Cảnh 1 (0–10s): Cô Ngọc Minh mở phần mềm Piano, giới thiệu màn hình chính. Cảnh 2 (10–20s): bấm thử một phím, nốt nhạc hiện lên. Cảnh 3 (20–30s): kêu gọi tải phần mềm."></textarea>
+                  </div>
+                  <div class="field full">
+                    <label>Bảng mốc thời gian</label>
+                    <div class="vb-timeline" id="vb-timeline"></div>
+                    <button class="btn-ghost btn-sm" type="button" id="vb-add-scene">+ Thêm cảnh / mốc thời gian</button>
+                    <p class="hint" style="margin:6px 0 0;" id="vb-clip-est">Ước tính: 1 clip (video ngắn) — chỉ tham khảo, hạn mức vẫn tính 1 lượt cho cả video.</p>
+                  </div>
+
+                  <div class="vb-sec" id="vb-scenes-sec" hidden><span class="vb-num">8</span><h4>Chia cảnh — video dài (&gt; 60 giây)</h4></div>
+                  <div class="field full" id="vb-scenes-wrap" hidden>
+                    <p class="hint">Mỗi cảnh là 1 nhiệm vụ con riêng: prompt riêng, ảnh riêng, frame nối riêng. Cảnh 1 không cần frame nối. Frame nối = ảnh frame cuối của cảnh trước, để AI lấy làm frame đầu cảnh này.</p>
+                    <div class="vb-scenes" id="vb-scenes"></div>
+                    <button class="btn-ghost btn-sm" type="button" id="vb-add-scene-long">+ Thêm cảnh</button>
+                  </div>
+                  <p class="hint vb-error" id="vb-error" hidden></p>
+                </div>
                 <div class="form-foot">
                   <button class="btn-run" type="submit"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Giao việc</button>
                 </div>
@@ -3542,6 +3826,222 @@
             </div>
           </section>
 
+          <!-- ======== MÀN HÌNH: QUẢN LÝ DỰ ÁN (15) — [luong-giao-viec 27/11] ======== -->
+          <section class="screen" data-screen="projects" aria-label="Quản lý dự án">
+            <div class="card">
+              <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Quản lý dự án</h2>
+              <p class="hint">Kho hồ sơ nhân vật, kho cảnh/B-roll và kho dữ liệu lưu <b>theo từng dự án</b>. Bấm vào dự án (hoặc nút “Mở dự án”) để sang trang riêng của dự án đó.</p>
+              <div class="form-foot" style="margin-bottom:12px;"><button class="btn-run" type="button" id="pj-new-btn">+ Tạo dự án mới</button></div>
+              <form class="assign-form" id="pj-new-form" hidden>
+                <div class="field">
+                  <label for="pj-name">Tên dự án <span class="req">*</span></label>
+                  <input id="pj-name" type="text" placeholder="vd: Video Piano Cô Ngọc Minh" />
+                </div>
+                <div class="field">
+                  <label for="pj-skill">Skill mẫu gắn với dự án</label>
+                  <select id="pj-skill"><option value="">— Chưa gắn skill —</option></select>
+                </div>
+                <div class="field full">
+                  <label for="pj-desc">Mô tả</label>
+                  <textarea id="pj-desc" rows="2" placeholder="vd: Video giới thiệu phần mềm Piano 30 giây — dọc 720×1280, không nhạc."></textarea>
+                </div>
+                <div class="field">
+                  <label for="pj-assignee">Người phụ trách (tên hiển thị)</label>
+                  <input id="pj-assignee" type="text" placeholder="vd: Cô Ngọc Minh" />
+                </div>
+                <div class="form-foot">
+                  <button class="btn-run" type="submit">Tạo dự án</button>
+                  <button class="btn-ghost" type="button" id="pj-new-cancel">Huỷ</button>
+                </div>
+              </form>
+              <div id="pj-list"><p class="hint">Đang tải danh sách dự án…</p></div>
+              <p class="no-result" id="pj-empty" hidden>Chưa có dự án nào — tạo dự án đầu tiên ở nút bên trên.</p>
+            </div>
+          </section>
+
+          <!-- ======== MÀN HÌNH: CHI TIẾT DỰ ÁN (16) — [luong-giao-viec 27/11] ========
+               Trang riêng, CHỈ vào bằng nút “Mở dự án” ở màn Quản lý dự án —
+               không có mục riêng trong điều hướng/mục lục, không xổ chi tiết dưới thẻ dự án. -->
+          <section class="screen" data-screen="project-detail" aria-label="Chi tiết dự án">
+            <div class="card">
+              <div class="form-foot" style="margin-bottom:8px;">
+                <button class="btn-ghost btn-sm" type="button" data-go="projects">← Quay lại danh sách dự án</button>
+                <button class="btn-ghost btn-sm" type="button" id="pd-edit-btn">Sửa dự án</button>
+              </div>
+              <h2 id="pd-name">Chi tiết dự án</h2>
+              <p class="hint" id="pd-desc"></p>
+              <div class="pd-meta" id="pd-meta"></div>
+              <form class="assign-form" id="pd-edit-form" hidden>
+                <div class="field">
+                  <label for="pd-name-inp">Tên dự án</label>
+                  <input id="pd-name-inp" type="text" />
+                </div>
+                <div class="field">
+                  <label for="pd-status">Trạng thái</label>
+                  <select id="pd-status"><option value="active">Đang làm</option><option value="paused">Tạm dừng</option><option value="done">Hoàn thành</option></select>
+                </div>
+                <div class="field full">
+                  <label for="pd-desc-inp">Mô tả</label>
+                  <textarea id="pd-desc-inp" rows="2"></textarea>
+                </div>
+                <div class="form-foot">
+                  <button class="btn-run" type="submit">Lưu thay đổi</button>
+                  <button class="btn-ghost" type="button" id="pd-edit-cancel">Huỷ</button>
+                </div>
+              </form>
+              <div class="pd-tabs" role="tablist" aria-label="Kho của dự án">
+                <button class="tab-btn pd-tab active" type="button" data-pd-tab="overview" role="tab">Tổng quan</button>
+                <button class="tab-btn pd-tab" type="button" data-pd-tab="characters" role="tab">Kho hồ sơ nhân vật</button>
+                <button class="tab-btn pd-tab" type="button" data-pd-tab="library" role="tab">Kho cảnh / B-roll</button>
+                <button class="tab-btn pd-tab" type="button" data-pd-tab="data" role="tab">Kho dữ liệu</button>
+              </div>
+              <div id="pd-tab-overview" class="pd-pane">
+                <p class="hint">Tổng quan dự án: hồ sơ nhân vật, cảnh/B-roll, dữ liệu và nhiệm vụ thuộc đúng dự án này. Nhiệm vụ thuộc dự án nào chỉ gắn được tài sản của dự án đó.</p>
+                <div id="pd-overview"></div>
+              </div>
+              <div id="pd-tab-characters" class="pd-pane" hidden>
+                <div class="form-foot" style="margin-bottom:12px;"><button class="btn-run" type="button" id="pd-char-add">+ Thêm nhân vật</button></div>
+                <form class="assign-form" id="pd-char-form" hidden>
+                  <div class="field"><label for="pd-char-name">Tên nhân vật *</label><input id="pd-char-name" type="text" placeholder="vd: Cô Ngọc Minh" /></div>
+                  <div class="field"><label for="pd-char-face">Mô tả khuôn mặt</label><input id="pd-char-face" type="text" placeholder="vd: Khuôn mặt tròn, nụ cười hiền" /></div>
+                  <div class="field"><label for="pd-char-hair">Kiểu tóc</label><input id="pd-char-hair" type="text" placeholder="vd: Tóc dài buộc gọn" /></div>
+                  <div class="field"><label for="pd-char-outfit">Trang phục</label><input id="pd-char-outfit" type="text" placeholder="vd: Áo dài trắng" /></div>
+                  <div class="field full"><label for="pd-char-acc">Phụ kiện</label><input id="pd-char-acc" type="text" placeholder="vd: Đàn piano, kính đọc sách" /></div>
+                  <div class="form-foot"><button class="btn-run" type="submit">Lưu hồ sơ</button><button class="btn-ghost" type="button" id="pd-char-cancel">Huỷ</button></div>
+                </form>
+                <div id="pd-characters"><p class="hint">Chưa có hồ sơ nhân vật nào trong dự án này.</p></div>
+              </div>
+              <div id="pd-tab-library" class="pd-pane" hidden>
+                <div class="form-foot" style="margin-bottom:12px;"><button class="btn-run" type="button" id="pd-lib-add">+ Thêm vào kho</button></div>
+                <form class="assign-form" id="pd-lib-form" hidden>
+                  <div class="field"><label for="pd-lib-kind">Loại</label><select id="pd-lib-kind"><option value="scene">Cảnh / B-roll</option><option value="reference">Ảnh tham chiếu</option><option value="voice">Giọng mẫu</option></select></div>
+                  <div class="field"><label for="pd-lib-title">Tên cảnh / tài sản *</label><input id="pd-lib-title" type="text" placeholder="vd: Cảnh 1 — Thành Cát Tư Hãn trên thảo nguyên" /></div>
+                  <div class="field full"><label for="pd-lib-note">Ghi chú</label><input id="pd-lib-note" type="text" placeholder="vd: Đã duyệt, dùng lại được cho video sau" /></div>
+                  <div class="form-foot"><button class="btn-run" type="submit">Lưu vào kho</button><button class="btn-ghost" type="button" id="pd-lib-cancel">Huỷ</button></div>
+                </form>
+                <div id="pd-library"><p class="hint">Kho cảnh/B-roll của dự án này đang trống — cảnh đã duyệt lưu vào đây để nhiệm vụ sau dùng lại, không tốn lượt tạo mới.</p></div>
+              </div>
+              <div id="pd-tab-data" class="pd-pane" hidden>
+                <div class="form-foot" style="margin-bottom:12px;"><button class="btn-run" type="button" id="pd-data-add">+ Thêm dữ liệu</button></div>
+                <form class="assign-form" id="pd-data-form" hidden>
+                  <div class="field"><label for="pd-data-kind">Loại dữ liệu</label><select id="pd-data-kind"><option value="script">Kịch bản</option><option value="timeline">Bảng mốc thời gian</option><option value="voice">File giọng mẫu</option><option value="reference">Nguồn tham khảo</option></select></div>
+                  <div class="field"><label for="pd-data-title">Tiêu đề *</label><input id="pd-data-title" type="text" placeholder="vd: Kịch bản video Piano 30 giây" /></div>
+                  <div class="field full"><label for="pd-data-content">Nội dung</label><textarea id="pd-data-content" rows="3" placeholder="vd: Cảnh 1 (0–10s): …"></textarea></div>
+                  <div class="form-foot"><button class="btn-run" type="submit">Lưu dữ liệu</button><button class="btn-ghost" type="button" id="pd-data-cancel">Huỷ</button></div>
+                </form>
+                <div id="pd-data"><p class="hint">Kho dữ liệu của dự án này đang trống — kịch bản, bảng mốc thời gian, file giọng mẫu và nguồn tham khảo lưu ở đây.</p></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ======== MÀN HÌNH: BỘ SKILL MẪU (14) — [luong-giao-viec 27/11] ======== -->
+          <section class="screen" data-screen="skills" aria-label="Bộ skill mẫu">
+            <div class="card">
+              <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Bộ skill mẫu theo loại video</h2>
+              <p class="hint">Skill mẫu tham khảo trên GitHub và các nguồn uy tín, viết lại theo 6 tiêu chí video — không copy nguyên si. Thứ tự đã chốt: <b>(a) phim tài liệu lịch sử → (c) video Piano 30 giây → (b) giới thiệu sản phẩm</b>. Bấm “Dùng skill này” để nạp khung kịch bản + mốc thời gian gợi ý vào form dựng video.</p>
+              <div id="skill-list"><p class="hint">Đang tải bộ skill mẫu…</p></div>
+            </div>
+          </section>
+
+          <!-- ======== MÀN HÌNH: CÀI ĐẶT TỰ NHẬN VIỆC (2) — [luong-giao-viec 27/11] ======== -->
+          <section class="screen" data-screen="autojob" aria-label="Cài đặt tự nhận việc">
+            <div class="card">
+              <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Cài đặt “tự nhận việc”</h2>
+              <p class="hint">Đây là <b>cài đặt của riêng nhân viên</b>, làm 1 lần trong Muse của mình / trong app. Nhân viên bật thì Muse của mình tự nhận việc theo đúng loại đã chọn; <b>tắt bất cứ lúc nào</b>.</p>
+              <p class="hint"><b>Luna và anh không bật/tắt thay nhân viên</b> — cài đặt này nằm trong Muse của nhân viên, chỉ chính nhân viên đó đổi được.</p>
+              <div class="field">
+                <label class="vb-switch"><input id="aj-enabled" type="checkbox" /> <span><b>Tự nhận việc</b> — Muse của tôi tự nhận nhiệm vụ mới khi có việc đúng loại đã chọn</span></label>
+              </div>
+              <div class="field">
+                <label>Loại việc được tự nhận</label>
+                <label class="vb-check"><input type="checkbox" class="aj-type" value="kenh" checked /> Dựng video (Xây dựng kênh)</label>
+                <label class="vb-check"><input type="checkbox" class="aj-type" value="web" /> Chăm sóc web</label>
+                <label class="vb-check"><input type="checkbox" class="aj-type" value="page" /> Chăm sóc page</label>
+                <label class="vb-check"><input type="checkbox" class="aj-type" value="truyen" /> Viết truyện</label>
+                <label class="vb-check"><input type="checkbox" class="aj-type" value="anh" /> Thiết kế hình ảnh</label>
+                <label class="vb-check"><input type="checkbox" class="aj-type" value="designweb" /> Design Web</label>
+              </div>
+              <div class="form-foot">
+                <button class="btn-run" type="button" id="aj-save">Lưu cài đặt</button>
+              </div>
+              <p class="hint" id="aj-status">Chưa lưu cài đặt nào trên trình duyệt này.</p>
+            </div>
+          </section>
+
+          <!-- ======== MÀN HÌNH: PHÒNG RIÊNG CỦA ADMIN (7–8) — [luong-giao-viec 27/11] ========
+               Thay cho “Quản lý tài khoản”: chỉ Admin mở bằng mã PIN. Khu vực chung không thấy những thứ này. -->
+          <section class="screen" data-screen="admin-room" aria-label="Phòng riêng của Admin">
+            <div class="card" id="admin-pin-card">
+              <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Phòng riêng của Admin — nhập mã PIN</h2>
+              <p class="hint">Khu vực nhạy cảm tách hẳn khỏi văn phòng chung: mật khẩu web khách, key API, kết nối GSC/Canva và quản lý link truy cập. Chỉ Admin mở được bằng mã PIN.</p>
+              <p class="hint" id="admin-pin-status">Đang kiểm tra cấu hình mã PIN…</p>
+              <form class="auth-form" id="admin-pin-form" novalidate>
+                <div class="field">
+                  <label for="admin-pin-input">Mã PIN</label>
+                  <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="Nhập mã PIN phòng riêng" autocomplete="off" />
+                </div>
+                <p class="hint vb-error" id="admin-pin-error" hidden></p>
+                <button class="btn-run" type="submit" style="width:100%; justify-content:center; height:48px; font-size:15px;">Mở phòng riêng</button>
+              </form>
+            </div>
+            <div class="card" id="admin-vault-card" hidden style="margin-top:16px;">
+              <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Kho mật khẩu / key — chỉ Admin thấy</h2>
+              <div id="admin-vault"><p class="hint">Đang tải kho…</p></div>
+              <div class="form-foot" style="margin-top:12px;">
+                <button class="btn-ghost" type="button" id="admin-revoke-btn">Thu hồi link cũ</button>
+                <span class="hint" id="admin-link-note">Thu hồi xong link cũ hết hiệu lực ngay — dùng khi link bị lộ/forward.</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ======== MÀN HÌNH: CHI TIẾT NHIỆM VỤ (4) — [luong-giao-viec 27/11] ========
+               Vào bằng nút “Chi tiết nhiệm vụ” trên thẻ nhiệm vụ — không có mục riêng trong điều hướng. -->
+          <section class="screen" data-screen="task-detail" aria-label="Chi tiết nhiệm vụ">
+            <div class="card">
+              <div class="form-foot" style="margin-bottom:8px;">
+                <button class="btn-ghost btn-sm" type="button" id="td-back">← Quay lại</button>
+                <span class="hint" id="td-quota" style="margin-left:auto;"></span>
+              </div>
+              <h2 id="td-title">Chi tiết nhiệm vụ</h2>
+              <p class="hint" id="td-meta"></p>
+              <h3>Prompt hiện hành duy nhất</h3>
+              <p class="hint">1 video chỉ có 1 prompt hiện hành — đây là prompt AI đang làm theo. Luna sửa prompt thì bản mới thay thế bản này (bản cũ chỉ giữ trong lịch sử).</p>
+              <div class="td-prompt" id="td-prompt">—</div>
+              <h3>Nhiệm vụ con theo cảnh (video dài)</h3>
+              <p class="hint">Mỗi cảnh 1 prompt riêng, có trạng thái và nút “Sửa cảnh”. Sửa xong giao lại <b>chỉ cảnh đó</b> — không tạo nhiệm vụ mới, không trừ thêm lượt.</p>
+              <div id="td-scenes"><p class="hint">Video ngắn — không chia cảnh. Hàng mốc thời gian bên dưới là ô nhập được.</p></div>
+              <h3>Bảng mốc thời gian</h3>
+              <div class="vb-timeline" id="td-timeline"></div>
+              <div class="form-foot" id="td-timeline-foot" style="margin-top:10px;" hidden>
+                <button class="btn-run" type="button" id="td-timeline-save">Lưu bảng mốc thời gian</button>
+                <span class="hint">Sửa mốc/thuyết minh ở bảng trên rồi bấm Lưu — lưu cả hàng local (video ngắn) lẫn cảnh trên server (video dài).</span>
+              </div>
+              <div id="td-scene-editor" class="td-editor" hidden>
+                <h3 id="td-editor-title">Sửa cảnh</h3>
+                <div class="field"><label for="td-sc-prompt">Prompt của cảnh</label><textarea id="td-sc-prompt" rows="3"></textarea></div>
+                <div class="field"><label for="td-sc-start">Bắt đầu (giây)</label><input id="td-sc-start" type="number" min="0" step="1" /></div>
+                <div class="field"><label for="td-sc-end">Kết thúc (giây)</label><input id="td-sc-end" type="number" min="0" step="1" /></div>
+                <div class="field"><label for="td-sc-narration">Câu thuyết minh</label><input id="td-sc-narration" type="text" /></div>
+                <div class="field"><label for="td-sc-image">Ảnh riêng của cảnh (tên file / link)</label><input id="td-sc-image" type="text" placeholder="vd: canh-1-thao-nguyen.jpg" /></div>
+                <div class="field"><label for="td-sc-frame">Frame nối (frame cuối cảnh trước)</label><input id="td-sc-frame" type="text" placeholder="vd: frame-cuoi-canh-1.jpg" /></div>
+                <div class="form-foot">
+                  <button class="btn-run" type="button" id="td-sc-save">Lưu — giao lại chỉ cảnh này</button>
+                  <button class="btn-ghost" type="button" id="td-sc-cancel">Huỷ</button>
+                </div>
+                <p class="hint">Lưu gọi PATCH /api/tasks/[id]/scenes/[sceneId] — không tạo nhiệm vụ mới, không trừ thêm lượt.</p>
+              </div>
+              <h3>Bảng chấm — Luna kiểm tra</h3>
+              <p class="hint">Đủ 5/5 mới bàn giao. Mục nào chưa đạt thì trả lại kèm ghi chú đúng mục đó + bằng chứng lỗi. Tối đa 3 vòng sửa — hết 3 vòng Luna viết lại prompt gốc.</p>
+              <div id="td-review"></div>
+              <div class="field"><label for="td-evidence">Bằng chứng lỗi (link / ảnh chụp màn hình)</label><input id="td-evidence" type="text" placeholder="vd: link ảnh chụp màn hình lỗi" /></div>
+              <div class="field"><label for="td-note">Ghi chú trả lại</label><textarea id="td-note" rows="3" placeholder="vd: Cảnh 2 nhân vật đổi kiểu tóc so với cảnh 1 — xem ảnh đính kèm."></textarea></div>
+              <div class="form-foot">
+                <button class="btn-run" type="button" id="td-review-submit">Gửi kết quả kiểm tra</button>
+              </div>
+              <p class="hint" id="td-review-msg"></p>
+            </div>
+          </section>
+
           <!-- Hai thẻ thống kê nằm cuối nội dung, trong luồng trang bình thường -->
           <div class="dock" aria-label="Thống kê và nhiệm vụ đang chạy của màn hình hiện tại">
             <div class="dock-card dock-solid" id="dockStats"></div>
@@ -3581,6 +4081,14 @@
       <button class="tab-btn" type="button" data-go="designweb">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
         Design
+      </button>
+      <button class="tab-btn" type="button" data-go="projects">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Dự án
+      </button>
+      <button class="tab-btn" type="button" data-go="admin-room">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Phòng riêng
       </button>
       <button class="tab-btn" type="button" data-go="accounts" data-admin-nav>
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -3800,8 +4308,9 @@
           key = "dashboard";
         }
         /* Yêu cầu 38 (bổ sung): Chăm sóc page CHỈ Admin — nhân viên không vào
-           được màn hình này dù bấm vào đâu (nút đã ẩn, đây là lớp chặn thứ hai). */
-        if (key === "page" && VIEW_MODE !== "admin") {
+           được màn hình này dù bấm vào đâu (nút đã ẩn, đây là lớp chặn thứ hai).
+           Chế độ vào bằng link (văn phòng chung) vẫn vào được như Admin. */
+        if (key === "page" && VIEW_MODE === "staff") {
           showToast("Chăm sóc page chỉ Admin dùng.");
           key = "dashboard";
         }
@@ -3819,6 +4328,11 @@
             navBtns[j].classList.toggle("active", on);
             if (on) navBtns[j].setAttribute("aria-current", "page");
             else navBtns[j].removeAttribute("aria-current");
+            /* Tabbar mobile cuộn ngang: tab đang chọn có thể nằm ngoài khung
+               hình — cuộn nó vào tầm nhìn trong chính thanh tabbar. */
+            if (on && navBtns[j].classList.contains("tab-btn") && navBtns[j].scrollIntoView) {
+              try { navBtns[j].scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) {}
+            }
           }
         }
         titleEl.textContent = data.title;
@@ -3867,6 +4381,10 @@
       for (var a = 0; a < assignForms.length; a++) {
         assignForms[a].addEventListener("submit", function (e) {
           e.preventDefault();
+          /* Luồng giao việc mới (27/11): form Dựng video ở màn Xây dựng kênh
+             có brief 6 mục riêng — LunaVideo.handleAssign xử lý và POST
+             /api/tasks theo hợp đồng video; trả true thì không chạy onAssign cũ. */
+          if (window.LunaVideo && window.LunaVideo.handleAssign && window.LunaVideo.handleAssign(this)) return;
           if (window.AppRuntime) { window.AppRuntime.onAssign(this); } else { showToast("Đã nhận việc mới."); }
         });
       }
@@ -5559,12 +6077,13 @@
 
 
       function setViewMode(mode, silent) {
-        VIEW_MODE = mode === "staff" ? "staff" : "admin";
+        VIEW_MODE = mode === "staff" ? "staff" : mode === "link" ? "link" : "admin";
         var staff = VIEW_MODE === "staff";
+        var linkMode = VIEW_MODE === "link";
         var me = window.AppState ? window.AppState.me : null;
         var displayName = me ? me.name : (staff ? "Nhân viên" : "Duy");
         var navs = document.querySelectorAll("[data-admin-nav]");
-        for (var n = 0; n < navs.length; n++) navs[n].classList.toggle("nav-hidden", staff);
+        for (var n = 0; n < navs.length; n++) navs[n].classList.toggle("nav-hidden", staff || linkMode);
         var adminBlocks = document.querySelectorAll("[data-admin-only]");
         for (var ab = 0; ab < adminBlocks.length; ab++) adminBlocks[ab].classList.toggle("staff-hidden", staff);
         var avatar = document.getElementById("railAvatar");
@@ -5577,11 +6096,15 @@
         if (bannerShort) {
           bannerShort.innerHTML = staff
             ? '<span class="vb-mode">Đang xem: Nhân viên — ' + escHtml(displayName) + '</span> — chỉ thấy việc của mình (trừ Bảng tín hiệu chung)'
+            : linkMode
+            ? '<span class="vb-mode">Đang xem: Văn phòng chung — ' + escHtml(displayName) + '</span> — vào bằng link, bảng việc chung cho cả đội · Mật khẩu/key chỉ có trong Phòng riêng (mã PIN)'
             : '<span class="vb-mode">Đang xem: Admin</span> — xem tất cả · Nhân viên chỉ thấy việc của mình · Bảng tín hiệu chung cho cả đội';
         }
         if (banner) {
           banner.innerHTML = staff
             ? '<span class="vb-mode">Đang xem: Nhân viên — ' + escHtml(displayName) + '</span> — Giao diện này <b>chỉ hiện nhiệm vụ của chính bạn</b>; nhiệm vụ của nhân viên khác đã ẩn, mục <b>Quản lý tài khoản bị ẩn hẳn</b> và số liệu Dashboard chỉ tính phần việc của bạn (trừ Bảng tín hiệu chung — cả đội đều thấy). Quy tắc của app: <b>mỗi nhân viên đăng nhập chỉ thấy việc của mình, không thấy việc của người khác — chỉ admin mới thấy tất cả.</b>'
+            : linkMode
+            ? '<span class="vb-mode">Đang xem: Văn phòng chung — ' + escHtml(displayName) + '</span> — Ai có link đều vào được văn phòng này, <b>không đăng ký, không đăng nhập</b>; bảng việc là <b>chung cho cả đội</b>, việc gắn theo <b>tên hiển thị</b>. Mật khẩu web khách, key API và kết nối GSC/Canva <b>không nằm ở khu vực chung</b> — chỉ Admin mở được bằng mã PIN ở mục <b>Phòng riêng</b>.'
             : '<span class="vb-mode">Đang xem: Admin</span> — Admin thấy <b>tất cả nhiệm vụ của mọi nhân viên</b>, mục “Quản lý tài khoản” (duyệt tài khoản, giới hạn lượt dùng, danh sách thành viên) và số liệu toàn app. Bảng tín hiệu là chung cho cả đội. Quy tắc của app: <b>mỗi nhân viên đăng nhập chỉ thấy việc của mình, không thấy việc của người khác — chỉ admin mới thấy tất cả.</b>';
         }
         updateDashStats();
@@ -6931,7 +7454,7 @@
           }
           li.innerHTML =
             '<div><div class="t-name">' + esc(displayTaskTitle(task)) + '</div><div class="t-meta">' + meta + '</div></div>' +
-            '<div class="t-side">' + side + '</div>';
+            '<div class="t-side">' + side + '<div class="t-actions"><button type="button" class="btn-ghost btn-sm" data-open-task-detail>Chi tiết nhiệm vụ</button></div></div>';
           if (task.status === "completed") wireDownloadButtons(li, task, full);
           if (task.status === "completed" && task.feature === "anh") wireImagePreview(li, task);
           if (task.status === "completed") wireDeleteTaskButton(li, task);
@@ -7703,5 +8226,1348 @@
         return { onAssign: onAssign, renderTaskItem: renderTaskItem, resumeTask: resumeTask, setQuotaCache: setQuotaCache, getQuotaCache: function () { return quotaCache; }, refreshCanvaStatus: refreshCanvaStatus };
       })();
     </script>
+    <script>
+    /* =====================================================================
+       [luong-giao-viec 27/11] LUỒNG GIAO VIỆC MỚI — code thêm, không sửa luồng cũ.
+       - Vào văn phòng bằng link (không đăng nhập/chờ duyệt) + tên hiển thị.
+       - Brief dựng video 6 mục (màn 11) + hạn mức video 10 lượt/tuần.
+       - Chi tiết nhiệm vụ: 1 prompt hiện hành, sửa từng cảnh, bảng chấm 5 mục, 3 vòng sửa.
+       - Quản lý dự án + Chi tiết dự án (kho theo từng dự án), Bộ skill mẫu.
+       - Cài đặt tự nhận việc (localStorage) + Phòng riêng Admin (mã PIN).
+       - API mới gọi đúng hợp đồng backend song song; API chưa chạy thì UI vẫn
+         render bằng dữ liệu mẫu local và báo rõ lỗi — không giả vờ thành công.
+       ===================================================================== */
+    (function () {
+      "use strict";
+      var api = window.AppBackend && window.AppBackend.api;
+      function toast(m) { if (window.showToast) window.showToast(m); else if (window.AppRuntime) { /* noop */ } else { alert(m); } }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function $(id) { return document.getElementById(id); }
+      function lsGet(k, d) { try { var v = window.localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+      function lsSet(k, v) { try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+      function displayName() {
+        var n = "";
+        try { n = window.localStorage.getItem("luna_display_name") || ""; } catch (e) {}
+        if (!n && window.AppState && window.AppState.me) n = window.AppState.me.name || "";
+        return n;
+      }
+      function initials(n) { return window.initialsOf ? window.initialsOf(n) : (String(n || "?").charAt(0) || "?"); }
+      function apiGet(path) { return api(path); }
+      function apiCall(path, method, body) { return api(path, { method: method, body: body }); }
+
+      /* ---------- SCREENS mới (go() đọc từ SCREENS) ---------- */
+      if (window.SCREENS) {
+        window.SCREENS.projects = { title: "Quản lý dự án", sub: "Kho hồ sơ nhân vật, kho cảnh/B-roll và kho dữ liệu lưu theo từng dự án", stats: '<div class="d-label">DỰ ÁN</div><div class="d-big">Kho theo từng dự án</div><div class="d-sub">Bấm vào dự án để mở trang riêng của dự án đó.</div>', detail: '<div class="d-label"><span class="live-dot"></span>DỰ ÁN</div><div class="d-big">Chưa chọn dự án</div><div class="d-sub">Mở một dự án để xem hồ sơ nhân vật, kho cảnh và kho dữ liệu của nó.</div>' };
+        window.SCREENS["project-detail"] = { title: "Chi tiết dự án", sub: "Toàn bộ thông tin của dự án — hồ sơ nhân vật, kho cảnh/B-roll, kho dữ liệu", stats: '<div class="d-label">CHI TIẾT DỰ ÁN</div><div class="d-big">Kho của riêng dự án này</div><div class="d-sub">Nhiệm vụ thuộc dự án nào chỉ gắn được tài sản của dự án đó.</div>', detail: '<div class="d-label"><span class="live-dot"></span>CHI TIẾT DỰ ÁN</div><div class="d-big">Tab Tổng quan · Hồ sơ · Kho cảnh · Kho dữ liệu</div><div class="d-sub">Bấm “Quay lại danh sách” để về Quản lý dự án.</div>' };
+        window.SCREENS.skills = { title: "Bộ skill mẫu", sub: "Skill mẫu theo loại video — tham khảo GitHub, viết lại theo 6 tiêu chí", stats: '<div class="d-label">SKILL MẪU</div><div class="d-big">Thứ tự: (a) lịch sử → (c) Piano 30 giây → (b) sản phẩm</div><div class="d-sub">Chọn skill để nạp khung kịch bản vào form dựng video.</div>', detail: '<div class="d-label"><span class="live-dot"></span>SKILL MẪU</div><div class="d-big">Không copy nguyên si từ GitHub</div><div class="d-sub">Skill viết lại theo 6 tiêu chí video của anh Dy.</div>' };
+        window.SCREENS.autojob = { title: "Cài đặt tự nhận việc", sub: "Cài đặt của riêng nhân viên — Luna và anh không bật/tắt thay", stats: '<div class="d-label">TỰ NHẬN VIỆC</div><div class="d-big">Nhân viên tự bật trong Muse của mình</div><div class="d-sub">Tắt bất cứ lúc nào.</div>', detail: '<div class="d-label"><span class="live-dot"></span>TỰ NHẬN VIỆC</div><div class="d-big">Chỉ nhận đúng loại việc đã chọn</div><div class="d-sub">Ví dụ: chỉ nhận việc làm video.</div>' };
+        window.SCREENS["admin-room"] = { title: "Phòng riêng của Admin", sub: "Mật khẩu web khách, key API, GSC/Canva — chỉ Admin mở bằng mã PIN", stats: '<div class="d-label">PHÒNG RIÊNG</div><div class="d-big">Khu vực nhạy cảm — mã PIN</div><div class="d-sub">Khu vực chung không thấy những thứ này.</div>', detail: '<div class="d-label"><span class="live-dot"></span>PHÒNG RIÊNG</div><div class="d-big">Thu hồi link khi link bị lộ</div><div class="d-sub">Thu hồi xong link cũ hết hiệu lực ngay.</div>' };
+        window.SCREENS["task-detail"] = { title: "Chi tiết nhiệm vụ", sub: "Prompt hiện hành duy nhất, nhiệm vụ con theo cảnh, bảng chấm 5 mục", stats: '<div class="d-label">CHI TIẾT NHIỆM VỤ</div><div class="d-big">1 video — 1 prompt hiện hành</div><div class="d-sub">Sửa cảnh giao lại chỉ cảnh đó, không trừ thêm lượt.</div>', detail: '<div class="d-label"><span class="live-dot"></span>KIỂM TRA</div><div class="d-big">Bảng chấm 5 mục — đủ 5/5 mới bàn giao</div><div class="d-sub">Tối đa 3 vòng sửa; hết 3 vòng Luna viết lại prompt gốc.</div>' };
+      }
+
+      /* ================= 1. VÀO VĂN PHÒNG BẰNG LINK ================= */
+      var linkEntered = false;
+      var authWrap = $("authWrap");
+      var linkEntry = $("linkEntry");
+      function hideAuthWrap() { if (authWrap) authWrap.hidden = true; }
+      hideAuthWrap();
+      if (linkEntry) linkEntry.hidden = false;
+      /* boot() cũ chạy async /api/auth/me rồi showAuth("login") có thể hiện lại
+         màn đăng nhập sau khi script này chạy — chặn lại tới khi vào bằng link. */
+      if (authWrap && window.MutationObserver) {
+        var authObs = new MutationObserver(function () {
+          if (!linkEntered && authWrap && !authWrap.hidden) hideAuthWrap();
+        });
+        authObs.observe(authWrap, { attributes: true, attributeFilter: ["hidden"] });
+      }
+      var inviteToken = "";
+      try { inviteToken = new URLSearchParams(window.location.search).get("invite") || ""; } catch (e) {}
+      var linkStatus = $("linkEntryStatus");
+      function linkStatusMsg(txt, kind) {
+        if (!linkStatus) return;
+        linkStatus.hidden = false;
+        linkStatus.className = "link-entry-status " + (kind || "");
+        linkStatus.textContent = txt;
+      }
+      /* Kiểm tra link: có ?invite= thì verify; không có thì kiểm tra trạng thái chung. */
+      (function verifyLink() {
+        if (!api) { linkStatusMsg("Không gọi được API để kiểm tra link — vẫn vào được văn phòng, nhưng chưa xác minh được trạng thái link (backend có thể chưa chạy).", "ok"); return; }
+        if (inviteToken) {
+          apiGet("/api/access/verify?token=" + encodeURIComponent(inviteToken)).then(function (res) {
+            if (res && res.valid === false) {
+              linkStatusMsg("Link này đã bị thu hồi hoặc hết hạn (" + (res.reason || "không còn hiệu lực") + ") — không vào được văn phòng. Nhờ Admin gửi link mới.", "err");
+              var btn = $("linkEntryBtn"); if (btn) btn.disabled = true;
+              var inp = $("linkDisplayName"); if (inp) inp.disabled = true;
+            } else {
+              linkStatusMsg("Link hợp lệ — mở link là vào văn phòng.", "ok");
+            }
+          }).catch(function () {
+            linkStatusMsg("Chưa kiểm tra được link (API /api/access/verify chưa trả về — backend có thể chưa chạy) — vẫn vào được văn phòng.", "ok");
+          });
+        } else {
+          apiGet("/api/access").then(function (res) {
+            if (res && res.revoked) {
+              linkStatusMsg("Link truy cập chung đã bị thu hồi — không vào được văn phòng. Nhờ Admin gửi link mới.", "err");
+              var btn2 = $("linkEntryBtn"); if (btn2) btn2.disabled = true;
+            }
+          }).catch(function () { /* API chưa sẵn sàng: không chặn cửa vào. */ });
+        }
+      })();
+      var savedName = "";
+      try { savedName = window.localStorage.getItem("luna_display_name") || ""; } catch (e) {}
+      if ($("linkDisplayName") && savedName) $("linkDisplayName").value = savedName;
+      function enterLinkApp(name) {
+        linkEntered = true;
+        try { window.localStorage.setItem("luna_display_name", name); } catch (e) {}
+        if (linkEntry) linkEntry.hidden = true;
+        hideAuthWrap();
+        if (!window.AppState) window.AppState = { me: null, quota: null, tasks: [] };
+        window.AppState.me = { id: "link:" + name, name: name, role: "link" };
+        var chip = $("userChip");
+        if (chip) {
+          chip.hidden = false;
+          var av = $("userChipAvatar"); if (av) av.textContent = initials(name);
+          var nm = $("userChipName"); if (nm) nm.textContent = name;
+          var rl = $("userChipRole"); if (rl) rl.textContent = "Vào bằng link";
+          var lo = $("logoutBtn"); if (lo) lo.style.display = "none";
+        }
+        var railAv = $("railAvatar");
+        if (railAv) { railAv.textContent = initials(name); railAv.title = "Văn phòng chung — " + name; }
+        if (window.setViewMode) window.setViewMode("link", true);
+        var t = $("screenTitle"); if (t) t.textContent = "Chào buổi sáng, " + name;
+        var s = $("screenSub"); if (s) s.textContent = "Hoạt động của đội AI hôm nay, " + (window.todayStr ? window.todayStr() : "");
+        if (window.AppBackend && window.AppBackend.loadAll) window.AppBackend.loadAll();
+        loadVideoQuotaAll();
+        loadProjects();
+        loadSkillTemplates();
+        toast("Chào " + name + " — đã vào văn phòng chung.");
+      }
+      var linkForm = $("linkEntryForm");
+      if (linkForm) linkForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = ($("linkDisplayName") ? $("linkDisplayName").value : "").trim();
+        if (!name) { linkStatusMsg("Nhập tên hiển thị của bạn (lấy theo tên Muse của bạn, vd: Vũ Phan).", "err"); return; }
+        enterLinkApp(name);
+      });
+
+      /* ================= 2. CÀI ĐẶT TỰ NHẬN VIỆC ================= */
+      var AJ_KEY = "luna_autojob";
+      function loadAutojob() {
+        var cfg = lsGet(AJ_KEY, { enabled: false, types: ["kenh"] });
+        var en = $("aj-enabled"); if (en) en.checked = !!cfg.enabled;
+        var boxes = document.querySelectorAll(".aj-type");
+        for (var i = 0; i < boxes.length; i++) boxes[i].checked = (cfg.types || []).indexOf(boxes[i].value) !== -1;
+        var st = $("aj-status");
+        if (st) st.textContent = cfg.enabled
+          ? "Đang bật tự nhận việc — Muse của bạn tự nhận: " + (cfg.types || []).join(", ") + ". Tắt bất cứ lúc nào ở đây."
+          : "Chưa bật tự nhận việc trên trình duyệt này.";
+      }
+      var ajSave = $("aj-save");
+      if (ajSave) ajSave.addEventListener("click", function () {
+        var types = [];
+        var boxes = document.querySelectorAll(".aj-type");
+        for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) types.push(boxes[i].value);
+        lsSet(AJ_KEY, { enabled: !!($("aj-enabled") && $("aj-enabled").checked), types: types });
+        loadAutojob();
+        toast("Đã lưu cài đặt tự nhận việc — chỉ bạn đổi được, Luna và anh không bật/tắt thay.");
+      });
+      loadAutojob();
+
+      /* ================= DỮ LIỆU MẪU (dùng khi API chưa chạy) ================= */
+      var SAMPLE_PROJECTS = [
+        { id: "sample-piano", name: "Video Piano Cô Ngọc Minh", description: "Video giới thiệu phần mềm Piano 30 giây — dọc 720×1280, không nhạc, motion graphics theo kịch bản.", status: "active", skill_template: "c", assignee_name: "Cô Ngọc Minh", counts: { characters: 1, scenes: 0, data: 1, tasks: 1 } },
+        { id: "sample-genghis", name: "Phim lịch sử Thành Cát Tư Hãn", description: "Phim tài liệu lịch sử 3 phút 20 giây, 5 cảnh — nhân vật đồng bộ, khớp frame nối giữa các cảnh.", status: "active", skill_template: "a", assignee_name: "Vũ Phan", counts: { characters: 1, scenes: 5, data: 2, tasks: 1 } }
+      ];
+      var SAMPLE_CHARACTERS = {
+        "sample-piano": [{ id: "char-ngocminh", name: "Cô Ngọc Minh", face_desc: "Khuôn mặt tròn, nụ cười hiền", hair: "Tóc dài buộc gọn", outfit: "Áo dài trắng", accessories: "Đàn piano", images_json: "" }],
+        "sample-genghis": [{ id: "char-genghis", name: "Thành Cát Tư Hãn", face_desc: "Khuôn mặt góc cạnh, râu quai nón", hair: "Tóc dài tết, đội mũ lông", outfit: "Áo giáp da, áo choàng lông", accessories: "Cung tên, ngựa chiến", images_json: "" }]
+      };
+      var SAMPLE_LIBRARY = {
+        "sample-genghis": [
+          { id: "lib-sc1", kind: "scene", title: "Cảnh 1 — Thành Cát Tư Hãn trên thảo nguyên", note: "Đã duyệt, dùng lại được" },
+          { id: "lib-sc2", kind: "scene", title: "Cảnh 2 — Đoàn quân vượt sông", note: "Đã duyệt, dùng lại được" }
+        ],
+        "sample-piano": []
+      };
+      var SAMPLE_DATA = {
+        "sample-piano": [{ id: "data-piano-script", kind: "script", title: "Kịch bản video Piano 30 giây", content: "Cảnh 1 (0–10s): Cô Ngọc Minh mở phần mềm Piano. Cảnh 2 (10–20s): bấm thử một phím, nốt nhạc hiện lên. Cảnh 3 (20–30s): kêu gọi tải phần mềm." }],
+        "sample-genghis": [
+          { id: "data-gh-script", kind: "script", title: "Kịch bản phim Thành Cát Tư Hãn 3p20s", content: "5 cảnh, mỗi cảnh ~40 giây, dẫn truyện giọng nam trầm." },
+          { id: "data-gh-tl", kind: "timeline", title: "Bảng mốc thời gian 5 cảnh", content: "Cảnh 1: 0–40s · Cảnh 2: 40–80s · Cảnh 3: 80–120s · Cảnh 4: 120–160s · Cảnh 5: 160–200s." }
+        ]
+      };
+      var SAMPLE_TEMPLATES = [
+        { id: "tpl-a", type: "a", name: "Phim tài liệu lịch sử", description: "Video kể chuyện lịch sử nhiều cảnh — nhân vật đồng bộ, khớp frame nối, giọng dẫn truyện.", steps: ["Chuẩn bị kịch bản + bảng mốc thời gian trước, không giao cho AI", "Chia cảnh: mỗi cảnh 1 prompt riêng, ảnh tham chiếu riêng", "Giữ nhân vật đồng bộ: khuôn mặt, kiểu tóc, trang phục giống hệt mọi cảnh", "Khớp frame nối: frame cuối cảnh trước làm frame đầu cảnh sau", "Giọng đọc chuẩn bị sẵn từ trước rồi đưa vào"], source: "github.com/WeZZard/antigravity-flow · github.com/XuHo-IT/Content-Agent-Kit" },
+        { id: "tpl-c", type: "c", name: "Video Piano 30 giây", description: "Video giới thiệu phần mềm Piano 30 giây — 1 prompt hiện hành, dọc 720×1280, không nhạc.", steps: ["1 prompt hiện hành cho cả video 30 giây", "Dọc 720×1280, motion graphics theo kịch bản, không nhạc", "Ảnh tham chiếu 360° của Cô Ngọc Minh", "Giọng mẫu ấm, chữ lớn rõ ràng, không lỗi chính tả"], source: "Ví dụ chuẩn Word v3 — video giới thiệu phần mềm Piano 30 giây" },
+        { id: "tpl-b", type: "b", name: "Giới thiệu sản phẩm", description: "Video giới thiệu sản phẩm ngắn — brief rõ, cảnh gọn, voiceover + phụ đề.", steps: ["Viết brief: đối tượng, nỗi đau, lợi ích chính của sản phẩm", "Kịch bản theo PAS + danh sách cảnh, tính khung hình", "Voiceover + phụ đề, kiểm tra chất lượng trước khi bàn giao"], source: "github.com/iamaanahmad/agents-video-editing-skills" }
+      ];
+      var sampleMode = { projects: false, templates: false, quota: false };
+      var localProjects = null; /* bản sao mẫu để thêm/xóa local khi API chưa chạy */
+
+      /* ================= 8. HẠN MỨC VIDEO (Dashboard + form) ================= */
+      var videoQuotaCache = null;
+      function renderVideoQuota(container, data) {
+        if (!container) return;
+        var staff = (data && data.staff) || [];
+        var html = "";
+        if (!staff.length && data && typeof data.used === "number") {
+          staff = [{ assignee: data.assignee || displayName() || "—", used: data.used, remaining: data.remaining, limit: data.limit || 10 }];
+        }
+        if (!staff.length) { container.innerHTML = '<p class="hint">Chưa có số liệu hạn mức tuần này.</p>'; return; }
+        staff.forEach(function (row) {
+          var lim = row.limit || 10;
+          var used = row.used || 0;
+          var rem = (row.remaining == null) ? Math.max(0, lim - used) : row.remaining;
+          var pct = lim ? Math.round((used / lim) * 100) : 0;
+          html += '<div class="quota-row"><div><div class="q-name">' + esc(row.assignee || "—") + '</div>' +
+            '<div style="font-size:13px;color:var(--muted);">Hạn mức tính theo video — video 5 cảnh vẫn tính 1 lượt</div></div>' +
+            '<div class="q-nums"><b>' + used + '</b> đã dùng · <b>' + rem + '</b> còn lại / ' + lim + ' lượt</div>' +
+            '<div class="bar"><i class="' + (rem === 0 ? "out" : "") + '" style="width:' + pct + '%"></i></div></div>';
+        });
+        container.innerHTML = html;
+      }
+      function loadVideoQuotaAll() {
+        var list = $("videoQuotaList");
+        var weekEl = $("videoQuotaWeek");
+        if (!api) {
+          sampleMode.quota = true;
+          renderVideoQuota(list, { staff: [{ assignee: "Vũ Phan", used: 3, remaining: 7, limit: 10 }, { assignee: "Cô Ngọc Minh", used: 1, remaining: 9, limit: 10 }], reused_scenes: 4 });
+          if (weekEl) weekEl.textContent = "Tuần này · dữ liệu mẫu";
+          var r = $("videoQuotaReused"); if (r) { r.hidden = false; r.innerHTML = "Số cảnh đã tái dùng từ Kho cảnh/B-roll: <b>4 cảnh</b> (dữ liệu mẫu — API /api/quota/video chưa trả về)."; }
+          return;
+        }
+        apiGet("/api/quota/video").then(function (res) {
+          videoQuotaCache = res;
+          sampleMode.quota = false;
+          renderVideoQuota(list, res);
+          if (weekEl) weekEl.textContent = "Tuần " + esc(res.week || "này");
+          var r2 = $("videoQuotaReused");
+          if (r2) { r2.hidden = false; r2.innerHTML = "Số cảnh đã tái dùng từ Kho cảnh/B-roll: <b>" + (res.reused_scenes || 0) + " cảnh</b>."; }
+        }).catch(function () {
+          sampleMode.quota = true;
+          renderVideoQuota(list, { staff: [{ assignee: "Vũ Phan", used: 3, remaining: 7, limit: 10 }, { assignee: "Cô Ngọc Minh", used: 1, remaining: 9, limit: 10 }], reused_scenes: 4 });
+          if (weekEl) weekEl.textContent = "Tuần này · dữ liệu mẫu (API chưa trả về)";
+          var r3 = $("videoQuotaReused"); if (r3) { r3.hidden = false; r3.innerHTML = "Số cảnh đã tái dùng từ Kho cảnh/B-roll: <b>4 cảnh</b> (dữ liệu mẫu — API /api/quota/video chưa trả về)."; }
+        });
+      }
+      function myVideoQuota(cb) {
+        var name = displayName();
+        if (!api) { cb({ used: 0, remaining: 10, limit: 10, sample: true }); return; }
+        apiGet("/api/quota/video?assignee=" + encodeURIComponent(name)).then(function (res) {
+          cb({ used: res.used || 0, remaining: (res.remaining == null ? 10 : res.remaining), limit: res.limit || 10, sample: false });
+        }).catch(function () { cb({ used: 0, remaining: 10, limit: 10, sample: true }); });
+      }
+
+      /* ================= DỰ ÁN (15) + CHI TIẾT DỰ ÁN (16) ================= */
+      var currentProjectId = null;
+      var currentProject = null;
+      var currentProjectDetail = null;
+      function projectCounts(p) {
+        var c = p.counts || {};
+        return { characters: c.characters || 0, scenes: c.scenes || 0, data: c.data || 0, tasks: c.tasks || 0 };
+      }
+      function renderProjectList(projects, isSample) {
+        var list = $("pj-list");
+        var empty = $("pj-empty");
+        if (!list) return;
+        if (!projects.length) { list.innerHTML = ""; if (empty) empty.hidden = false; return; }
+        if (empty) empty.hidden = true;
+        var html = '<div class="pj-grid">';
+        projects.forEach(function (p) {
+          var c = projectCounts(p);
+          html += '<button type="button" class="pj-card" data-open-project="' + esc(p.id) + '">' +
+            '<h3>' + esc(p.name) + '</h3>' +
+            '<p>' + esc(p.description || "") + '</p>' +
+            '<div class="pj-counts"><span>' + c.characters + ' hồ sơ nhân vật</span><span>' + c.scenes + ' cảnh/B-roll</span><span>' + c.data + ' dữ liệu</span><span>' + c.tasks + ' nhiệm vụ</span></div>' +
+            '<div><span class="pj-status">' + esc(p.status === "done" ? "Hoàn thành" : p.status === "paused" ? "Tạm dừng" : "Đang làm") + '</span>' +
+            (p.assignee_name ? ' · <span style="font-size:13px;color:var(--muted);">Phụ trách: ' + esc(p.assignee_name) + '</span>' : '') + '</div>' +
+            '<span class="btn-run" style="justify-content:center;">Mở dự án</span></button>';
+        });
+        html += "</div>";
+        if (isSample) html += '<p class="hint">Đang dùng dữ liệu mẫu (video Piano Cô Ngọc Minh 30 giây; phim lịch sử Thành Cát Tư Hãn 3p20s, 5 cảnh) — API /api/projects chưa trả về.</p>';
+        list.innerHTML = html;
+      }
+      function loadProjects() {
+        var sel = $("vb-project");
+        if (!api) {
+          sampleMode.projects = true;
+          localProjects = JSON.parse(JSON.stringify(SAMPLE_PROJECTS));
+          renderProjectList(localProjects, true);
+          fillProjectSelect(localProjects);
+          return;
+        }
+        apiGet("/api/projects").then(function (res) {
+          sampleMode.projects = false;
+          localProjects = res.projects || [];
+          renderProjectList(localProjects, false);
+          fillProjectSelect(localProjects);
+        }).catch(function () {
+          sampleMode.projects = true;
+          if (!localProjects) localProjects = JSON.parse(JSON.stringify(SAMPLE_PROJECTS));
+          renderProjectList(localProjects, true);
+          fillProjectSelect(localProjects);
+        });
+      }
+      function fillProjectSelect(projects) {
+        var sel = $("vb-project");
+        if (!sel) return;
+        var cur = sel.value;
+        sel.innerHTML = '<option value="">— Chọn dự án —</option>';
+        projects.forEach(function (p) {
+          var o = document.createElement("option");
+          o.value = p.id; o.textContent = p.name;
+          sel.appendChild(o);
+        });
+        if (cur) sel.value = cur;
+      }
+      var pjNewBtn = $("pj-new-btn");
+      if (pjNewBtn) pjNewBtn.addEventListener("click", function () {
+        var f = $("pj-new-form"); if (f) f.hidden = !f.hidden;
+        var s = $("pj-skill");
+        if (s && s.options.length <= 1) fillSkillSelects();
+      });
+      var pjNewCancel = $("pj-new-cancel");
+      if (pjNewCancel) pjNewCancel.addEventListener("click", function () { var f = $("pj-new-form"); if (f) f.hidden = true; });
+      var pjNewForm = $("pj-new-form");
+      if (pjNewForm) pjNewForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = ($("pj-name").value || "").trim();
+        if (!name) { toast("Nhập tên dự án."); return; }
+        var body = { name: name, description: ($("pj-desc").value || "").trim(), skill_template: $("pj-skill").value || undefined, assignee_name: ($("pj-assignee").value || "").trim() || undefined };
+        function afterCreate(p) {
+          if (!localProjects) localProjects = [];
+          localProjects.unshift(p);
+          renderProjectList(localProjects, sampleMode.projects);
+          fillProjectSelect(localProjects);
+          pjNewForm.hidden = true;
+          pjNewForm.reset();
+          toast("Đã tạo dự án “" + p.name + "”" + (sampleMode.projects ? " (lưu tạm trên trình duyệt — API chưa trả về)." : "."));
+        }
+        if (!api || sampleMode.projects) {
+          afterCreate({ id: "local-" + Date.now(), name: body.name, description: body.description || "", status: "active", skill_template: body.skill_template || "", assignee_name: body.assignee_name || "", counts: { characters: 0, scenes: 0, data: 0, tasks: 0 } });
+          return;
+        }
+        apiCall("/api/projects", "POST", body).then(function (res) {
+          afterCreate(res.project || body);
+        }).catch(function (err) { toast("Không tạo được dự án: " + (err.message || "API chưa trả về.")); });
+      });
+      document.addEventListener("click", function (e) {
+        var t = e.target && e.target.closest ? e.target.closest("[data-open-project]") : null;
+        if (t) { openProject(t.getAttribute("data-open-project")); return; }
+        var d = e.target && e.target.closest ? e.target.closest("[data-open-task-detail]") : null;
+        if (d) {
+          var li = d.closest ? d.closest("[data-task-id]") : null;
+          if (li) openTaskDetail(li.getAttribute("data-task-id"));
+        }
+      });
+      function openProject(id) {
+        currentProjectId = id;
+        if (window.go) window.go("project-detail");
+        renderProjectDetailLoading();
+        if (!api || sampleMode.projects) {
+          var p = (localProjects || []).filter(function (x) { return x.id === id; })[0] || SAMPLE_PROJECTS[0];
+          currentProject = p;
+          currentProjectDetail = {
+            project: p,
+            characters: (SAMPLE_CHARACTERS[id] || []).slice(),
+            library: (SAMPLE_LIBRARY[id] || []).slice(),
+            data: (SAMPLE_DATA[id] || []).slice(),
+            tasks: (window.AppState && window.AppState.tasks ? window.AppState.tasks.filter(function (t) { return t.project_id === id; }) : [])
+          };
+          renderProjectDetail(true);
+          return;
+        }
+        apiGet("/api/projects/" + encodeURIComponent(id)).then(function (res) {
+          currentProject = res.project || {};
+          currentProjectDetail = res;
+          renderProjectDetail(false);
+        }).catch(function (err) {
+          toast("Không tải được dự án: " + (err.message || "API chưa trả về."));
+          if (window.go) window.go("projects");
+        });
+      }
+      function renderProjectDetailLoading() {
+        var n = $("pd-name"); if (n) n.textContent = "Đang tải dự án…";
+        var d = $("pd-desc"); if (d) d.textContent = "";
+        var m = $("pd-meta"); if (m) m.innerHTML = "";
+        var o = $("pd-overview"); if (o) o.innerHTML = '<p class="hint">Đang tải…</p>';
+      }
+      function statusLabel(s) { return s === "done" ? "Hoàn thành" : s === "paused" ? "Tạm dừng" : "Đang làm"; }
+      function renderProjectDetail(isSample) {
+        var p = currentProject || {};
+        var det = currentProjectDetail || {};
+        var n = $("pd-name"); if (n) n.textContent = p.name || "Chi tiết dự án";
+        var d = $("pd-desc"); if (d) d.textContent = p.description || "";
+        var chars = det.characters || [];
+        var lib = det.library || [];
+        var data = det.data || [];
+        var tasks = det.tasks || [];
+        var m = $("pd-meta");
+        if (m) m.innerHTML = '<span>Trạng thái: ' + esc(statusLabel(p.status)) + '</span>' +
+          (p.assignee_name ? '<span>Phụ trách: ' + esc(p.assignee_name) + '</span>' : '') +
+          (p.skill_template ? '<span>Skill mẫu: ' + esc(String(p.skill_template).toUpperCase()) + '</span>' : '') +
+          (isSample ? '<span>Dữ liệu mẫu — API chưa trả về</span>' : '');
+        var o = $("pd-overview");
+        if (o) o.innerHTML = '<div class="pj-counts"><span>' + chars.length + ' hồ sơ nhân vật</span><span>' + lib.length + ' cảnh/B-roll</span><span>' + data.length + ' dữ liệu</span><span>' + tasks.length + ' nhiệm vụ</span></div>' +
+          '<p class="hint" style="margin-top:10px;">Kho của dự án khác không hiện ở đây — nhiệm vụ thuộc dự án nào chỉ gắn được tài sản của dự án đó.</p>' +
+          (tasks.length ? '<h4>Nhiệm vụ thuộc dự án</h4><ul class="tasks">' + tasks.map(function (t) { return "<li class='task' data-task-id='" + esc(t.id) + "'><div><div class='t-name'>" + esc(t.title || "") + "</div><div class='t-meta'>" + esc(t.status || "") + "</div></div></li>"; }).join("") + "</ul>" : '<p class="hint">Chưa có nhiệm vụ nào thuộc dự án này — tạo ở màn Xây dựng kênh, chọn đúng dự án này.</p>');
+        renderCharacters(chars, isSample);
+        renderLibrary(lib, isSample);
+        renderDataList(data, isSample);
+        switchPdTab("overview");
+      }
+      function switchPdTab(tab) {
+        var btns = document.querySelectorAll(".pd-tab");
+        for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("active", btns[i].getAttribute("data-pd-tab") === tab);
+        ["overview", "characters", "library", "data"].forEach(function (k) {
+          var pane = $("pd-tab-" + k);
+          if (pane) pane.hidden = (k !== tab);
+        });
+      }
+      document.addEventListener("click", function (e) {
+        var t = e.target && e.target.closest ? e.target.closest("[data-pd-tab]") : null;
+        if (t) switchPdTab(t.getAttribute("data-pd-tab"));
+      });
+      function renderCharacters(chars, isSample) {
+        var box = $("pd-characters"); if (!box) return;
+        if (!chars.length) { box.innerHTML = '<p class="hint">Chưa có hồ sơ nhân vật nào trong dự án này — bấm “Thêm nhân vật” (vd: Cô Ngọc Minh cho video Piano 30 giây).</p>'; return; }
+        box.innerHTML = chars.map(function (c) {
+          return '<div class="kv-card"><h4>' + esc(c.name) + '</h4>' +
+            '<p>' + esc([c.face_desc, c.hair, c.outfit, c.accessories].filter(Boolean).join(" · ") || "Chưa có mô tả.") + '</p>' +
+            '<div class="form-foot"><button class="btn-ghost btn-sm" type="button" data-char-edit="' + esc(c.id) + '">Sửa hồ sơ</button>' +
+            '<button class="btn-ghost btn-sm" type="button" data-char-del="' + esc(c.id) + '">Xoá</button></div></div>';
+        }).join("") + (isSample ? '<p class="hint">Dữ liệu mẫu — API chưa trả về.</p>' : '');
+      }
+      function renderLibrary(lib, isSample) {
+        var box = $("pd-library"); if (!box) return;
+        if (!lib.length) { box.innerHTML = '<p class="hint">Kho cảnh/B-roll của dự án này đang trống — cảnh đã duyệt lưu vào đây để nhiệm vụ sau dùng lại, không tốn lượt tạo mới.</p>'; return; }
+        box.innerHTML = lib.map(function (it) {
+          return '<div class="kv-card"><h4>' + esc(it.title || it.name || "") + '</h4>' +
+            '<p>' + esc(it.kind || "scene") + (it.note ? " · " + esc(it.note) : "") + '</p>' +
+            '<div class="form-foot"><button class="btn-ghost btn-sm" type="button" data-lib-attach="' + esc(it.id) + '">Gắn vào nhiệm vụ</button>' +
+            '<button class="btn-ghost btn-sm" type="button" data-lib-del="' + esc(it.id) + '">Xoá</button></div></div>';
+        }).join("") + (isSample ? '<p class="hint">Dữ liệu mẫu — API chưa trả về.</p>' : '');
+      }
+      function renderDataList(data, isSample) {
+        var box = $("pd-data"); if (!box) return;
+        if (!data.length) { box.innerHTML = '<p class="hint">Kho dữ liệu của dự án này đang trống — kịch bản, bảng mốc thời gian, file giọng mẫu và nguồn tham khảo lưu ở đây.</p>'; return; }
+        box.innerHTML = data.map(function (it) {
+          return '<div class="kv-card"><h4>' + esc(it.title || "") + '</h4>' +
+            '<p>' + esc(it.kind || "") + (it.content ? " — " + esc(String(it.content).slice(0, 160)) : "") + '</p>' +
+            '<div class="form-foot"><button class="btn-ghost btn-sm" type="button" data-data-del="' + esc(it.id) + '">Xoá</button></div></div>';
+        }).join("") + (isSample ? '<p class="hint">Dữ liệu mẫu — API chưa trả về.</p>' : '');
+      }
+      /* Thêm/Sửa/Xóa kho — gọi API đúng hợp đồng; API chưa chạy thì làm local + báo rõ. */
+      var pdCharAdd = $("pd-char-add");
+      if (pdCharAdd) pdCharAdd.addEventListener("click", function () { var f = $("pd-char-form"); if (f) { f.hidden = !f.hidden; f.reset(); f.removeAttribute("data-edit-id"); } });
+      var pdCharCancel = $("pd-char-cancel");
+      if (pdCharCancel) pdCharCancel.addEventListener("click", function () { var f = $("pd-char-form"); if (f) f.hidden = true; });
+      var pdCharForm = $("pd-char-form");
+      if (pdCharForm) pdCharForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = ($("pd-char-name").value || "").trim();
+        if (!name) { toast("Nhập tên nhân vật."); return; }
+        var body = { name: name, face_desc: $("pd-char-face").value.trim(), hair: $("pd-char-hair").value.trim(), outfit: $("pd-char-outfit").value.trim(), accessories: $("pd-char-acc").value.trim(), images_json: "" };
+        var editId = pdCharForm.getAttribute("data-edit-id");
+        function doneLocal(c) {
+          if (!currentProjectDetail) return;
+          if (editId) {
+            currentProjectDetail.characters = (currentProjectDetail.characters || []).map(function (x) { return x.id === editId ? c : x; });
+          } else {
+            (currentProjectDetail.characters = currentProjectDetail.characters || []).push(c);
+          }
+          renderCharacters(currentProjectDetail.characters, sampleMode.projects);
+          pdCharForm.hidden = true; pdCharForm.reset(); pdCharForm.removeAttribute("data-edit-id");
+        }
+        if (!api || sampleMode.projects || !currentProjectId) {
+          doneLocal({ id: editId || ("local-char-" + Date.now()), name: body.name, face_desc: body.face_desc, hair: body.hair, outfit: body.outfit, accessories: body.accessories });
+          toast("Đã lưu hồ sơ nhân vật (lưu tạm trên trình duyệt — API chưa trả về).");
+          return;
+        }
+        var p = editId
+          ? apiCall("/api/projects/" + encodeURIComponent(currentProjectId) + "/characters/" + encodeURIComponent(editId), "PUT", body)
+          : apiCall("/api/projects/" + encodeURIComponent(currentProjectId) + "/characters", "POST", body);
+        p.then(function (res) { doneLocal(res.character || Object.assign({ id: editId || "" }, body)); toast("Đã lưu hồ sơ nhân vật."); })
+         .catch(function (err) { toast("Không lưu được hồ sơ: " + (err.message || "API chưa trả về.")); });
+      });
+      var pdLibAdd = $("pd-lib-add");
+      if (pdLibAdd) pdLibAdd.addEventListener("click", function () { var f = $("pd-lib-form"); if (f) { f.hidden = !f.hidden; f.reset(); } });
+      var pdLibCancel = $("pd-lib-cancel");
+      if (pdLibCancel) pdLibCancel.addEventListener("click", function () { var f = $("pd-lib-form"); if (f) f.hidden = true; });
+      var pdLibForm = $("pd-lib-form");
+      if (pdLibForm) pdLibForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var title = ($("pd-lib-title").value || "").trim();
+        if (!title) { toast("Nhập tên cảnh / tài sản."); return; }
+        var body = { kind: $("pd-lib-kind").value, title: title, note: $("pd-lib-note").value.trim() };
+        function doneLocal(it) {
+          if (!currentProjectDetail) return;
+          (currentProjectDetail.library = currentProjectDetail.library || []).push(it);
+          renderLibrary(currentProjectDetail.library, sampleMode.projects);
+          pdLibForm.hidden = true; pdLibForm.reset();
+        }
+        if (!api || sampleMode.projects || !currentProjectId) {
+          doneLocal({ id: "local-lib-" + Date.now(), kind: body.kind, title: body.title, note: body.note });
+          toast("Đã thêm vào kho (lưu tạm trên trình duyệt — API chưa trả về).");
+          return;
+        }
+        apiCall("/api/projects/" + encodeURIComponent(currentProjectId) + "/library", "POST", body)
+          .then(function (res) { doneLocal(res.item || Object.assign({ id: "" }, body)); toast("Đã thêm vào kho."); })
+          .catch(function (err) { toast("Không thêm được vào kho: " + (err.message || "API chưa trả về.")); });
+      });
+      var pdDataAdd = $("pd-data-add");
+      if (pdDataAdd) pdDataAdd.addEventListener("click", function () { var f = $("pd-data-form"); if (f) { f.hidden = !f.hidden; f.reset(); } });
+      var pdDataCancel = $("pd-data-cancel");
+      if (pdDataCancel) pdDataCancel.addEventListener("click", function () { var f = $("pd-data-form"); if (f) f.hidden = true; });
+      var pdDataForm = $("pd-data-form");
+      if (pdDataForm) pdDataForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var title = ($("pd-data-title").value || "").trim();
+        if (!title) { toast("Nhập tiêu đề dữ liệu."); return; }
+        var body = { kind: $("pd-data-kind").value, title: title, content: $("pd-data-content").value.trim(), file_ref: "" };
+        function doneLocal(it) {
+          if (!currentProjectDetail) return;
+          (currentProjectDetail.data = currentProjectDetail.data || []).push(it);
+          renderDataList(currentProjectDetail.data, sampleMode.projects);
+          pdDataForm.hidden = true; pdDataForm.reset();
+        }
+        if (!api || sampleMode.projects || !currentProjectId) {
+          doneLocal({ id: "local-data-" + Date.now(), kind: body.kind, title: body.title, content: body.content });
+          toast("Đã thêm dữ liệu (lưu tạm trên trình duyệt — API chưa trả về).");
+          return;
+        }
+        apiCall("/api/projects/" + encodeURIComponent(currentProjectId) + "/data", "POST", body)
+          .then(function (res) { doneLocal(res.item || Object.assign({ id: "" }, body)); toast("Đã thêm dữ liệu."); })
+          .catch(function (err) { toast("Không thêm được dữ liệu: " + (err.message || "API chưa trả về.")); });
+      });
+      document.addEventListener("click", function (e) {
+        var t = e.target && e.target.closest ? e.target.closest("[data-char-edit],[data-char-del],[data-lib-attach],[data-lib-del],[data-data-del]") : null;
+        if (!t || !currentProjectId) return;
+        var id = t.getAttribute("data-char-edit") || t.getAttribute("data-char-del") || t.getAttribute("data-lib-attach") || t.getAttribute("data-lib-del") || t.getAttribute("data-data-del");
+        if (t.hasAttribute("data-char-edit")) {
+          var c = (currentProjectDetail.characters || []).filter(function (x) { return x.id === id; })[0];
+          if (!c) return;
+          var f = $("pd-char-form"); if (!f) return;
+          f.hidden = false; f.setAttribute("data-edit-id", id);
+          $("pd-char-name").value = c.name || ""; $("pd-char-face").value = c.face_desc || "";
+          $("pd-char-hair").value = c.hair || ""; $("pd-char-outfit").value = c.outfit || ""; $("pd-char-acc").value = c.accessories || "";
+          switchPdTab("characters");
+          return;
+        }
+        if (t.hasAttribute("data-lib-attach")) {
+          var taskId = window.prompt ? window.prompt("Gắn cảnh này vào nhiệm vụ nào? Nhập ID nhiệm vụ (xem ID trên thẻ nhiệm vụ):") : "";
+          if (!taskId) return;
+          if (!api || sampleMode.projects) { toast("Đã gắn cảnh vào nhiệm vụ " + taskId + " (lưu tạm — API chưa trả về)."); return; }
+          apiCall("/api/projects/" + encodeURIComponent(currentProjectId) + "/library/" + encodeURIComponent(id) + "/attach", "POST", { task_id: taskId })
+            .then(function () { toast("Đã gắn cảnh vào nhiệm vụ."); })
+            .catch(function (err) { toast("Không gắn được: " + (err.message || "API chưa trả về.")); });
+          return;
+        }
+        if (!window.confirm || !window.confirm("Xoá mục này khỏi kho của dự án?")) return;
+        var kind = t.hasAttribute("data-char-del") ? "characters" : t.hasAttribute("data-lib-del") ? "library" : "data";
+        function removeLocal() {
+          if (!currentProjectDetail) return;
+          currentProjectDetail[kind] = (currentProjectDetail[kind] || []).filter(function (x) { return x.id !== id; });
+          if (kind === "characters") renderCharacters(currentProjectDetail.characters, sampleMode.projects);
+          if (kind === "library") renderLibrary(currentProjectDetail.library, sampleMode.projects);
+          if (kind === "data") renderDataList(currentProjectDetail.data, sampleMode.projects);
+        }
+        if (!api || sampleMode.projects) { removeLocal(); toast("Đã xoá (lưu tạm trên trình duyệt — API chưa trả về)."); return; }
+        apiCall("/api/projects/" + encodeURIComponent(currentProjectId) + "/" + kind + "/" + encodeURIComponent(id), "DELETE")
+          .then(function () { removeLocal(); toast("Đã xoá."); })
+          .catch(function (err) { toast("Không xoá được: " + (err.message || "API chưa trả về.")); });
+      });
+      var pdEditBtn = $("pd-edit-btn");
+      if (pdEditBtn) pdEditBtn.addEventListener("click", function () {
+        var f = $("pd-edit-form"); if (!f || !currentProject) return;
+        f.hidden = !f.hidden;
+        $("pd-name-inp").value = currentProject.name || "";
+        $("pd-desc-inp").value = currentProject.description || "";
+        $("pd-status").value = currentProject.status || "active";
+      });
+      var pdEditCancel = $("pd-edit-cancel");
+      if (pdEditCancel) pdEditCancel.addEventListener("click", function () { var f = $("pd-edit-form"); if (f) f.hidden = true; });
+      var pdEditForm = $("pd-edit-form");
+      if (pdEditForm) pdEditForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!currentProjectId) return;
+        var body = { name: $("pd-name-inp").value.trim(), description: $("pd-desc-inp").value.trim(), status: $("pd-status").value };
+        function doneLocal() {
+          currentProject.name = body.name; currentProject.description = body.description; currentProject.status = body.status;
+          renderProjectDetail(sampleMode.projects);
+          pdEditForm.hidden = true;
+          loadProjects();
+        }
+        if (!api || sampleMode.projects) { doneLocal(); toast("Đã lưu dự án (lưu tạm trên trình duyệt — API chưa trả về)."); return; }
+        apiCall("/api/projects/" + encodeURIComponent(currentProjectId), "PUT", body)
+          .then(function () { doneLocal(); toast("Đã lưu dự án."); })
+          .catch(function (err) { toast("Không lưu được dự án: " + (err.message || "API chưa trả về.")); });
+      });
+
+      /* ================= 7. BỘ SKILL MẪU (14) ================= */
+      var skillTemplates = [];
+      function fillSkillSelects() {
+        var sels = [$("vb-skill"), $("pj-skill")];
+        sels.forEach(function (sel) {
+          if (!sel) return;
+          var cur = sel.value;
+          var first = sel.id === "vb-skill" ? '<option value="">— Không dùng skill mẫu —</option>' : '<option value="">— Chưa gắn skill —</option>';
+          sel.innerHTML = first + skillTemplates.map(function (t) {
+            return '<option value="' + esc(t.id) + '">(' + esc(t.type) + ') ' + esc(t.name) + '</option>';
+          }).join("");
+          if (cur) sel.value = cur;
+        });
+      }
+      function renderSkillList() {
+        var box = $("skill-list"); if (!box) return;
+        if (!skillTemplates.length) { box.innerHTML = '<p class="hint">Chưa có skill mẫu nào.</p>'; return; }
+        box.innerHTML = skillTemplates.map(function (t) {
+          /* steps có thể là chuỗi hoặc object {key,title,text} (API thật trả object). */
+          var steps = (t.steps || []).map(function (s) {
+            if (s && typeof s === "object") return "<li><b>" + esc(s.title || s.key || "") + ":</b> " + esc(s.text || "") + "</li>";
+            return "<li>" + esc(s) + "</li>";
+          }).join("");
+          var src = t.source || "";
+          var srcHtml = "";
+          if (src) {
+            var parts = String(src).split(/[\s,]+/).filter(function (x) { return x.indexOf("http") === 0; });
+            var label = parts.length ? parts.map(function (u) { return '<a href="' + esc(u.replace(/,+$/, "")) + '" target="_blank" rel="noopener">' + esc(u.replace(/,+$/, "")) + '</a>'; }).join(" · ") : esc(src);
+            srcHtml = '<p class="skill-src">Nguồn tham khảo: ' + label + '</p>';
+          }
+          return '<div class="skill-card"><h3><span class="skill-type">(' + esc(t.type) + ')</span>' + esc(t.name) + '</h3>' +
+            '<p>' + esc(t.description || "") + '</p>' +
+            (steps ? "<ol>" + steps + "</ol>" : "") + srcHtml +
+            '<div class="form-foot"><button class="btn-run btn-sm" type="button" data-use-skill="' + esc(t.id) + '">Dùng skill này</button></div></div>';
+        }).join("") + (sampleMode.templates ? '<p class="hint">Dữ liệu mẫu — API /api/skill-templates chưa trả về (thứ tự a → c → b đã chốt).</p>' : "");
+      }
+      function loadSkillTemplates() {
+        if (!api) {
+          sampleMode.templates = true;
+          skillTemplates = SAMPLE_TEMPLATES.slice();
+          fillSkillSelects(); renderSkillList();
+          return;
+        }
+        apiGet("/api/skill-templates").then(function (res) {
+          sampleMode.templates = false;
+          skillTemplates = (res.templates || []).slice();
+          skillTemplates.sort(function (a, b) {
+            var order = { a: 0, c: 1, b: 2 };
+            return (order[a.type] == null ? 9 : order[a.type]) - (order[b.type] == null ? 9 : order[b.type]);
+          });
+          fillSkillSelects(); renderSkillList();
+        }).catch(function () {
+          sampleMode.templates = true;
+          skillTemplates = SAMPLE_TEMPLATES.slice();
+          fillSkillSelects(); renderSkillList();
+        });
+      }
+      document.addEventListener("click", function (e) {
+        var t = e.target && e.target.closest ? e.target.closest("[data-use-skill]") : null;
+        if (!t) return;
+        var tpl = skillTemplates.filter(function (x) { return x.id === t.getAttribute("data-use-skill"); })[0];
+        if (!tpl) return;
+        applySkillToBrief(tpl);
+        if (window.go) window.go("kenh");
+        toast("Đã nạp skill “" + tpl.name + "” vào form dựng video.");
+      });
+      function applySkillToBrief(tpl) {
+        var sel = $("vb-skill"); if (sel) sel.value = tpl.id;
+        var kind = $("vb-kind"); if (kind) { kind.value = "video"; toggleBrief(true); }
+        var script = $("vb-script");
+        if (tpl.type === "c") {
+          if (script) script.value = "Cảnh 1 (0–10s): Cô Ngọc Minh mở phần mềm Piano, giới thiệu màn hình chính.\nCảnh 2 (10–20s): Bấm thử một phím, nốt nhạc hiện lên, chữ lớn rõ ràng.\nCảnh 3 (20–30s): Kêu gọi tải phần mềm Piano.";
+          setTimeline([{ start: 0, end: 10, narration: "Cô Ngọc Minh mở phần mềm Piano, giới thiệu màn hình chính." }, { start: 10, end: 20, narration: "Bấm thử một phím — nốt nhạc hiện lên." }, { start: 20, end: 30, narration: "Kêu gọi tải phần mềm Piano." }]);
+          var dur = $("vb-duration"); if (dur) dur.value = 30;
+          var ratio = $("vb-ratio"); if (ratio) ratio.value = "9:16";
+        } else if (tpl.type === "a") {
+          if (script) script.value = "Phim lịch sử Thành Cát Tư Hãn — 3 phút 20 giây, 5 cảnh, mỗi cảnh ~40 giây, giọng dẫn truyện nam trầm.";
+          setTimeline([
+            { start: 0, end: 40, narration: "Cảnh 1: Thành Cát Tư Hãn trên thảo nguyên." },
+            { start: 40, end: 80, narration: "Cảnh 2: Đoàn quân vượt sông." },
+            { start: 80, end: 120, narration: "Cảnh 3: Trận đánh lớn." },
+            { start: 120, end: 160, narration: "Cảnh 4: Thống nhất các bộ tộc." },
+            { start: 160, end: 200, narration: "Cảnh 5: Đế chế Mông Cổ hình thành." }
+          ]);
+          var dur2 = $("vb-duration"); if (dur2) dur2.value = 200;
+        } else {
+          if (script) script.value = "Mở đầu bằng nỗi đau khách hàng → giới thiệu sản phẩm là một phần giải pháp → kêu gọi hành động rõ ràng.";
+          setTimeline([{ start: 0, end: 15, narration: "Nỗi đau khách hàng." }, { start: 15, end: 40, narration: "Sản phẩm giải quyết ra sao." }, { start: 40, end: 60, narration: "Kêu gọi hành động." }]);
+          var dur3 = $("vb-duration"); if (dur3) dur3.value = 60;
+        }
+        updateModeLine();
+      }
+
+      /* ================= 3. FORM DỰNG VIDEO — BRIEF 6 MỤC (màn 11) ================= */
+      var vbScenes = [];
+      var vbQuota = { used: 0, remaining: 10, limit: 10, sample: true };
+      function fileName(input) {
+        if (!input || !input.files || !input.files.length) return "";
+        return input.files[0].name || "";
+      }
+      function setTimeline(rows) {
+        vbScenes = rows.map(function (r, i) {
+          return { start: r.start || 0, end: r.end || 0, narration: r.narration || "", prompt: r.prompt || "", image_ref: r.image_ref || "", frame_link: (i === 0 ? "" : (r.frame_link || "")) };
+        });
+        renderTimeline();
+        renderSceneCards();
+        updateModeLine();
+      }
+      function renderTimeline() {
+        var box = $("vb-timeline"); if (!box) return;
+        if (!vbScenes.length) { box.innerHTML = '<p class="hint">Chưa có mốc thời gian — bấm “Thêm cảnh / mốc thời gian”.</p>'; return; }
+        box.innerHTML = vbScenes.map(function (sc, i) {
+          return '<div class="vb-tl-row" data-tl="' + i + '">' +
+            '<input type="number" min="0" step="1" value="' + sc.start + '" data-tl-start aria-label="Bắt đầu (giây)" />' +
+            '<input type="number" min="0" step="1" value="' + sc.end + '" data-tl-end aria-label="Kết thúc (giây)" />' +
+            '<input type="text" value="' + esc(sc.narration) + '" data-tl-nar placeholder="Câu thuyết minh — vd: Cô Ngọc Minh mở phần mềm Piano" aria-label="Câu thuyết minh" />' +
+            '<button class="btn-ghost btn-sm" type="button" data-tl-del aria-label="Xoá mốc này">Xoá</button></div>';
+        }).join("");
+      }
+      function renderSceneCards() {
+        var wrap = $("vb-scenes"); if (!wrap) return;
+        var longMode = isLongVideo();
+        if (!longMode) { wrap.innerHTML = ""; return; }
+        wrap.innerHTML = vbScenes.map(function (sc, i) {
+          return '<div class="vb-sc-row" data-sc="' + i + '"><div class="vb-sc-body">' +
+            '<div class="vb-sc-meta"><b>Cảnh ' + (i + 1) + '</b> · ' + sc.start + '–' + sc.end + 's · ' + esc(sc.narration || "Chưa có thuyết minh") + '</div>' +
+            '<div class="vb-sc-meta">Prompt: ' + esc(sc.prompt || "— dùng prompt chung của video") + '</div>' +
+            '<div class="vb-sc-meta">Ảnh riêng: ' + esc(sc.image_ref || "— mặc định lấy từ bộ 360°") + ' · Frame nối: ' + esc(i === 0 ? "— (cảnh 1 không cần)" : (sc.frame_link || "— chưa có")) + '</div>' +
+            '<div class="vb-sc-edit" data-sc-edit hidden>' +
+            '<label style="font-size:13px;font-weight:700;color:var(--ink);">Prompt riêng của cảnh</label>' +
+            '<textarea data-sc-prompt rows="2" placeholder="Prompt hiện hành riêng của cảnh này">' + esc(sc.prompt || "") + '</textarea>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
+            '<input type="number" min="0" step="1" value="' + sc.start + '" data-sc-start aria-label="Bắt đầu (giây)" />' +
+            '<input type="number" min="0" step="1" value="' + sc.end + '" data-sc-end aria-label="Kết thúc (giây)" /></div>' +
+            '<input type="text" value="' + esc(sc.narration) + '" data-sc-nar placeholder="Câu thuyết minh" />' +
+            '<input type="text" value="' + esc(sc.image_ref) + '" data-sc-img placeholder="Ảnh riêng của cảnh (tên file / link)" />' +
+            '<input type="text" value="' + esc(sc.frame_link) + '" data-sc-frame placeholder="Frame nối (frame cuối cảnh trước)" ' + (i === 0 ? "disabled" : "") + ' />' +
+            '<div class="form-foot"><button class="btn-run btn-sm" type="button" data-sc-save>Lưu cảnh</button>' +
+            '<button class="btn-ghost btn-sm" type="button" data-sc-cancel>Huỷ</button></div></div>' +
+            '</div><button class="btn-ghost btn-sm" type="button" data-sc-toggle>Sửa cảnh</button></div>';
+        }).join("");
+      }
+      function isLongVideo() {
+        var d = $("vb-duration");
+        var v = d ? parseInt(d.value, 10) : 0;
+        return !!(v && v > 60);
+      }
+      function updateModeLine() {
+        var d = $("vb-duration");
+        var v = d ? parseInt(d.value, 10) : 0;
+        var longMode = isLongVideo();
+        var line = $("vb-mode-line");
+        if (line) line.innerHTML = "Chế độ: <b>" + (longMode ? "video dài" : "video ngắn") + "</b> — " + (longMode ? "chia cảnh, mỗi cảnh 1 nhiệm vụ con riêng." : "1 prompt cho cả video.");
+        var sec = $("vb-scenes-sec"); if (sec) sec.hidden = !longMode;
+        var wrap = $("vb-scenes-wrap"); if (wrap) wrap.hidden = !longMode;
+        var est = $("vb-clip-est");
+        if (est) est.textContent = "Ước tính: " + (longMode ? vbScenes.length + " clip theo " + vbScenes.length + " cảnh" : "1 clip (video ngắn)") + " — chỉ tham khảo, hạn mức vẫn tính 1 lượt cho cả video.";
+        renderSceneCards();
+      }
+      function toggleBrief(show) {
+        var b = $("videoBrief"); if (b) b.hidden = !show;
+      }
+      function refreshBriefQuota() {
+        var line = $("vb-quota-line");
+        myVideoQuota(function (q) {
+          vbQuota = q;
+          if (line) line.innerHTML = "Hạn mức video tuần này của <b>" + esc(displayName() || "bạn") + "</b>: đã dùng <b>" + q.used + "</b> / " + q.limit + " lượt — còn lại <b>" + q.remaining + "</b> lượt." + (q.sample ? " (dữ liệu mẫu — API /api/quota/video chưa trả về)" : "");
+          updateAssignLock();
+        });
+      }
+      function updateAssignLock() {
+        var form = document.querySelector('.screen[data-screen="kenh"] form[data-assign]');
+        if (!form) return;
+        var btn = form.querySelector(".btn-run[type='submit']");
+        var err = $("vb-error");
+        var kind = $("vb-kind");
+        var isVideo = kind && kind.value === "video";
+        if (btn && isVideo && vbQuota.remaining <= 0) {
+          btn.disabled = true;
+          if (err) { err.hidden = false; err.textContent = "Bạn đã hết lượt video tuần này (đã dùng " + vbQuota.used + "/" + vbQuota.limit + " lượt) — nút giao việc đã khóa, chờ làm mới tuần sau."; }
+        } else {
+          if (btn) btn.disabled = false;
+          if (err && !err.hidden && err.textContent.indexOf("hết lượt") !== -1) err.hidden = true;
+        }
+      }
+      var vbKind = $("vb-kind");
+      if (vbKind) vbKind.addEventListener("change", function () { toggleBrief(this.value === "video"); updateAssignLock(); });
+      var vbDuration = $("vb-duration");
+      if (vbDuration) vbDuration.addEventListener("input", updateModeLine);
+      var vbAddScene = $("vb-add-scene");
+      if (vbAddScene) vbAddScene.addEventListener("click", function () {
+        var last = vbScenes[vbScenes.length - 1];
+        var start = last ? last.end : 0;
+        vbScenes.push({ start: start, end: start + 10, narration: "", prompt: "", image_ref: "", frame_link: "" });
+        renderTimeline(); renderSceneCards(); updateModeLine();
+      });
+      var vbAddSceneLong = $("vb-add-scene-long");
+      if (vbAddSceneLong) vbAddSceneLong.addEventListener("click", function () { if (vbAddScene) vbAddScene.click(); });
+      var vbTimeline = $("vb-timeline");
+      if (vbTimeline) vbTimeline.addEventListener("input", function (e) {
+        var row = e.target.closest ? e.target.closest("[data-tl]") : null;
+        if (!row) return;
+        var i = parseInt(row.getAttribute("data-tl"), 10);
+        if (e.target.hasAttribute("data-tl-start")) vbScenes[i].start = parseInt(e.target.value, 10) || 0;
+        if (e.target.hasAttribute("data-tl-end")) vbScenes[i].end = parseInt(e.target.value, 10) || 0;
+        if (e.target.hasAttribute("data-tl-nar")) vbScenes[i].narration = e.target.value;
+        updateModeLine();
+      });
+      if (vbTimeline) vbTimeline.addEventListener("click", function (e) {
+        var del = e.target && e.target.closest ? e.target.closest("[data-tl-del]") : null;
+        if (!del) return;
+        var row = del.closest("[data-tl]");
+        var i = parseInt(row.getAttribute("data-tl"), 10);
+        vbScenes.splice(i, 1);
+        renderTimeline(); renderSceneCards(); updateModeLine();
+      });
+      var vbScenesBox = $("vb-scenes");
+      if (vbScenesBox) vbScenesBox.addEventListener("click", function (e) {
+        var card = e.target && e.target.closest ? e.target.closest("[data-sc]") : null;
+        if (!card) return;
+        var i = parseInt(card.getAttribute("data-sc"), 10);
+        var edit = card.querySelector("[data-sc-edit]");
+        if (e.target.closest("[data-sc-toggle]")) { if (edit) edit.hidden = !edit.hidden; return; }
+        if (e.target.closest("[data-sc-cancel]")) { if (edit) edit.hidden = true; renderSceneCards(); return; }
+        if (e.target.closest("[data-sc-save]")) {
+          var sc = vbScenes[i];
+          sc.prompt = card.querySelector("[data-sc-prompt]").value;
+          sc.start = parseInt(card.querySelector("[data-sc-start]").value, 10) || 0;
+          sc.end = parseInt(card.querySelector("[data-sc-end]").value, 10) || 0;
+          sc.narration = card.querySelector("[data-sc-nar]").value;
+          sc.image_ref = card.querySelector("[data-sc-img]").value;
+          var fr = card.querySelector("[data-sc-frame]");
+          if (fr && !fr.disabled) sc.frame_link = fr.value;
+          renderTimeline(); renderSceneCards(); updateModeLine();
+          toast("Đã lưu cảnh " + (i + 1) + " — giao lại chỉ cảnh này, không tạo nhiệm vụ mới, không trừ thêm lượt.");
+        }
+      });
+      var vbSkill = $("vb-skill");
+      if (vbSkill) vbSkill.addEventListener("change", function () {
+        var tpl = skillTemplates.filter(function (x) { return x.id === this.value; }.bind(this))[0];
+        if (tpl) applySkillToBrief(tpl);
+      });
+      var vbProject = $("vb-project");
+      if (vbProject) vbProject.addEventListener("change", function () { loadBriefCharacters(this.value); });
+      function loadBriefCharacters(projectId) {
+        var sel = $("vb-character"); if (!sel) return;
+        sel.innerHTML = '<option value="">— Chọn hồ sơ nhân vật —</option>';
+        if (!projectId) return;
+        function fill(chars) {
+          chars.forEach(function (c) {
+            var o = document.createElement("option");
+            o.value = c.id; o.textContent = c.name;
+            sel.appendChild(o);
+          });
+        }
+        if (!api || sampleMode.projects) { fill(SAMPLE_CHARACTERS[projectId] || []); return; }
+        apiGet("/api/projects/" + encodeURIComponent(projectId) + "/characters").then(function (res) { fill(res.characters || []); })
+          .catch(function () { fill(SAMPLE_CHARACTERS[projectId] || []); });
+      }
+      var vbAssignee = $("vb-assignee");
+      if (vbAssignee && !vbAssignee.value) vbAssignee.value = displayName();
+      /* Mặc định: video Piano 30 giây (ví dụ chuẩn Word v3). */
+      setTimeline([
+        { start: 0, end: 10, narration: "Cô Ngọc Minh mở phần mềm Piano, giới thiệu màn hình chính." },
+        { start: 10, end: 20, narration: "Bấm thử một phím — nốt nhạc hiện lên." },
+        { start: 20, end: 30, narration: "Kêu gọi tải phần mềm Piano." }
+      ]);
+      toggleBrief(true);
+      refreshBriefQuota();
+      loadProjects();
+      loadSkillTemplates();
+      /* ---- Gửi nhiệm vụ video: POST /api/tasks theo đúng hợp đồng ---- */
+      window.LunaVideo = {
+        handleAssign: function (form) {
+          var scr = form.closest ? form.closest("[data-screen]") : null;
+          if (!scr || scr.getAttribute("data-screen") !== "kenh") return false;
+          var kind = $("vb-kind");
+          if (!kind || kind.value !== "video") return false;
+          var err = $("vb-error");
+          function fail(msg) { if (err) { err.hidden = false; err.textContent = msg; } toast(msg); return true; }
+          var prompt = ($("vb-prompt").value || "").trim();
+          var duration = parseInt(($("vb-duration").value || ""), 10);
+          var assignee = ($("vb-assignee").value || "").trim() || displayName();
+          var projectId = $("vb-project").value || "";
+          if (!prompt) return fail("Thiếu prompt — nhập prompt hiện hành của video (mục 2).");
+          if (!duration || duration < 1) return fail("Nhập thời lượng video (giây) — mục 5.");
+          if (!projectId) return fail("Chọn dự án cho video này — kho nhân vật/cảnh/giọng lấy theo dự án.");
+          if (vbQuota.remaining <= 0) return fail("Bạn đã hết lượt video tuần này (đã dùng " + vbQuota.used + "/" + vbQuota.limit + " lượt) — nút giao việc đã khóa.");
+          var topic = ($("kenh-topic").value || "").trim();
+          var title = topic || ("Video " + (duration <= 60 ? "ngắn " : "dài ") + duration + " giây — " + (prompt.slice(0, 60) || "dựng video"));
+          var longMode = duration > 60;
+          var timeline = vbScenes.map(function (sc) { return { start: sc.start, end: sc.end, narration: sc.narration, image_ref: sc.image_ref || undefined, frame_link: sc.frame_link || undefined }; });
+          var scenes = longMode ? vbScenes.map(function (sc) { return { start: sc.start, end: sc.end, narration: sc.narration, image_ref: sc.image_ref || "", frame_link: sc.frame_link || "", prompt: sc.prompt || prompt }; }) : [];
+          var keepChar = $("vb-keep-char") && $("vb-keep-char").checked;
+          var video = {
+            mode: longMode ? "long" : "short",
+            duration_sec: duration,
+            style: $("vb-style").value,
+            camera: $("vb-camera").value,
+            prompt: prompt,
+            script: ($("vb-script").value || "").trim(),
+            timeline: timeline,
+            voice_sample: fileName($("vb-voice-file")) || ($("vb-voice").value || ""),
+            character_id: keepChar ? ($("vb-character").value || "") : "",
+            skill_template: $("vb-skill").value || "",
+            scenes: scenes,
+            ratio: $("vb-ratio").value,
+            voice: $("vb-voice").value || "",
+            ref_360: { front: fileName($("vb-ref-front")), side45: fileName($("vb-ref-side")), full: fileName($("vb-ref-full")) },
+            keep_character: !!keepChar
+          };
+          var dueVal = $("vb-due").value || "";
+          var body = {
+            feature: "kenh",
+            title: title,
+            assignee_name: assignee,
+            project_id: projectId,
+            due_at: dueVal ? new Date(dueVal).toISOString() : undefined,
+            video: video,
+            payload: { feature: "kenh", title: title, topic: topic, platform: ($("kenh-platform").value || ""), video: video, prompt: prompt }
+          };
+          var btn = form.querySelector(".btn-run[type='submit']");
+          if (btn) btn.disabled = true;
+          if (!api) {
+            if (btn) btn.disabled = false;
+            return fail("Không gọi được API /api/tasks (backend chưa chạy) — nhiệm vụ chưa được tạo. Kiểm tra lại khi backend chạy.");
+          }
+          apiCall("/api/tasks", "POST", body).then(function (res) {
+            var task = res.task || {};
+            var list = scr.querySelector('ul.tasks[data-tasks="kenh"]');
+            if (list && window.AppRuntime && window.AppRuntime.renderTaskItem) {
+              var li = window.AppRuntime.renderTaskItem(task);
+              var empty = list.querySelector(".plan-empty");
+              if (empty) empty.remove();
+              list.insertBefore(li, list.firstChild);
+            }
+            toast("Đã giao việc dựng video cho " + assignee + " — " + (longMode ? "video dài, " + scenes.length + " cảnh, tính 1 lượt." : "video ngắn, 1 prompt, tính 1 lượt."));
+            if (window.AppBackend && window.AppBackend.afterTaskChange) window.AppBackend.afterTaskChange();
+            refreshBriefQuota();
+            loadVideoQuotaAll();
+            form.reset();
+            setTimeline([
+              { start: 0, end: 10, narration: "Cô Ngọc Minh mở phần mềm Piano, giới thiệu màn hình chính." },
+              { start: 10, end: 20, narration: "Bấm thử một phím — nốt nhạc hiện lên." },
+              { start: 20, end: 30, narration: "Kêu gọi tải phần mềm Piano." }
+            ]);
+            if ($("vb-assignee")) $("vb-assignee").value = displayName();
+            if (err) err.hidden = true;
+          }).catch(function (e) {
+            toast("Không giao được việc: " + (e.message || "API chưa trả về."));
+            if (err) { err.hidden = false; err.textContent = "Không giao được việc: " + (e.message || "API chưa trả về — backend có thể chưa chạy."); }
+          }).then(function () { if (btn) btn.disabled = false; });
+          return true;
+        }
+      };
+
+      /* ================= 4. CHI TIẾT NHIỆM VỤ (màn 4) ================= */
+      var REVIEW_ITEMS = [
+        { k: "prompt", label: "Đúng prompt" },
+        { k: "ratio", label: "Đúng tỉ lệ / thời lượng" },
+        { k: "character", label: "Nhân vật đồng bộ" },
+        { k: "voice", label: "Giọng khớp hình" },
+        { k: "frame", label: "Frame nối khớp" }
+      ];
+      var tdTask = null;
+      var tdScenes = [];
+      var tdRounds = 0;
+      var tdBackTo = "kenh";
+      function taskPrompt(t) {
+        var p = t.payload || {};
+        if (p.video && p.video.prompt) return p.video.prompt;
+        if (p.prompt) return p.prompt;
+        return t.title || "";
+      }
+      function taskVideo(t) {
+        var p = t.payload || {};
+        return (p.video && typeof p.video === "object") ? p.video : null;
+      }
+      function openTaskDetail(id) {
+        tdBackTo = (window.currentScreen && window.currentScreen !== "task-detail") ? window.currentScreen : "kenh";
+        if (window.go) window.go("task-detail");
+        var title = $("td-title"); if (title) title.textContent = "Đang tải nhiệm vụ…";
+        var pr = $("td-prompt"); if (pr) pr.textContent = "—";
+        var sc = $("td-scenes"); if (sc) sc.innerHTML = '<p class="hint">Đang tải…</p>';
+        var tl = $("td-timeline"); if (tl) tl.innerHTML = "";
+        var ed = $("td-scene-editor"); if (ed) ed.hidden = true;
+        var rm = $("td-review-msg"); if (rm) rm.textContent = "";
+        if (!api) {
+          renderTaskDetail({
+            id: id, title: "Video giới thiệu phần mềm Piano 30 giây", feature: "kenh", status: "review",
+            assignee_name: displayName() || "Cô Ngọc Minh",
+            payload: { video: { mode: "short", duration_sec: 30, prompt: "Video giới thiệu phần mềm Piano 30 giây, dọc 720×1280, không nhạc, motion graphics theo kịch bản — Cô Ngọc Minh hướng dẫn từng bước, giọng đọc ấm, chữ lớn rõ ràng, không lỗi chính tả.", timeline: [{ start: 0, end: 10, narration: "Cô Ngọc Minh mở phần mềm Piano." }, { start: 10, end: 20, narration: "Bấm thử một phím — nốt nhạc hiện lên." }, { start: 20, end: 30, narration: "Kêu gọi tải phần mềm Piano." }] } }
+          }, [], true);
+          return;
+        }
+        apiGet("/api/tasks/" + encodeURIComponent(id)).then(function (res) {
+          var t = res.task || {};
+          apiGet("/api/tasks/" + encodeURIComponent(id) + "/scenes").then(function (sres) {
+            renderTaskDetail(t, (sres && sres.scenes) || [], false);
+          }).catch(function () {
+            var v = taskVideo(t);
+            var local = (v && (v.scenes || v.timeline)) || [];
+            renderTaskDetail(t, local, false, true);
+          });
+        }).catch(function (err) {
+          toast("Không tải được nhiệm vụ: " + (err.message || "API chưa trả về."));
+          if (window.go) window.go(tdBackTo);
+        });
+      }
+      // B2 (27/11): GET /api/tasks/[id]/scenes trả về mảng taskRow — dữ liệu
+      // cảnh nằm trong payload.scene.{index,start,end,narration,image_ref,
+      // frame_link}, prompt của cảnh nằm trong payload.prompt (xem
+      // functions/api/tasks/[id]/scenes.js + _lib/task-row.js). Chuẩn hoá về
+      // dạng phẳng {id,index,start,end,narration,prompt,image_ref,frame_link,
+      // status,local} để renderTaskDetail / openSceneEditor / nút Lưu dùng
+      // chung. index giữ nguyên dạng 0-based của server (hiển thị +1).
+      // start/end chịu cả số, chuỗi số ("0"/"40") lẫn chuỗi "m:ss"
+      // ("0:35"/"1:15" — đúng dạng đã seed trong D1 local) và "h:mm:ss".
+      // Đồng thời chịu cả dạng phẳng cũ (cảnh local từ payload
+      // video.scenes/timeline, hoặc tdScenes đã chuẩn hoá rồi truyền lại
+      // qua renderTaskDetail).
+      function sceneNum(v, dflt) { var n = parseInt(v, 10); return isNaN(n) ? dflt : n; }
+      function sceneSeconds(v, dflt) {
+        if (v == null || v === "") return dflt;
+        if (typeof v === "number") return isNaN(v) ? dflt : v;
+        var s = String(v).trim();
+        if (/^\d+(\.\d+)?$/.test(s)) return parseFloat(s);
+        var parts = s.split(":").map(function (x) { return parseFloat(x); });
+        if (parts.length > 1 && parts.every(function (x) { return !isNaN(x); })) {
+          var total = 0; for (var k = 0; k < parts.length; k++) total = total * 60 + parts[k];
+          return total;
+        }
+        var n = parseInt(s, 10); return isNaN(n) ? dflt : n;
+      }
+      function normalizeTaskScene(s, i, scenesLocal) {
+        s = s || {};
+        var p = (s.payload && typeof s.payload === "object") ? s.payload : null;
+        var sc = (p && p.scene && typeof p.scene === "object") ? p.scene : null;
+        var flat = sc || s;
+        var idx = (sc && sc.index != null) ? sc.index : s.index;
+        return {
+          id: s.id || ("local-" + i),
+          index: sceneNum(idx, i),
+          start: sceneSeconds(flat.start, 0),
+          end: sceneSeconds(flat.end, 0),
+          narration: flat.narration || "",
+          prompt: (p && p.prompt) || s.prompt || "",
+          image_ref: flat.image_ref || "",
+          frame_link: flat.frame_link || "",
+          status: s.status || "waiting",
+          local: !!scenesLocal || !s.id
+        };
+      }
+      function renderTaskDetail(t, scenes, isSample, scenesLocal) {
+        tdTask = t;
+        tdScenes = (scenes || []).map(function (s, i) { return normalizeTaskScene(s, i, scenesLocal); });
+        tdRounds = (t.review_rounds || (t.payload && t.payload.review_rounds) || 0);
+        var title = $("td-title"); if (title) title.textContent = t.title || "Chi tiết nhiệm vụ";
+        var meta = $("td-meta");
+        if (meta) meta.textContent = "Người nhận: " + (t.assignee_name || t.user_name || "—") + " · Trạng thái: " + (t.status || "—") + " · Tính năng: " + (t.feature || "—") + (isSample ? " · Dữ liệu mẫu — API chưa trả về" : "");
+        var pr = $("td-prompt"); if (pr) pr.textContent = taskPrompt(t);
+        var v = taskVideo(t);
+        var longMode = v && v.mode === "long";
+        var scBox = $("td-scenes");
+        if (scBox) {
+          if (!longMode) {
+            scBox.innerHTML = '<p class="hint">Video ngắn — không chia cảnh. Hàng mốc thời gian bên dưới là ô nhập được.</p>';
+          } else if (!tdScenes.length) {
+            scBox.innerHTML = '<p class="hint">Video dài nhưng chưa có cảnh nào trên server — kiểm tra lại sau khi Luna chia cảnh.</p>';
+          } else {
+            scBox.innerHTML = tdScenes.map(function (s, i) {
+              return '<div class="vb-sc-row"><div class="vb-sc-body">' +
+                '<div class="vb-sc-meta"><b>Cảnh ' + (s.index + 1) + '</b> · ' + s.start + '–' + s.end + 's · Trạng thái: ' + esc(s.status) + '</div>' +
+                '<div class="vb-sc-meta">Prompt: ' + esc(s.prompt || "— dùng prompt chung") + '</div>' +
+                '<div class="vb-sc-meta">' + esc(s.narration || "") + ' · Ảnh: ' + esc(s.image_ref || "—") + ' · Frame nối: ' + esc(s.frame_link || "—") + '</div>' +
+                '</div><button class="btn-ghost btn-sm" type="button" data-td-edit-scene="' + i + '">Sửa cảnh</button></div>';
+            }).join("") + (scenesLocal ? '<p class="hint">Cảnh lấy từ payload của nhiệm vụ (chưa có cảnh riêng trên server).</p>' : "");
+          }
+        }
+        var tlBox = $("td-timeline");
+        if (tlBox) {
+          var rows = tdScenes.length ? tdScenes : (((v && v.timeline) || []).map(function (r, i) { return { id: "local-" + i, start: r.start || 0, end: r.end || 0, narration: r.narration || "", local: true }; }));
+          if (!rows.length) { tlBox.innerHTML = '<p class="hint">Chưa có bảng mốc thời gian.</p>'; }
+          else {
+            tlBox.innerHTML = rows.map(function (r, i) {
+              return '<div class="vb-tl-row" data-td-tl="' + i + '">' +
+                '<input type="number" min="0" step="1" value="' + r.start + '" data-td-start aria-label="Bắt đầu (giây)" />' +
+                '<input type="number" min="0" step="1" value="' + r.end + '" data-td-end aria-label="Kết thúc (giây)" />' +
+                '<input type="text" value="' + esc(r.narration) + '" data-td-nar placeholder="Câu thuyết minh" aria-label="Câu thuyết minh" />' +
+                '<button class="btn-ghost btn-sm" type="button" data-td-edit-scene="' + i + '">Sửa cảnh</button></div>';
+            }).join("");
+          }
+          var tlFoot = $("td-timeline-foot");
+          if (tlFoot) tlFoot.hidden = !rows.length;
+        }
+        renderReviewForm();
+        var q = $("td-quota");
+        if (q) {
+          myVideoQuota(function (qq) {
+            q.textContent = "Hạn mức video tuần này của " + (t.assignee_name || displayName() || "—") + ": đã dùng " + qq.used + " · còn lại " + qq.remaining + "/" + qq.limit + " lượt" + (qq.sample ? " (dữ liệu mẫu)" : "");
+          });
+        }
+      }
+      function renderReviewForm() {
+        var box = $("td-review"); if (!box) return;
+        var rows = REVIEW_ITEMS.map(function (it) {
+          return '<tr><td>' + esc(it.label) + '</td><td><select data-rv="' + it.k + '" aria-label="' + esc(it.label) + '"><option value="pass">Đạt</option><option value="fail">Chưa đạt</option></select></td></tr>';
+        }).join("");
+        box.innerHTML = '<table class="review-table"><thead><tr><th>Mục chấm</th><th>Kết quả</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+          '<p class="rounds-note' + (tdRounds >= 3 ? " over" : "") + '" id="td-rounds">Vòng sửa: ' + tdRounds + ' / 3' + (tdRounds >= 3 ? ' — đã hết 3 vòng: Luna viết lại prompt gốc, không giao lại mãi và không báo anh.' : '') + '</p>';
+        var btn = $("td-review-submit");
+        if (btn) btn.disabled = tdRounds >= 3;
+      }
+      document.addEventListener("click", function (e) {
+        var t = e.target && e.target.closest ? e.target.closest("[data-td-edit-scene]") : null;
+        if (!t) return;
+        var i = parseInt(t.getAttribute("data-td-edit-scene"), 10);
+        openSceneEditor(i);
+      });
+      var tdEditorScene = -1;
+      function openSceneEditor(i) {
+        var rows = tdScenes.length ? tdScenes : [];
+        var sc = rows[i];
+        if (!sc) { toast("Cảnh này chưa có trên server — mở bảng mốc thời gian để sửa trực tiếp."); return; }
+        tdEditorScene = i;
+        var ed = $("td-scene-editor"); if (!ed) return;
+        ed.hidden = false;
+        var tt = $("td-editor-title"); if (tt) tt.textContent = "Sửa cảnh " + (sc.index + 1) + " — giao lại chỉ cảnh này";
+        $("td-sc-prompt").value = sc.prompt || "";
+        $("td-sc-start").value = sc.start;
+        $("td-sc-end").value = sc.end;
+        $("td-sc-narration").value = sc.narration || "";
+        $("td-sc-image").value = sc.image_ref || "";
+        $("td-sc-frame").value = sc.frame_link || "";
+        if (ed.scrollIntoView) ed.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      var tdScSave = $("td-sc-save");
+      if (tdScSave) tdScSave.addEventListener("click", function () {
+        if (tdEditorScene < 0 || !tdTask) return;
+        var sc = tdScenes[tdEditorScene];
+        var promptVal = ($("td-sc-prompt").value || "").trim();
+        if (!promptVal) { toast("Nhập prompt mới cho cảnh trước khi lưu — để trống backend trả lỗi 400."); return; }
+        var body = {
+          prompt: promptVal,
+          start: parseInt($("td-sc-start").value, 10) || 0,
+          end: parseInt($("td-sc-end").value, 10) || 0,
+          narration: $("td-sc-narration").value,
+          image_ref: $("td-sc-image").value,
+          frame_link: $("td-sc-frame").value
+        };
+        function doneLocal() {
+          Object.assign(sc, body);
+          renderTaskDetail(tdTask, tdScenes, false, sc.local);
+          $("td-scene-editor").hidden = true;
+          toast("Đã lưu cảnh " + (tdEditorScene + 1) + " — giao lại chỉ cảnh này, không tạo nhiệm vụ mới, không trừ thêm lượt.");
+        }
+        if (!api || sc.local) {
+          doneLocal();
+          if (!api) toast("Đã lưu tạm trên trình duyệt — API PATCH cảnh chưa trả về.");
+          return;
+        }
+        apiCall("/api/tasks/" + encodeURIComponent(tdTask.id) + "/scenes/" + encodeURIComponent(sc.id), "PATCH", body)
+          .then(function () { doneLocal(); })
+          .catch(function (err) { toast("Không lưu được cảnh: " + (err.message || "API chưa trả về.")); });
+      });
+      /* Lưu bảng mốc thời gian (27/11, QA 390px): các ô mốc/thuyết minh ở
+         #td-timeline trước đây không có handler lưu — đổi xong mất khi rời
+         màn. Hàng local (video ngắn, timeline trong payload) thì PATCH
+         payload.video.timeline của nhiệm vụ cha; hàng là cảnh server
+         (video dài) thì PATCH từng cảnh đã đổi qua /scenes/:sceneId.
+         Chỉ gửi hàng đã đổi (PATCH cảnh đặt lại status='waiting'). */
+      var tdTlSave = $("td-timeline-save");
+      if (tdTlSave) tdTlSave.addEventListener("click", function () {
+        if (!tdTask) return;
+        var rowEls = document.querySelectorAll("#td-timeline .vb-tl-row");
+        if (!rowEls.length) { toast("Chưa có bảng mốc thời gian để lưu."); return; }
+        var v = taskVideo(tdTask);
+        var backing = tdScenes.length ? tdScenes : (((v && v.timeline) || []).map(function (r, i) { return { id: "local-" + i, start: r.start || 0, end: r.end || 0, narration: r.narration || "", local: true }; }));
+        var sceneCalls = [];
+        var newTimeline = null;
+        var changedLocal = false;
+        var changedCount = 0;
+        rowEls.forEach(function (rowEl, i) {
+          var b = backing[i]; if (!b) return;
+          var stEl = rowEl.querySelector("[data-td-start]");
+          var enEl = rowEl.querySelector("[data-td-end]");
+          var narEl = rowEl.querySelector("[data-td-nar]");
+          var st = stEl ? parseInt(stEl.value, 10) : 0; if (isNaN(st) || st < 0) st = 0;
+          var en = enEl ? parseInt(enEl.value, 10) : 0; if (isNaN(en) || en < 0) en = 0;
+          var nar = narEl ? narEl.value : "";
+          var changed = st !== Number(b.start) || en !== Number(b.end) || nar !== (b.narration || "");
+          if (b.local) {
+            if (!newTimeline) newTimeline = ((v && v.timeline) || []).map(function (r) { return Object.assign({}, r); });
+            newTimeline[i] = Object.assign({}, newTimeline[i] || {}, { start: st, end: en, narration: nar });
+            if (changed) { changedLocal = true; changedCount++; }
+          } else if (changed) {
+            changedCount++;
+            sceneCalls.push(apiCall("/api/tasks/" + encodeURIComponent(tdTask.id) + "/scenes/" + encodeURIComponent(b.id), "PATCH", { start: st, end: en, narration: nar }));
+          }
+        });
+        if (!changedCount) { toast("Bảng mốc thời gian không có gì thay đổi."); return; }
+        function doneTl() { toast("Đã lưu bảng mốc thời gian (" + changedCount + " hàng đổi)."); openTaskDetail(tdTask.id); }
+        if (!api) {
+          if (newTimeline && changedLocal) {
+            var p0 = tdTask.payload || {}; var v0 = p0.video || {};
+            tdTask.payload = Object.assign({}, p0, { video: Object.assign({}, v0, { timeline: newTimeline }) });
+          }
+          toast("Đã lưu tạm trên trình duyệt — API chưa trả về.");
+          renderTaskDetail(tdTask, tdScenes, true, !tdScenes.length);
+          return;
+        }
+        var calls = sceneCalls.slice();
+        if (newTimeline && changedLocal) {
+          var newPayload = Object.assign({}, tdTask.payload || {}, { video: Object.assign({}, taskVideo(tdTask) || {}, { timeline: newTimeline }) });
+          calls.push(apiCall("/api/tasks/" + encodeURIComponent(tdTask.id), "PATCH", { payload: newPayload }));
+        }
+        Promise.all(calls).then(doneTl).catch(function (err) { toast("Không lưu được bảng mốc thời gian: " + (err.message || "API chưa trả về.")); });
+      });
+      var tdScCancel = $("td-sc-cancel");
+      if (tdScCancel) tdScCancel.addEventListener("click", function () { var ed = $("td-scene-editor"); if (ed) ed.hidden = true; });
+      var tdBack = $("td-back");
+      if (tdBack) tdBack.addEventListener("click", function () { if (window.go) window.go(tdBackTo || "kenh"); });
+      var tdReviewSubmit = $("td-review-submit");
+      if (tdReviewSubmit) tdReviewSubmit.addEventListener("click", function () {
+        if (!tdTask) return;
+        if (tdRounds >= 3) { toast("Đã hết 3 vòng sửa — Luna viết lại prompt gốc."); return; }
+        var scores = {};
+        var passCount = 0;
+        REVIEW_ITEMS.forEach(function (it) {
+          var sel = document.querySelector('[data-rv="' + it.k + '"]');
+          var pass = sel ? sel.value === "pass" : true;
+          scores[it.k] = pass;
+          if (pass) passCount++;
+        });
+        var body = { scores: scores, note: ($("td-note").value || "").trim(), evidence: ($("td-evidence").value || "").trim() };
+        var msg = $("td-review-msg");
+        function done(res) {
+          tdRounds = (res && res.rounds != null) ? res.rounds : tdRounds + 1;
+          renderReviewForm();
+          if (msg) msg.textContent = res && res.passed
+            ? "Đủ 5/5 — bàn giao được cho anh."
+            : (res && res.rewrite_original_prompt
+              ? "Đã hết 3 vòng sửa — Luna viết lại prompt gốc, không giao lại mãi và không báo anh."
+              : "Đã trả lại kèm ghi chú — vòng sửa " + tdRounds + "/3. Video lỗi quay về bước sửa prompt hoặc làm lại, không tạo việc mới.");
+          toast(passCount === 5 ? "Đủ 5/5 — bàn giao được." : "Đã gửi kết quả kiểm tra (" + passCount + "/5 đạt).");
+          if (window.AppBackend && window.AppBackend.afterTaskChange) window.AppBackend.afterTaskChange();
+        }
+        if (!api) {
+          if (msg) msg.textContent = "Không gửi được kết quả kiểm tra — API /api/tasks/[id]/review chưa trả về (backend chưa chạy). Điểm chấm chỉ lưu tạm trên trình duyệt.";
+          toast("API review chưa chạy — chưa gửi được.");
+          return;
+        }
+        apiCall("/api/tasks/" + encodeURIComponent(tdTask.id) + "/review", "POST", body)
+          .then(function (res) { done(res); })
+          .catch(function (err) {
+            if (msg) msg.textContent = "Không gửi được kết quả kiểm tra: " + (err.message || "API chưa trả về.");
+            toast("Không gửi được kết quả kiểm tra: " + (err.message || "API chưa trả về."));
+          });
+      });
+
+      /* ================= 9. PHÒNG RIÊNG ADMIN (mã PIN) ================= */
+      var adminAuthed = false;
+      function checkPinStatus() {
+        var st = $("admin-pin-status");
+        if (!api) { if (st) st.textContent = "API /api/admin/pin/status chưa trả về (backend chưa chạy) — chưa mở được phòng riêng."; return; }
+        apiGet("/api/admin/pin/status").then(function (res) {
+          if (res && res.authed) { adminAuthed = true; showVault(); return; }
+          if (st) st.textContent = res && res.configured === false
+            ? "Chưa cấu hình mã PIN phòng riêng trên server (ADMIN_PIN chưa đặt) — Admin cấu hình rồi mới mở được."
+            : "Nhập mã PIN để mở phòng riêng.";
+        }).catch(function () {
+          if (st) st.textContent = "Chưa kiểm tra được trạng thái mã PIN (API chưa trả về — backend có thể chưa chạy).";
+        });
+      }
+      function showVault() {
+        var pinCard = $("admin-pin-card");
+        var vaultCard = $("admin-vault-card");
+        if (vaultCard) vaultCard.hidden = false;
+        var box = $("admin-vault");
+        if (box) box.innerHTML = '<p class="hint">Đang tải kho…</p>';
+        if (!api) {
+          if (box) box.innerHTML = '<p class="hint">API /api/admin/vault chưa trả về (backend chưa chạy) — chưa xem được kho mật khẩu/key.</p>';
+          return;
+        }
+        apiGet("/api/admin/vault").then(function (res) {
+          var html = "";
+          var sites = (res && res.websites) || [];
+          if (sites.length) {
+            html += "<h3>Website khách</h3>" + sites.map(function (w) {
+              var passRow = (w.admin_pass || w.password)
+                ? '<div class="v-val masked" data-mask="' + esc(w.admin_pass || w.password) + '">••••••••</div><button class="btn-ghost btn-sm" type="button" data-show-secret>Hiện mật khẩu</button>'
+                : '<div class="v-val">Mật khẩu không trả về qua API này.</div>';
+              return '<div class="vault-row"><div><div class="v-name">' + esc(w.name || "") + '</div>' +
+                '<div class="v-val">' + (w.admin_url ? '<a href="' + esc(w.admin_url) + '" target="_blank" rel="noopener">' + esc(w.admin_url) + '</a>' : "") + (w.admin_user ? " · Tài khoản: " + esc(w.admin_user) : "") + '</div></div>' +
+                '<div>' + passRow + '</div></div>';
+            }).join("");
+          } else {
+            html += '<p class="hint">Chưa có website khách nào trong kho.</p>';
+          }
+          html += "<h3>Kết nối</h3><p class='hint'>Google Search Console: <b>" + (((res && res.gsc && res.gsc.connected) ? "Đã kết nối" : "Chưa kết nối")) + "</b> · Canva: <b>" + (((res && res.canva && res.canva.connected) ? "Đã kết nối" : "Chưa kết nối")) + "</b></p>";
+          html += "<h3>Hạn mức chung</h3><p class='hint'>10 lượt video/tuần cho 1 nhân viên (đã chốt 17:17 ngày 25/11). Hạn mức tính theo video — video 5 cảnh vẫn tính 1 lượt.</p>";
+          if (box) box.innerHTML = html;
+        }).catch(function (err) {
+          if (box) box.innerHTML = '<p class="hint">Không tải được kho: ' + esc(err.message || "API chưa trả về.") + '</p>';
+        });
+      }
+      document.addEventListener("click", function (e) {
+        var t = e.target && e.target.closest ? e.target.closest("[data-show-secret]") : null;
+        if (!t) return;
+        var row = t.closest ? t.closest(".vault-row") : null;
+        var masked = row ? row.querySelector("[data-mask]") : null;
+        if (!masked) return;
+        var showing = masked.getAttribute("data-shown") === "1";
+        if (showing) { masked.textContent = "••••••••"; masked.setAttribute("data-shown", "0"); t.textContent = "Hiện mật khẩu"; }
+        else { masked.textContent = masked.getAttribute("data-mask"); masked.setAttribute("data-shown", "1"); t.textContent = "Ẩn mật khẩu"; }
+      });
+      var pinForm = $("admin-pin-form");
+      if (pinForm) pinForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var pin = ($("admin-pin-input").value || "").trim();
+        var errEl = $("admin-pin-error");
+        if (!pin) { if (errEl) { errEl.hidden = false; errEl.textContent = "Nhập mã PIN."; } return; }
+        if (!api) { if (errEl) { errEl.hidden = false; errEl.textContent = "API /api/admin/pin chưa trả về (backend chưa chạy) — chưa mở được phòng riêng."; } return; }
+        apiCall("/api/admin/pin", "POST", { pin: pin }).then(function () {
+          adminAuthed = true;
+          if (errEl) errEl.hidden = true;
+          showVault();
+          toast("Đã mở phòng riêng của Admin.");
+        }).catch(function (err) {
+          if (errEl) { errEl.hidden = false; errEl.textContent = "Sai mã PIN — không mở được phòng riêng." + (err.status === 503 ? " (Chưa cấu hình ADMIN_PIN trên server.)" : ""); }
+        });
+      });
+      var revokeBtn = $("admin-revoke-btn");
+      if (revokeBtn) revokeBtn.addEventListener("click", function () {
+        if (!window.confirm || !window.confirm("Thu hồi link truy cập chung?\nThu hồi xong link cũ hết hiệu lực ngay — mọi người đang dùng link cũ sẽ không vào được nữa.")) return;
+        if (!api) { toast("API /api/access/revoke chưa trả về (backend chưa chạy) — chưa thu hồi được link."); return; }
+        apiCall("/api/access/revoke", "POST", {}).then(function (res) {
+          toast("Đã thu hồi link cũ — link cũ hết hiệu lực ngay." + (res && res.invite_token ? " Link mới đã tạo, xem ở mục này sau khi tải lại." : ""));
+          if (window.AppBackend && window.AppBackend.afterTaskChange) window.AppBackend.afterTaskChange();
+        }).catch(function (err) { toast("Không thu hồi được link: " + (err.message || "API chưa trả về.")); });
+      });
+
+      /* ================= ĐIỀU HƯỚNG: tải lười dữ liệu từng màn ================= */
+      if (window.go) {
+        var origGo = window.go;
+        window.go = function (key) {
+          origGo(key);
+          if (key === "projects") loadProjects();
+          if (key === "skills") { loadSkillTemplates(); renderSkillList(); }
+          if (key === "dashboard") loadVideoQuotaAll();
+          if (key === "admin-room") checkPinStatus();
+          if (key === "kenh") { refreshBriefQuota(); if ($("vb-assignee") && !$("vb-assignee").value) $("vb-assignee").value = displayName(); }
+          if (key === "autojob") loadAutojob();
+        };
+      }
+      /* Khởi tạo lần đầu (sau khi vào bằng link thì loadAll của AppBackend chạy;
+         ở đây chỉ chuẩn bị dữ liệu mẫu cho các màn mới). */
+      loadVideoQuotaAll();
+    })();
+    </script>
+
   </body>
 </html>

@@ -110,6 +110,62 @@ export async function requireAdmin(env, request) {
   return { user, response: null };
 }
 
+// ---------- Link mode (Word v3, 25/11/2026): văn phòng chung mở bằng link ----------
+// Ai có link đều vào được, không đăng ký/đăng nhập. Trả về session user nếu
+// có cookie hợp lệ, ngược lại {user: null} — KHÔNG lỗi 401. Session bị khóa /
+// chờ duyệt / bị từ chối cũng coi như không có session (vào bằng link).
+export async function optionalAuth(env, request) {
+  const user = await getSessionUser(env, request);
+  if (!user) return { user: null };
+  if (user.status !== 'active') return { user: null };
+  return { user };
+}
+
+// ---------- Phòng riêng admin bằng mã PIN (Word v3, chốt 17:17 ngày 25/11) ----------
+// env.ADMIN_PIN là nguồn duy nhất — KHÔNG hardcode PIN, không tự bịa.
+// Cookie lưu SHA-256 của PIN (như session chỉ lưu hash token), HttpOnly, 1 ngày.
+export const ADMIN_PIN_NOT_CONFIGURED_MSG =
+  'Chưa cấu hình mã PIN — đặt ADMIN_PIN trong .dev.vars (local) / biến môi trường Cloudflare (production).';
+export function pinCookie(request, pinHash, maxAge = 24 * 60 * 60) {
+  const secure = new URL(request.url).protocol === 'https:';
+  return `admin_pin=${pinHash}; HttpOnly; ${secure ? 'Secure; ' : ''}SameSite=Lax; Path=/; Max-Age=${maxAge}`;
+}
+export function clearPinCookie(request) {
+  const secure = new URL(request.url).protocol === 'https:';
+  return `admin_pin=; HttpOnly; ${secure ? 'Secure; ' : ''}SameSite=Lax; Path=/; Max-Age=0`;
+}
+export async function requirePin(env, request) {
+  const pin = env.ADMIN_PIN || '';
+  if (!pin) return { ok: false, response: err(ADMIN_PIN_NOT_CONFIGURED_MSG, 503) };
+  const given = parseCookies(request).admin_pin || '';
+  if (!given) return { ok: false, response: err('Chưa nhập mã PIN phòng riêng admin.', 401) };
+  const expected = await sha256Hex(pin);
+  if (given.length !== expected.length) return { ok: false, response: err('Mã PIN không đúng.', 403) };
+  let diff = 0;
+  for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ given.charCodeAt(i);
+  if (diff !== 0) return { ok: false, response: err('Mã PIN không đúng.', 403) };
+  return { ok: true, response: null };
+}
+
+// ---------- Hạn mức video (Word v3 chốt 17:17 + đề xuất v2 đã duyệt 27/11) ----------
+// 10 lượt video/tuần/nhân viên, tính THEO VIDEO (chỉ nhiệm vụ cha), theo
+// assignee_name (tên hiển thị), tuần ISO giờ VN. Nhiệm vụ con theo cảnh
+// KHÔNG tính lượt. Admin (session role admin) không giới hạn.
+export const VIDEO_WEEKLY_LIMIT = 10;
+export async function getVideoUsedThisWeek(env, assigneeName) {
+  const row = await env.DB.prepare(
+    `SELECT COUNT(*) AS n FROM tasks
+     WHERE assignee_name = ? AND parent_task_id IS NULL
+       AND json_extract(payload, '$.video') IS NOT NULL
+       AND ${weekKeySql()} = strftime('%Y-%W', 'now', '+7 hours')`,
+  ).bind(String(assigneeName || '')).first();
+  return row ? row.n : 0;
+}
+export async function getVideoWeekKey(env) {
+  const row = await env.DB.prepare(`SELECT strftime('%Y-%W', 'now', '+7 hours') AS wk`).first();
+  return row ? row.wk : '';
+}
+
 // ---------- Giới hạn lượt (tuần ISO, giờ Việt Nam) ----------
 export function weekKeySql(col = 'created_at') {
   return `strftime('%Y-%W', ${col}, '+7 hours')`;
