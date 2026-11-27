@@ -11,6 +11,10 @@ database_name = "app-dieu-khien-ai-db"
 # Điền database_id sau khi tạo D1 trên dashboard (cần cho lệnh remote).
 # Chạy local (--local / pages dev --d1) không cần database_id.
 database_id = "d466ce9d-73cf-4aee-863a-1a3dd8a4f55e"
-# Database riêng cho bản preview: bản preview (branch preview/*) dùng
-# database này, bản production vẫn dùng database_id ở trên.
-preview_database_id = "5c95aacf-c7c9-4b13-af15-139a50df3d60"
+# Database riêng cho bản preview triển khai trên Cloudflare (không phải local):
+# khối [previews] — bản preview dùng database này, bản production vẫn dùng database_id ở trên.
+# (preview_database_id ở trên chỉ có tác dụng khi chạy local bằng wrangler dev.)
+[[previews.d1_databases]]
+binding = "DB"
+database_name = "app-dieu-khien-ai-preview"
+database_id = "5c95aacf-c7c9-4b13-af15-139a50df3d60"
