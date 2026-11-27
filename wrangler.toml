@@ -1,7 +1,7 @@
-# Cấu hình local dev cho Cloudflare Pages Functions + D1.
-# Cloudflare Pages khi nối GitHub KHÔNG dùng file này để build/deploy —
-# deploy thật cấu hình D1/binding trên dashboard (xem README.md).
-# File này chỉ để chạy thử ở máy: npx wrangler pages dev --d1=DB
+# Cấu hình Cloudflare Pages Functions + D1.
+# Pages khi nối GitHub lấy binding từ file này — dashboard không cho sửa
+# binding khi đã quản lý bằng wrangler.toml (kiểm chứng 27/11/2026).
+# File này cũng dùng để chạy thử ở máy: npx wrangler pages dev --d1=DB
 name = "ung-dung-dieu-khien-ai"
 pages_build_output_dir = "."
 
@@ -11,3 +11,6 @@ database_name = "app-dieu-khien-ai-db"
 # Điền database_id sau khi tạo D1 trên dashboard (cần cho lệnh remote).
 # Chạy local (--local / pages dev --d1) không cần database_id.
 database_id = "d466ce9d-73cf-4aee-863a-1a3dd8a4f55e"
+# Database riêng cho bản preview: bản preview (branch preview/*) dùng
+# database này, bản production vẫn dùng database_id ở trên.
+preview_database_id = "5c95aacf-c7c9-4b13-af15-139a50df3d60"
