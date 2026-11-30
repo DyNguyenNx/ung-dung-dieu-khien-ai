@@ -2151,6 +2151,28 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .msg-reply .msg-name{ color:var(--teal-d); }
 .msg-card .msg-chip{ grid-column:3; grid-row:1; }
 
+/* ---------- Badge "Mới" + mã kết nối Muse (30/11/2026) ---------- */
+.msg-chip{ display:flex; align-items:center; gap:6px; }
+.new-badge{ display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--red); white-space:nowrap; }
+.new-badge .nb-dot{ width:8px; height:8px; border-radius:50%; background:var(--red); flex:none; }
+.new-badge .nb-count{ min-width:18px; height:18px; padding:0 5px; border-radius:999px; background:var(--red); color:#fff; font-size:11px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; }
+.tag.off{ background:#E8EDF1; color:var(--muted); }
+.field input.mc-code{ height:48px; font-size:16px; text-transform:uppercase; letter-spacing:2px; }
+.field input.mc-code.err{ border-color:#B03340; }
+.field textarea.mc-msg{ font-size:13.5px; line-height:1.55; }
+.mc-success{ background:var(--teal-soft); color:var(--teal-d); border-radius:12px; padding:12px 14px; font-size:14px; font-weight:600; margin:12px 0; }
+.mc-error{ color:var(--red); font-weight:600; }
+.btn-danger-soft{ background:#FDECEA; color:#D92D20; border:0; border-radius:999px; min-height:44px; padding:0 18px; font-size:13px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
+.btn-danger-soft:hover{ background:#FBD9D3; }
+.linklike{ background:none; border:0; padding:0; color:var(--teal-d); font-size:14px; font-weight:600; cursor:pointer; text-decoration:underline; font-family:inherit; }
+.mc-rows{ display:grid; gap:0; }
+.mc-row{ display:grid; grid-template-columns:1fr auto; gap:4px 12px; padding:12px 4px; border-top:1px solid var(--line); align-items:center; }
+.mc-row:first-child{ border-top:0; }
+.mc-row.is-revoked{ opacity:.65; }
+.mc-row .mc-name{ font-weight:700; color:var(--ink); }
+.mc-row .mc-code-txt{ font-size:14px; color:var(--muted); word-break:break-all; }
+.mc-row .mc-actions{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+
 /* ---------- Ô nhập + nút gửi Hộp thư (Word Màn 6: ô 44px, nút gửi clay tròn 44px) ---------- */
 .inbox-composer{ position:sticky; bottom:0; z-index:5; margin-top:16px; padding:12px 0 4px; background:var(--bg); }
 .inbox-composer-row{ display:flex; gap:10px; align-items:center; }
@@ -2488,6 +2510,36 @@ input[type="radio"]{ accent-color:var(--teal); }
           <button class="btn-run" type="submit" id="linkEntryBtn" style="width:100%; justify-content:center; height:48px; font-size:15px;">Vào văn phòng</button>
         </form>
         <p class="auth-alt">Mật khẩu web khách, key API và kết nối GSC/Canva không nằm ở khu vực chung — chỉ Admin mở được bằng mã PIN ở mục “Phòng riêng”.</p>
+      </div>
+
+      <!-- ============ [ket-noi-muse 30/11] MÀN A: KẾT NỐI MUSE ============
+           Sau bước nhập tên: nhân viên đưa tin mẫu cho Muse của mình, CHÍNH
+           MUSE mở link nhập mã. Không chặn cửa vào — chưa có mã thì bỏ qua. -->
+      <div class="link-entry-card" id="museConnectCard" hidden>
+        <h1 class="auth-name">Kết nối Muse của bạn</h1>
+        <p class="auth-sub">Muse của bạn chạy trên máy của bạn — chính Muse mở link này, nhập tên + mã rồi bấm “Kết nối” thì app mới ghi nhận Muse đó đã nối.</p>
+        <div id="mcConnectForm">
+          <div class="field" style="text-align:left;">
+            <label>Bước 1 — Đưa tin này cho Muse của bạn</label>
+            <textarea class="mc-msg" id="mcMsg" readonly rows="3"></textarea>
+            <div class="form-foot" style="margin-top:8px;">
+              <button class="btn-ghost btn-sm" type="button" id="mcCopyBtn">Sao chép tin nhắn</button>
+              <span class="hint" id="mcCopyMsg"></span>
+            </div>
+          </div>
+          <div class="field" style="text-align:left;">
+            <label for="mcCode">Bước 2 — Mã kết nối (Muse nhập mã này)</label>
+            <input id="mcCode" class="mc-code" type="text" placeholder="VD: VU-PHAN-7K2Q" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+            <p class="hint" style="margin:6px 0 0;">Mã phải do Muse nhập trên trình duyệt của Muse — người nhập hộ trên trình duyệt khác thì Muse vẫn chưa nối.</p>
+          </div>
+          <p class="hint mc-error" id="mcError" hidden></p>
+          <button class="btn-run" type="button" id="mcConnectBtn" style="width:100%; justify-content:center; height:48px; font-size:15px;">Kết nối</button>
+          <p class="auth-alt">Chưa có mã? <button class="linklike" type="button" id="mcSkipBtn">Bỏ qua, vào văn phòng trước</button> — xin mã từ Admin rồi tải lại trang để kết nối. <button class="linklike" type="button" id="mcBackBtn">← Đổi tên hiển thị</button></p>
+        </div>
+        <div id="mcSuccessBox" hidden>
+          <div class="mc-success">✓ Muse của <b id="mcSuccessName"></b> đã kết nối</div>
+          <button class="btn-run" type="button" id="mcEnterBtn" style="width:100%; justify-content:center; height:48px; font-size:15px;">Vào app</button>
+        </div>
       </div>
     </div>
 
@@ -4484,6 +4536,11 @@ input[type="radio"]{ accent-color:var(--teal); }
 
           <!-- ======== MÀN HÌNH: CÀI ĐẶT TỰ NHẬN VIỆC (2) — [luong-giao-viec 27/11] ======== -->
           <section class="screen" data-screen="autojob" aria-label="Cài đặt tự nhận việc">
+            <!-- ======== [ket-noi-muse 30/11] MÀN B: TRẠNG THÁI KẾT NỐI ======== -->
+            <div class="card" id="museLinkCard" style="margin-bottom:16px;">
+              <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Muse của tôi</h2>
+              <div id="museLinkBody"><p class="hint">Đang tải trạng thái kết nối…</p></div>
+            </div>
             <div class="card">
               <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Cài đặt “tự nhận việc”</h2>
               <p class="hint">Đây là <b>cài đặt của riêng nhân viên</b>, làm 1 lần trong Muse của mình / trong app. Nhân viên bật thì Muse của mình tự nhận việc theo đúng loại đã chọn; <b>tắt bất cứ lúc nào</b>.</p>
@@ -4530,6 +4587,20 @@ input[type="radio"]{ accent-color:var(--teal); }
                 <button class="btn-ghost" type="button" id="admin-revoke-btn">Thu hồi link cũ</button>
                 <span class="hint" id="admin-link-note">Thu hồi xong link cũ hết hiệu lực ngay — dùng khi link bị lộ/forward.</span>
               </div>
+            </div>
+            <!-- ======== [ket-noi-muse 30/11] MÀN C: QUẢN LÝ MÃ KẾT NỐI ======== -->
+            <div class="card" id="muse-codes-card" hidden style="margin-top:16px;">
+              <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Quản lý mã kết nối — chỉ Admin thấy</h2>
+              <p class="hint">Mỗi nhân viên 1 mã riêng. Nhân viên đưa link + mã cho Muse của mình, chính Muse nhập mã để nối vào app. Chỉ Admin tạo và thu hồi mã.</p>
+              <div class="field">
+                <label for="mcAdminName">Tên nhân viên</label>
+                <input id="mcAdminName" type="text" placeholder="vd: Vũ Phan" autocomplete="off" />
+              </div>
+              <div class="form-foot">
+                <button class="btn-run" type="button" id="mcCreateBtn">Tạo mã mới</button>
+                <span class="hint" id="mcCreateMsg"></span>
+              </div>
+              <div class="mc-rows" id="museCodesList" style="margin-top:12px;"><p class="hint">Đang tải danh sách mã…</p></div>
             </div>
           </section>
 
@@ -7534,8 +7605,18 @@ input[type="radio"]{ accent-color:var(--teal); }
             var workT = allT.filter(function (t) { return t.feature !== "chat"; });
             var runN = workT.filter(function (t) { return t.status === "running" || t.status === "luna"; }).length;
             var revN = workT.filter(function (t) { return t.status === "review"; }).length;
-            var lunaN = allT.filter(function (t) { return t.status === "luna"; }).length;
-            var unreadN = allT.filter(function (t) { return t.status === "review"; }).length;
+            /* [ket-noi-muse 30/11] Dock Hộp thư đếm tin chưa đọc của đúng người
+               đang dùng (assignee_name khớp tên) — không đếm chung. Chưa biết
+               tên thì đếm chung như cũ. */
+            var meName = (window.AppState && window.AppState.me && window.AppState.me.name) || "";
+            var isMineDock = function (t) { return !meName || (t.assignee_name || "") === meName; };
+            var lunaN = allT.filter(function (t) { return isMineDock(t) && t.status === "luna"; }).length;
+            var unreadN = allT.filter(function (t) {
+              if (!isMineDock(t)) return false;
+              if (t.feature === "chat") { var pp = t.payload || {}; var rp = t.status === "review" && (t.result_text || ""); return !!rp && !pp.read; }
+              return t.status === "review";
+            }).length;
+            var myDoneN = allT.filter(function (t) { return isMineDock(t) && t.status === "review"; }).length;
             if (SCREENS.tasks) {
               SCREENS.tasks.stats = '<div class="d-label">THỐNG KÊ NHIỆM VỤ</div>' +
                 '<div class="d-big">' + d.total + ' nhiệm vụ — ' + runN + ' đang chạy · ' + revN + ' chờ duyệt</div>' +
@@ -7544,7 +7625,7 @@ input[type="radio"]{ accent-color:var(--teal); }
             if (SCREENS.inbox) {
               SCREENS.inbox.stats = '<div class="d-label">HỘP THƯ</div>' +
                 '<div class="d-big">' + unreadN + ' tin chưa đọc — ' + lunaN + ' đang chờ Luna</div>' +
-                '<div class="d-nums"><div><b>' + unreadN + '</b><span>Chưa đọc</span></div><div><b>' + lunaN + '</b><span>Đang chờ Luna</span></div><div><b>' + unreadN + '</b><span>Đã trả kết quả</span></div></div>';
+                '<div class="d-nums"><div><b>' + unreadN + '</b><span>Chưa đọc</span></div><div><b>' + lunaN + '</b><span>Đang chờ Luna</span></div><div><b>' + myDoneN + '</b><span>Đã trả kết quả</span></div></div>';
             }
             var rows = document.querySelectorAll('[data-screen="dashboard"] .prog-row');
             FEATURE_KEYS.forEach(function (key, i) {
@@ -9058,8 +9139,145 @@ input[type="radio"]{ accent-color:var(--teal); }
         e.preventDefault();
         var name = ($("linkDisplayName") ? $("linkDisplayName").value : "").trim();
         if (!name) { linkStatusMsg("Nhập tên hiển thị của bạn (lấy theo tên Muse của bạn, vd: Vũ Phan).", "err"); return; }
-        enterLinkApp(name);
+        maybeShowMuseConnect(name);
       });
+
+      /* ================= 1b. KẾT NỐI MUSE (mã kết nối, 30/11/2026) =================
+         Màn A sau bước nhập tên: nhân viên đưa tin mẫu cho Muse của mình,
+         CHÍNH MUSE mở link nhập mã. Mã đã nối lưu localStorage để lần sau mở
+         link không nhập lại. Không chặn cửa vào — chưa có mã thì bỏ qua. */
+      var MC_KEY = "luna_muse_link";
+      function mcSaved() { return lsGet(MC_KEY, null); }
+      function mcSave(link) { lsSet(MC_KEY, link); }
+      function mcClear() { try { window.localStorage.removeItem(MC_KEY); } catch (e) {} }
+      function mcCodeNorm(v) { return String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+      function mcFormatCode(v) {
+        var raw = mcCodeNorm(v).slice(0, 20);
+        var out = "";
+        for (var i = 0; i < raw.length; i++) { if (i > 0 && i % 4 === 0) out += "-"; out += raw[i]; }
+        return out;
+      }
+      function mcAppOrigin() {
+        try { return window.location.origin || "https://ung-dung-dieu-khien-ai.pages.dev"; }
+        catch (e) { return "https://ung-dung-dieu-khien-ai.pages.dev"; }
+      }
+      function mcBuildMsg(name, code) {
+        return "Hãy mở link này: " + mcAppOrigin() + "/ — nhập tên hiển thị “" + name +
+          "”, nhập mã kết nối " + (code || "___") + " rồi bấm “Kết nối” để nối Muse của bạn vào app Ứng Dụng Điều Khiển AI.";
+      }
+      function mcCopyText(txt, done) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(mcFallbackCopy(txt)); });
+        } else { done(mcFallbackCopy(txt)); }
+      }
+      function mcFallbackCopy(txt) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return !!ok;
+        } catch (e) { return false; }
+      }
+      var mcPendingName = "";
+      function mcUpdateMsg() {
+        var ta = $("mcMsg");
+        if (!ta) return;
+        var code = $("mcCode") ? $("mcCode").value.trim() : "";
+        ta.value = mcBuildMsg(mcPendingName, code);
+      }
+      function mcShowConnect(name, note) {
+        mcPendingName = name;
+        var nameCard = document.querySelector("#linkEntry .link-entry-card");
+        var connCard = $("museConnectCard");
+        if (nameCard) nameCard.hidden = true;
+        if (connCard) connCard.hidden = false;
+        var codeInput = $("mcCode");
+        if (codeInput) { codeInput.value = ""; codeInput.disabled = false; codeInput.classList.remove("err"); }
+        var errEl = $("mcError");
+        if (errEl) { errEl.hidden = !note; errEl.textContent = note || ""; }
+        var form = $("mcConnectForm"); if (form) form.hidden = false;
+        var ok = $("mcSuccessBox"); if (ok) ok.hidden = true;
+        var btn = $("mcConnectBtn"); if (btn) btn.disabled = false;
+        var cm = $("mcCopyMsg"); if (cm) cm.textContent = "";
+        mcUpdateMsg();
+        if (codeInput) codeInput.focus();
+      }
+      function mcShowSuccess(name) {
+        var form = $("mcConnectForm"); if (form) form.hidden = true;
+        var ok = $("mcSuccessBox"); if (ok) ok.hidden = false;
+        var nm = $("mcSuccessName"); if (nm) nm.textContent = name;
+      }
+      function mcBackToName() {
+        var connCard = $("museConnectCard"); if (connCard) connCard.hidden = true;
+        var nameCard = document.querySelector("#linkEntry .link-entry-card");
+        if (nameCard) nameCard.hidden = false;
+        var inp = $("linkDisplayName"); if (inp) inp.focus();
+      }
+      /* Mã đã lưu còn hiệu lực thì vào thẳng (kiểm bằng /api/muse/status —
+         KHÔNG dùng /api/muse/connect ở đây vì connect cập nhật last_seen_at,
+         sẽ làm lệch "lần cuối Muse hỏi việc"). API chưa sẵn sàng thì vào
+         thẳng, không chặn cửa. */
+      function maybeShowMuseConnect(name) {
+        var saved = mcSaved();
+        if (saved && saved.code && saved.staff_name === name && api) {
+          apiGet("/api/muse/status?code=" + encodeURIComponent(saved.code)).then(function (res) {
+            if (res && res.linked) { enterLinkApp(name); return; }
+            mcClear();
+            mcShowConnect(name, "Mã cũ đã hết hiệu lực — nhập mã mới từ Admin.");
+          }).catch(function () { enterLinkApp(name); });
+          return;
+        }
+        if (saved && saved.code && saved.staff_name === name && !api) { enterLinkApp(name); return; }
+        mcShowConnect(name);
+      }
+      var mcCodeInput = $("mcCode");
+      if (mcCodeInput) mcCodeInput.addEventListener("input", function () {
+        var formatted = mcFormatCode(mcCodeInput.value);
+        if (formatted !== mcCodeInput.value) mcCodeInput.value = formatted;
+        mcCodeInput.classList.remove("err");
+        var e = $("mcError"); if (e) e.hidden = true;
+        mcUpdateMsg();
+      });
+      var mcCopyBtn = $("mcCopyBtn");
+      if (mcCopyBtn) mcCopyBtn.addEventListener("click", function () {
+        var ta = $("mcMsg");
+        if (!ta || !ta.value) return;
+        mcCopyText(ta.value, function (ok) {
+          var m = $("mcCopyMsg");
+          if (m) m.textContent = ok ? "Đã chép tin nhắn." : "Không chép được — bôi đen tin rồi chép tay.";
+        });
+      });
+      var mcConnectBtn = $("mcConnectBtn");
+      if (mcConnectBtn) mcConnectBtn.addEventListener("click", function () {
+        var code = $("mcCode") ? $("mcCode").value.trim() : "";
+        var errEl = $("mcError");
+        var inp = $("mcCode");
+        function fail(msg) {
+          if (errEl) { errEl.hidden = false; errEl.textContent = "⚠ " + msg; }
+          if (inp) inp.classList.add("err");
+        }
+        if (!code) { fail("Nhập mã kết nối anh cấp."); return; }
+        if (!api) { fail("Chưa kết nối được — thử mở lại app."); return; }
+        mcConnectBtn.disabled = true;
+        apiCall("/api/muse/connect", "POST", { code: code, staff_name: mcPendingName }).then(function (res) {
+          mcSave({
+            code: (res && res.code) || code,
+            staff_name: (res && res.staff_name) || mcPendingName,
+            connected_at: (res && res.connected_at) || new Date().toISOString()
+          });
+          mcShowSuccess((res && res.staff_name) || mcPendingName);
+        }).catch(function (e) {
+          fail((e && e.message) || "Chưa kết nối được — thử lại.");
+        }).then(function () { mcConnectBtn.disabled = false; });
+      });
+      var mcSkipBtn = $("mcSkipBtn");
+      if (mcSkipBtn) mcSkipBtn.addEventListener("click", function () { enterLinkApp(mcPendingName); });
+      var mcEnterBtn = $("mcEnterBtn");
+      if (mcEnterBtn) mcEnterBtn.addEventListener("click", function () { enterLinkApp(mcPendingName); });
+      var mcBackBtn = $("mcBackBtn");
+      if (mcBackBtn) mcBackBtn.addEventListener("click", mcBackToName);
 
       /* ================= 2. CÀI ĐẶT TỰ NHẬN VIỆC ================= */
       var AJ_KEY = "luna_autojob";
@@ -9083,6 +9301,80 @@ input[type="radio"]{ accent-color:var(--teal); }
         toast("Đã lưu cài đặt tự nhận việc — chỉ bạn đổi được, Luna và anh không bật/tắt thay.");
       });
       loadAutojob();
+
+      /* ================= 2b. TRẠNG THÁI KẾT NỐI MUSE (30/11/2026) =================
+         Màn B — khối "Muse của tôi" trên cùng màn Tự nhận việc. Đọc trạng thái
+         qua /api/muse/status (không tác dụng phụ — không làm lệch lần cuối
+         Muse hỏi việc). */
+      function fmtRel(iso) {
+        var t = new Date(iso).getTime();
+        if (isNaN(t)) return "—";
+        var diff = Date.now() - t;
+        if (diff < 0) diff = 0;
+        var m = Math.floor(diff / 60000);
+        if (m < 1) return "vừa xong";
+        if (m < 60) return m + " phút trước";
+        var h = Math.floor(m / 60);
+        if (h < 24) return h + " giờ trước";
+        var d = Math.floor(h / 24);
+        if (d < 30) return d + " ngày trước";
+        var dt = new Date(t);
+        return ("0" + dt.getDate()).slice(-2) + "/" + ("0" + (dt.getMonth() + 1)).slice(-2) + "/" + dt.getFullYear();
+      }
+      function fmtDateTime(iso) {
+        var dt = new Date(iso);
+        if (isNaN(dt.getTime())) return "—";
+        return ("0" + dt.getDate()).slice(-2) + "/" + ("0" + (dt.getMonth() + 1)).slice(-2) + "/" + dt.getFullYear() +
+          " " + ("0" + dt.getHours()).slice(-2) + ":" + ("0" + dt.getMinutes()).slice(-2);
+      }
+      function renderMuseLink(body, state) {
+        if (!body) return;
+        if (!state || !state.linked) {
+          var note = state && state.status === "revoked"
+            ? "Mã cũ đã bị thu hồi — xin mã mới từ Admin."
+            : "Xin mã từ Admin, rồi tải lại trang: nhập tên, nhập mã ở bước “Kết nối Muse”.";
+          body.innerHTML = '<p class="hint"><b>Chưa kết nối.</b> ' + esc(note) + '</p>';
+          return;
+        }
+        body.innerHTML =
+          '<p class="hint">Muse của bạn đã nối vào app — Luna giao việc cho Muse của bạn được.</p>' +
+          '<div class="mc-rows">' +
+          '<div class="mc-row"><div><div class="mc-name">Mã kết nối</div><div class="mc-code-txt">' + esc(state.code || "") + '</div></div></div>' +
+          '<div class="mc-row"><div><div class="mc-name">Kết nối lúc</div><div class="mc-code-txt">' + esc(fmtDateTime(state.connected_at)) + '</div></div></div>' +
+          '<div class="mc-row"><div><div class="mc-name">Lần cuối Muse hỏi việc</div><div class="mc-code-txt">' + esc(state.last_seen_at ? fmtRel(state.last_seen_at) : "Chưa hỏi lần nào") + '</div></div></div>' +
+          '</div>' +
+          '<div class="form-foot" style="margin-top:12px;"><button class="btn-danger-soft" type="button" id="museLinkDisconnect">Ngắt kết nối</button></div>';
+        var btn = $("museLinkDisconnect");
+        if (btn) btn.addEventListener("click", function () {
+          if (!window.confirm || !window.confirm("Ngắt kết nối Muse?\nNgắt xong mã này hết hiệu lực luôn — muốn nối lại cần mã mới từ Admin.")) return;
+          if (!api) { toast("Chưa ngắt được — thử mở lại app."); return; }
+          btn.disabled = true;
+          apiCall("/api/muse/disconnect", "POST", { code: state.code }).then(function () {
+            mcClear();
+            renderMuseLink(body, null);
+            toast("Đã ngắt kết nối Muse.");
+          }).catch(function (e) {
+            toast("Không ngắt được: " + (e.message || "lỗi mạng"));
+          }).then(function () { btn.disabled = false; });
+        });
+      }
+      function loadMuseLinkStatus() {
+        var body = $("museLinkBody");
+        if (!body) return;
+        var saved = mcSaved();
+        if (!saved || !saved.code) { renderMuseLink(body, null); return; }
+        if (!api) {
+          renderMuseLink(body, { linked: true, code: saved.code, staff_name: saved.staff_name, connected_at: saved.connected_at, last_seen_at: null });
+          return;
+        }
+        apiGet("/api/muse/status?code=" + encodeURIComponent(saved.code)).then(function (res) {
+          if (res && res.linked) { renderMuseLink(body, res); return; }
+          mcClear();
+          renderMuseLink(body, { linked: false, status: (res && res.status) || "revoked" });
+        }).catch(function () {
+          renderMuseLink(body, { linked: true, code: saved.code, staff_name: saved.staff_name, connected_at: saved.connected_at, last_seen_at: null });
+        });
+      }
 
       /* ================= DỮ LIỆU MẪU (dùng khi API chưa chạy) ================= */
       var SAMPLE_PROJECTS = [
@@ -10266,6 +10558,10 @@ input[type="radio"]{ accent-color:var(--teal); }
         var pinCard = $("admin-pin-card");
         var vaultCard = $("admin-vault-card");
         if (vaultCard) vaultCard.hidden = false;
+        /* [ket-noi-muse 30/11] Màn C mở cùng lúc với kho — cùng sau mã PIN. */
+        var codesCard = $("muse-codes-card");
+        if (codesCard) codesCard.hidden = false;
+        loadMuseCodes();
         var box = $("admin-vault");
         if (box) box.innerHTML = '<p class="hint">Đang tải kho…</p>';
         if (!api) {
@@ -10343,6 +10639,83 @@ input[type="radio"]{ accent-color:var(--teal); }
         }).catch(function (err) { toast("Không thu hồi được link: " + (err.message || "API chưa trả về.")); });
       });
 
+      /* ================= 7b. QUẢN LÝ MÃ KẾT NỐI (Admin, 30/11/2026) =================
+         Màn C trong Phòng riêng — chỉ Admin sau mã PIN. */
+      function museCodeStatusTag(s) {
+        if (s === "linked") return '<span class="tag done">Đã kết nối</span>';
+        if (s === "revoked") return '<span class="tag off">Đã thu hồi</span>';
+        return '<span class="tag wait">Chưa dùng</span>';
+      }
+      function renderMuseCodes(list) {
+        var box = $("museCodesList");
+        if (!box) return;
+        if (!list || !list.length) {
+          box.innerHTML = '<p class="hint">Chưa có mã kết nối nào.</p>';
+          return;
+        }
+        box.innerHTML = list.map(function (c) {
+          var revoked = c.status === "revoked";
+          return '<div class="mc-row' + (revoked ? " is-revoked" : "") + '">' +
+            '<div><div class="mc-name">' + esc(c.staff_name || "") + '</div>' +
+            '<div class="mc-code-txt">' + esc(c.code || "") + ' · Lần cuối hoạt động: ' + esc(c.last_seen_at ? fmtRel(c.last_seen_at) : "chưa có") + '</div></div>' +
+            '<div class="mc-actions">' + museCodeStatusTag(c.status) +
+            '<button class="btn-ghost btn-sm" type="button" data-mc-copy="' + esc(c.code || "") + '">Sao chép</button>' +
+            (revoked ? "" : '<button class="btn-ghost btn-sm" type="button" data-mc-revoke="' + esc(c.id || "") + '" data-mc-name="' + esc(c.staff_name || "") + '">Thu hồi</button>') +
+            '</div></div>';
+        }).join("");
+      }
+      function loadMuseCodes() {
+        var box = $("museCodesList");
+        if (!box) return;
+        if (!api) { box.innerHTML = '<p class="hint">API chưa trả về (backend chưa chạy) — chưa xem được mã kết nối.</p>'; return; }
+        apiGet("/api/admin/muse-codes").then(function (res) {
+          renderMuseCodes(res && res.codes);
+        }).catch(function (e) {
+          box.innerHTML = '<p class="hint">Không tải được mã kết nối: ' + esc(e.message || "API chưa trả về.") + '</p>';
+        });
+      }
+      var mcCreateBtn = $("mcCreateBtn");
+      if (mcCreateBtn) mcCreateBtn.addEventListener("click", function () {
+        var nameInput = $("mcAdminName");
+        var msg = $("mcCreateMsg");
+        var name = nameInput ? nameInput.value.trim() : "";
+        if (!name) { if (msg) msg.textContent = "Nhập tên nhân viên."; if (nameInput) nameInput.focus(); return; }
+        if (!api) { if (msg) msg.textContent = "API chưa trả về — chưa tạo được mã."; return; }
+        mcCreateBtn.disabled = true;
+        if (msg) msg.textContent = "Đang tạo mã…";
+        apiCall("/api/admin/muse-codes", "POST", { staff_name: name }).then(function (res) {
+          var c = res && res.code;
+          if (msg) msg.textContent = c ? "Đã tạo mã " + c.code + " cho “" + name + "” — gửi mã này cho nhân viên." : "Đã tạo mã.";
+          if (nameInput) nameInput.value = "";
+          loadMuseCodes();
+        }).catch(function (e) {
+          if (msg) msg.textContent = "Không tạo được mã: " + (e.message || "lỗi mạng");
+        }).then(function () { mcCreateBtn.disabled = false; });
+      });
+      /* Nút Sao chép / Thu hồi nằm trong danh sách vẽ động — bắt bằng ủy quyền click. */
+      document.addEventListener("click", function (e) {
+        var cp = e.target && e.target.closest ? e.target.closest("[data-mc-copy]") : null;
+        if (cp) {
+          var txt = cp.getAttribute("data-mc-copy") || "";
+          mcCopyText(txt, function (ok) {
+            cp.textContent = ok ? "Đã chép" : "Chép lỗi";
+            setTimeout(function () { cp.textContent = "Sao chép"; }, 2000);
+          });
+          return;
+        }
+        var rv = e.target && e.target.closest ? e.target.closest("[data-mc-revoke]") : null;
+        if (rv) {
+          var id = rv.getAttribute("data-mc-revoke");
+          var nm = rv.getAttribute("data-mc-name") || "";
+          if (!window.confirm || !window.confirm("Thu hồi mã này? Muse đang dùng mã này sẽ mất kết nối." + (nm ? "\nNhân viên: " + nm : ""))) return;
+          if (!api) { toast("API chưa trả về — chưa thu hồi được mã."); return; }
+          apiCall("/api/admin/muse-codes/revoke", "POST", { id: id }).then(function () {
+            toast("Đã thu hồi mã kết nối.");
+            loadMuseCodes();
+          }).catch(function (err) { toast("Không thu hồi được mã: " + (err.message || "lỗi mạng")); });
+        }
+      });
+
       /* ================= ĐIỀU HƯỚNG: tải lười dữ liệu từng màn ================= */
       if (window.go) {
         var origGo = window.go;
@@ -10353,7 +10726,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           if (key === "dashboard") loadVideoQuotaAll();
           if (key === "admin-room") checkPinStatus();
           if (key === "kenh") { refreshBriefQuota(); if ($("vb-assignee") && !$("vb-assignee").value) $("vb-assignee").value = displayName(); }
-          if (key === "autojob") loadAutojob();
+          if (key === "autojob") { loadAutojob(); loadMuseLinkStatus(); }
         };
       }
       /* Khởi tạo lần đầu (sau khi vào bằng link thì loadAll của AppBackend chạy;
@@ -10561,6 +10934,31 @@ input[type="radio"]{ accent-color:var(--teal); }
         list.innerHTML = "";
         if (!items.length) { if (empty) empty.hidden = false; return; }
         if (empty) empty.hidden = true;
+        /* [ket-noi-muse 30/11] Badge "Mới" chỉ trên thẻ chưa đọc CỦA NGƯỜI
+           ĐANG DÙNG (assignee_name khớp tên hiển thị) — không đếm chung. */
+        var me = inboxSenderName();
+        function inboxIsMine(t) { return !!me && (t.assignee_name || "") === me; }
+        function inboxIsUnread(t) {
+          if (isChatTask(t)) {
+            var pp = t.payload || {};
+            var rp = t.status === "review" && (t.result_text || "");
+            return !!rp && !pp.read;
+          }
+          return t.status === "review";
+        }
+        var myUnread = items.filter(function (t) { return inboxIsMine(t) && inboxIsUnread(t); }).length;
+        var myWait = items.filter(function (t) { return inboxIsMine(t) && t.status === "luna"; }).length;
+        var myDone = items.filter(function (t) { return inboxIsMine(t) && t.status === "review"; }).length;
+        /* Dock Hộp thư đếm tin chưa đọc của đúng người này — cập nhật ngay khi
+           mở hộp thư / gửi tin / đánh dấu đã đọc, không chờ nhịp dashboard. */
+        if (window.SCREENS && window.SCREENS.inbox) {
+          window.SCREENS.inbox.stats = '<div class="d-label">HỘP THƯ</div>' +
+            '<div class="d-big">' + myUnread + ' tin chưa đọc — ' + myWait + ' đang chờ Luna</div>' +
+            '<div class="d-nums"><div><b>' + myUnread + '</b><span>Chưa đọc</span></div><div><b>' + myWait + '</b><span>Đang chờ Luna</span></div><div><b>' + myDone + '</b><span>Đã trả kết quả</span></div></div>';
+          var ds = document.getElementById("dockStats");
+          var inboxSec = document.querySelector('.screen[data-screen="inbox"]');
+          if (ds && inboxSec && inboxSec.classList.contains("active")) ds.innerHTML = window.SCREENS.inbox.stats;
+        }
         items.forEach(function (t) {
           var isChat = isChatTask(t);
           var p = t.payload || {};
@@ -10568,6 +10966,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           var reply = (isChat && t.status === "review" && (t.result_text || "")) ? String(t.result_text) : "";
           var read = !!p.read;
           var unread = !isChat ? t.status === "review" : !!reply && !read;
+          var mine = inboxIsMine(t);
           var b = document.createElement("button");
           b.type = "button";
           b.className = "msg-card" + (unread ? "" : " read") + (isChat && !reply ? " mine" : "");
@@ -10587,7 +10986,7 @@ input[type="radio"]{ accent-color:var(--teal); }
             '<span class="msg-dot" aria-hidden="true"></span>' +
             '<span>' + bodyHtml + '</span>' +
             '<span class="msg-time">' + esc(fmtTime(t.updated_at || t.created_at)) + "</span>" +
-            '<span class="msg-chip"><span class="tag ' + chipCls + '">' + chip + "</span></span>";
+            '<span class="msg-chip">' + (unread && mine ? '<span class="new-badge"><span class="nb-dot"></span>Mới <b class="nb-count">' + myUnread + '</b></span>' : "") + '<span class="tag ' + chipCls + '">' + chip + "</span></span>";
           b.addEventListener("click", function () {
             /* Tin nhắn có trả lời chưa đọc: bấm để đánh dấu đã đọc (lưu vào
                payload.read — tin vẫn ở trong hộp thư). Tin nhắn chưa có trả
