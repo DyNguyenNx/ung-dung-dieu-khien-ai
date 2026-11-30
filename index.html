@@ -1737,6 +1737,492 @@
         .assign-form .form-foot{ position:sticky; bottom:0; background:var(--card); padding:12px 0 4px; z-index:5; }
         .review-table th:nth-child(3), .review-table td:nth-child(3){ display:none; }
       }
+/* ==========================================================================
+   V20 CLAY — GHI ĐÈ THIẾT KẾ (30/11/2026)
+   Glassy Dashboard V20 – Clay Style. Token lấy từ Word phác thảo mục 2–5.
+   Khối này đứng SAU toàn bộ CSS cũ nên thắng khi cùng độ đặc hiệu.
+   KHÔNG sửa JS, KHÔNG sửa API, KHÔNG sửa database.
+   ========================================================================== */
+:root{
+  --bg:#EDF3F7; --stage:#EDF3F7; --card:rgba(255,255,255,.55);
+  --ink:#1E293B; --body:#1E293B; --muted:#64748B; --line:#DCE6EC;
+  --navy:#0A9A89; --navy-deep:#087F72;
+  --accent:#0FB5A3; --accent-soft:#D8F3EF;
+  --green:#0A9A89; --green-soft:#D8F3EF;
+  --amber:#8A5A05; --amber-soft:#FCEFD8;
+  --red:#B03340; --red-soft:#FBE3E6;
+  --blue:#1559B8; --blue-soft:#E1EDFE;
+  --border-soft:#DCE6EC; --bg-soft:#E2EBF0; --bg-brief:#FFFFFF;
+  --amber-fill:#F5A623; --hover-lav:rgba(15,181,163,.14);
+  --teal:#0FB5A3; --teal-d:#0A9A89; --teal-soft:#D8F3EF; --clay-edge:#087F72;
+  --glass:rgba(255,255,255,.55); --glass-line:rgba(255,255,255,.60);
+  --track:#E2EBF0;
+  --violet:#7C6FF0; --violet-soft:rgba(124,111,240,.16); --violet-ink:#574EC2;
+  --sky:#38A8E8; --gold:#F5A623; --coral:#FF6B6B;
+  --text-sm:13px; --text-base:14px; --text-lg:16px;
+  --shadow:0 8px 20px rgba(30,41,59,.10);
+  --shadow-sm:0 4px 14px rgba(30,41,59,.07);
+  --r-card:20px;
+}
+body{ line-height:1.5; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+  outline:3px solid var(--teal); outline-offset:2px;
+}
+
+/* ---------- Khung ứng dụng: bỏ stage, nội dung trực tiếp trên nền ---------- */
+.app{ gap:0; padding:0; max-width:none; }
+.stage{ background:transparent; border-radius:0; box-shadow:none; }
+.content{ padding:0 24px 40px; max-width:1200px; margin:0 auto; width:100%; }
+
+/* ---------- Sidebar 260px có nhãn (thay rail icon 74px) ---------- */
+.rail{
+  width:260px; flex:none; height:100dvh; position:sticky; top:0;
+  background:var(--glass); border-radius:0; box-shadow:none;
+  border-right:1px solid var(--glass-line);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  display:flex; flex-direction:column; align-items:stretch;
+  padding:20px 14px; gap:4px; overflow-y:auto;
+}
+.rail .mark{
+  width:auto; height:44px; border-radius:14px; margin:0 0 16px;
+  background:var(--teal-soft); color:var(--teal-d);
+  display:flex; align-items:center; gap:10px; padding:0 12px;
+  font-size:14px; font-weight:800;
+}
+.rail .mark .ic{ width:22px; height:22px; flex:none; }
+.rail .mark .mark-name{ line-height:1.25; }
+.rail .mark .mark-sub{ display:block; font-size:11px; font-weight:600; color:var(--muted); }
+.rail-btn{
+  position:static; width:100%; height:44px; border-radius:14px;
+  background:transparent; color:var(--body);
+  display:flex; align-items:center; gap:12px; padding:0 12px;
+  font-size:14px; font-weight:600; text-align:left;
+  transition:background .18s ease, color .18s ease;
+}
+.rail-btn .ic{ width:20px; height:20px; }
+.rail-btn:hover{ background:var(--teal-soft); color:var(--teal-d); }
+.rail-btn.active{
+  background:rgba(15,181,163,.14); color:var(--teal-d); box-shadow:none;
+}
+.rail-btn .tip{
+  position:static; transform:none; opacity:1; pointer-events:auto;
+  background:none; color:inherit; padding:0; border-radius:0;
+  font-size:14px; font-weight:600; white-space:nowrap; z-index:auto;
+  overflow:hidden; text-overflow:ellipsis;
+}
+.rail-btn:hover .tip, .rail-btn:focus-visible .tip{ opacity:1; transform:none; }
+.rail-btn .tip-badge{
+  position:static; margin-left:auto; flex:none;
+  min-width:20px; height:20px; padding:0 6px; border-radius:999px;
+  background:var(--coral); color:#fff; font-size:11px; font-weight:700;
+  display:grid; place-items:center;
+}
+.rail-btn .tip-badge[hidden]{ display:none; }
+.rail .spacer{ flex:1; }
+.rail-user{
+  display:flex; align-items:center; gap:10px;
+  background:var(--glass); border:1px solid var(--glass-line);
+  border-radius:14px; padding:10px 12px; margin-top:12px; min-width:0;
+}
+.rail .avatar{
+  width:44px; height:44px; border-radius:14px; flex:none;
+  background:var(--teal-soft); color:var(--teal-d); border:0;
+  display:grid; place-items:center; font-weight:800; font-size:15px;
+}
+.rail-user .ru-id{ display:flex; flex-direction:column; line-height:1.25; min-width:0; }
+.rail-user .ru-name{ font-weight:700; color:var(--ink); font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.rail-user .ru-role{ font-size:11px; color:var(--muted); font-weight:600; }
+
+/* ---------- Topbar trong suốt ---------- */
+.topbar{
+  margin:0; background:transparent; border-radius:0; box-shadow:none;
+  padding:0 24px; height:64px; flex:none;
+}
+.topbar h1{ font-size:24px; font-weight:800; }
+.topbar .tb-sub{ font-size:12px; }
+.search{ flex:1; max-width:260px; margin-left:auto; }
+.search input{
+  height:44px; border-radius:12px; background:#fff;
+  border:1px solid var(--glass-line); box-shadow:var(--shadow-sm);
+}
+.user-chip{ background:var(--glass); border:1px solid var(--glass-line); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+.user-chip .uc-avatar{ background:var(--teal-soft); color:var(--teal-d); border-radius:14px; }
+
+/* ---------- Thẻ kính ---------- */
+.card{
+  background:var(--glass); border:1px solid var(--glass-line);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 8px 20px rgba(30,41,59,.10);
+  border-radius:20px; padding:20px;
+}
+.card h2{ font-size:16px; font-weight:700; }
+.card h2 .ic{ color:var(--teal-d); }
+
+/* ---------- Nút clay 3D ---------- */
+.btn-run{
+  border-radius:20px; background:var(--teal); height:44px;
+  font-size:14px; font-weight:600;
+  box-shadow:0 5px 0 var(--clay-edge), 0 12px 20px rgba(11,143,124,.25), inset 0 2px 0 rgba(255,255,255,.40);
+  transition:transform .08s ease, box-shadow .08s ease, background .18s ease, filter .18s ease;
+}
+.btn-run:hover{ background:var(--teal); filter:brightness(1.07); }
+.btn-run:active{
+  transform:translateY(2px);
+  box-shadow:0 3px 0 var(--clay-edge), 0 6px 10px rgba(11,143,124,.22), inset 0 2px 0 rgba(255,255,255,.40);
+}
+.btn-run:disabled{ background:var(--track); color:var(--muted); box-shadow:none; cursor:default; filter:none; }
+.btn-dl{
+  border-radius:20px; background:var(--teal);
+  box-shadow:0 5px 0 var(--clay-edge), 0 12px 20px rgba(11,143,124,.25), inset 0 2px 0 rgba(255,255,255,.40);
+  transition:transform .08s ease, box-shadow .08s ease, filter .18s ease;
+}
+.btn-dl:hover{ background:var(--teal); filter:brightness(1.07); }
+.btn-dl:active{
+  transform:translateY(2px);
+  box-shadow:0 3px 0 var(--clay-edge), 0 6px 10px rgba(11,143,124,.22), inset 0 2px 0 rgba(255,255,255,.40);
+}
+.btn-dl.is-disabled{ background:var(--track); color:var(--muted); border:0; box-shadow:none; cursor:not-allowed; }
+.btn-dl.is-disabled:hover{ background:var(--track); filter:none; }
+.btn-canva{
+  border-radius:20px;
+  box-shadow:0 5px 0 #0a616a, 0 12px 20px rgba(14,124,134,.25), inset 0 2px 0 rgba(255,255,255,.40);
+  transition:transform .08s ease, box-shadow .08s ease;
+}
+.btn-canva:active{
+  transform:translateY(2px);
+  box-shadow:0 3px 0 #0a616a, 0 6px 10px rgba(14,124,134,.22), inset 0 2px 0 rgba(255,255,255,.40);
+}
+.btn-canva:disabled{ background:var(--track); color:var(--muted); border:0; box-shadow:none; cursor:not-allowed; }
+.btn-ghost{
+  background:#fff; border:1px solid var(--line); border-radius:14px;
+  height:44px; color:var(--ink);
+}
+.btn-ghost:hover{ border-color:var(--teal); color:var(--teal-d); }
+.btn-sm{ height:44px; padding:0 14px; font-size:13px; border-radius:14px; }
+.btn-approve{
+  background:var(--teal); color:#fff; border:0; border-radius:14px;
+  height:44px; padding:0 16px; font-size:13px; font-weight:700;
+  box-shadow:0 4px 0 var(--clay-edge), 0 8px 14px rgba(11,143,124,.22), inset 0 2px 0 rgba(255,255,255,.40);
+  display:inline-flex; align-items:center; gap:7px;
+}
+.btn-approve:hover{ background:var(--teal); filter:brightness(1.07); }
+.btn-approve:active{ transform:translateY(2px); box-shadow:0 2px 0 var(--clay-edge), 0 4px 8px rgba(11,143,124,.20); }
+.btn-reject{
+  background:#fff; border:1px solid var(--red); color:var(--red);
+  border-radius:14px; height:44px; padding:0 16px; font-size:13px; font-weight:700;
+}
+.btn-reject:hover{ border-color:var(--red); background:var(--red-soft); }
+.btn-del-task{
+  background:#fff; border:1px solid var(--red); color:var(--red);
+  border-radius:14px; height:44px; padding:0 14px; font-size:13px; font-weight:600;
+  display:inline-flex; align-items:center; gap:7px;
+}
+.btn-del-task:hover{ background:var(--red-soft); }
+.icon-btn{ background:#fff; border:1px solid var(--line); border-radius:14px; }
+.icon-btn:hover{ color:var(--teal-d); border-color:var(--teal); }
+
+/* ---------- Chip / tag theo ngữ nghĩa ---------- */
+.chip{ font-size:12px; font-weight:500; border-radius:999px; padding:3px 10px; background:#fff; border:1px solid var(--line); color:var(--body); }
+.tag{ font-size:12px; font-weight:500; border-radius:999px; padding:3px 10px; }
+.tag.run{ background:var(--teal-soft); color:var(--teal-d); }
+.tag.done{ background:var(--teal-soft); color:var(--teal-d); }
+.tag.wait{ background:var(--amber-soft); color:var(--amber); }
+.tag.err{ background:var(--red-soft); color:var(--red); }
+.tag.sched{ background:var(--violet-soft); color:var(--violet-ink); }
+.tag.luna{ background:var(--teal-soft); color:var(--teal-d); }
+.count-chip{ background:var(--teal-soft); color:var(--teal-d); }
+
+/* ---------- Segmented / radio pill: đã chọn = teal nhạt + viền teal ---------- */
+.seg-group{ background:var(--track); border-radius:14px; padding:4px; gap:4px; }
+.seg-pill span{
+  background:transparent; border:1px solid transparent; border-radius:10px;
+  color:var(--body); font-size:13px; font-weight:600; padding:8px 14px;
+  min-height:44px; display:inline-flex; align-items:center;
+}
+.seg-pill input:checked + span{
+  background:#fff; border-color:transparent; color:var(--ink);
+  box-shadow:0 3px 8px rgba(30,41,59,.12);
+}
+.seg-pill input:focus-visible + span{ outline:3px solid var(--teal); outline-offset:2px; }
+
+/* ---------- Thanh tiến độ teal ---------- */
+.bar{ height:8px; background:var(--track); }
+.bar > i{ background:var(--teal); }
+.bar > i.green{ background:var(--teal-d); }
+.bar > i.amber{ background:var(--gold); }
+
+/* ---------- Thẻ KPI: kính + vệt sáng trắng mép trên, số teal ---------- */
+.stat-card{
+  background:var(--glass); border:1px solid var(--glass-line);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 8px 20px rgba(30,41,59,.12), inset 0 2px 0 rgba(255,255,255,.85);
+  border-radius:20px; min-height:120px;
+}
+.stat-num{ font-size:28px; font-weight:500; color:var(--teal); }
+.stat-label{ font-size:13px; font-weight:500; color:var(--muted); }
+.stat-ic{ background:var(--teal-soft); color:var(--teal-d); }
+.stat-ic.violet{ background:var(--violet-soft); color:var(--violet-ink); }
+.stat-ic.green{ background:var(--teal-soft); color:var(--teal-d); }
+.stat-ic.amber{ background:var(--amber-soft); color:var(--amber); }
+.stat-ic.red{ background:var(--red-soft); color:var(--red); }
+.stat-card.active-stat{ box-shadow:0 0 0 2.5px var(--teal), var(--shadow-sm); }
+
+/* ---------- Danh sách nhiệm vụ: mỗi thẻ là 1 thẻ kính ---------- */
+.tasks{ display:grid; gap:12px; }
+.task{
+  display:grid; grid-template-columns:1fr auto; gap:12px; align-items:start;
+  background:var(--glass); border:1px solid var(--glass-line);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-radius:20px; padding:20px;
+  box-shadow:0 8px 20px rgba(30,41,59,.10);
+}
+.task:last-child{ border-bottom:1px solid var(--glass-line); }
+.task .t-name{ font-size:16px; font-weight:700; }
+.task .t-meta{ font-size:13px; }
+.owner-tag{ background:var(--teal-soft); color:var(--teal-d); border-color:transparent; }
+
+/* ---------- Ô nhập: trắng, viền #DCE6EC, focus teal ---------- */
+.field input, .field select, .field textarea{
+  background:#fff; border:1.5px solid var(--line); height:44px;
+}
+.field input:focus, .field select:focus, .field textarea:focus{
+  outline:3px solid var(--teal); outline-offset:1px;
+  border-color:var(--teal); background:#fff;
+}
+.field label{ font-size:13px; }
+.ai-picker select{ background:#fff; border:1.5px solid var(--line); }
+.ps-filter select{ background:#fff; border:1.5px solid var(--line); }
+
+/* ---------- Dock: bỏ nền navy tối, thành thẻ kính sáng ---------- */
+.dock{
+  background:var(--glass); border:1px solid var(--glass-line);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-radius:20px; box-shadow:0 8px 20px rgba(30,41,59,.10);
+}
+.dock::before, .dock::after{ display:none; }
+.dock-solid{ background:transparent; }
+.dock-solid .d-nums div b{ color:var(--teal); }
+.dock-glass{
+  background:#fff; border:1px solid var(--line);
+  backdrop-filter:none; -webkit-backdrop-filter:none; color:var(--ink);
+}
+.dock-glass .d-label{ color:var(--muted); }
+.dock-glass .d-sub{ color:var(--muted); }
+.dock-glass .bar{ background:var(--track); }
+.dock-glass .bar > i{ background:var(--teal); }
+
+/* ---------- Banner / thông báo / toast ---------- */
+.view-banner{ background:var(--glass); border:1px solid var(--glass-line); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-radius:20px; }
+.view-banner .vb-mode{ color:var(--teal-d); }
+.notif-panel{ background:var(--glass); border:1px solid var(--glass-line); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-radius:20px; box-shadow:0 8px 20px rgba(30,41,59,.10); }
+.notif-item:hover{ background:var(--teal-soft); }
+.notif-dot{ background:var(--gold); }
+.toast{
+  background:#1E293B; color:#EDF3F7; border-radius:14px;
+  padding:12px 18px; box-shadow:0 12px 28px rgba(30,41,59,.25);
+  font-size:14px; font-weight:500; bottom:24px;
+}
+
+/* ---------- Bảng: tiêu đề cột 12px xám, kẻ đứt #DCE6EC, hover teal nhạt ---------- */
+.review-table th, .usage-table th, .ps-table th{ font-size:12px; font-weight:600; color:var(--muted); }
+.review-table th, .review-table td{ border-color:var(--line); }
+.member-row:hover, .plan-item:hover, .feed li:hover{ background:transparent; }
+
+/* ---------- Khối brief / prompt: thẻ con trắng, không lồng kính ---------- */
+.brief-block{ border:1.5px dashed var(--line); background:#fff; }
+.video-brief{ background:#fff; border:1.5px solid var(--line); }
+.td-prompt, .td-editor{ background:#fff; border:1.5px solid var(--line); }
+.brief-title{ color:var(--teal-d); }
+.vb-num{ background:var(--teal-soft); color:var(--teal-d); }
+
+/* ---------- Màn đăng nhập / link / PIN: thẻ kính, logo clay teal ---------- */
+.auth-wrap{ background:var(--bg); }
+.auth-card{
+  background:var(--glass); border:1px solid var(--glass-line);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-radius:20px; box-shadow:0 8px 20px rgba(30,41,59,.10);
+  padding:32px 30px 26px;
+}
+.auth-logo{
+  width:64px; height:64px; border-radius:20px;
+  background:var(--teal); color:#fff;
+  box-shadow:0 5px 0 var(--clay-edge), 0 12px 20px rgba(11,143,124,.25), inset 0 2px 0 rgba(255,255,255,.40);
+}
+.auth-name{ font-size:20px; font-weight:700; color:var(--ink); }
+.auth-sub{ color:var(--muted); }
+.link-entry-card{
+  width:min(420px, 100%);
+  background:var(--glass); border:1px solid var(--glass-line);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-radius:20px; box-shadow:0 8px 20px rgba(30,41,59,.10);
+  padding:32px 30px;
+}
+.link-entry-status.err{ background:var(--red-soft); color:var(--red); border-color:#f0c4bf; }
+.link-entry-status.ok{ background:var(--teal-soft); color:var(--teal-d); border-color:#bfe3d0; }
+
+/* ---------- TẮT trang trí đèn (YC29) — giữ DOM + JS, chỉ ẩn hình ---------- */
+.auth-wrap.lamp{
+  background:var(--bg); display:flex; align-items:flex-start; justify-content:center;
+  padding:28px 16px 40px; overflow-y:auto;
+}
+.auth-wrap.lamp .lamp-ambient, .auth-wrap.lamp .lamp-window,
+.auth-wrap.lamp .lamp-pool, .auth-wrap.lamp .lamp-ceiling,
+.auth-wrap.lamp .lamp-baseboard, .auth-wrap.lamp .lamp-vignette,
+.auth-wrap.lamp .lamp-plants, .auth-wrap.lamp .lamp-swing,
+.auth-wrap.lamp .lamp-hint, .auth-wrap.lamp .lamp-sound-btn{
+  display:none !important;
+}
+.auth-wrap.lamp .auth-card{
+  position:static; left:auto; top:auto; transform:none;
+  width:100%; max-width:420px; margin:auto 0; z-index:auto;
+  background:var(--glass); color:var(--ink);
+  border:1px solid var(--glass-line); border-radius:20px;
+  padding:32px 30px 26px; opacity:1;
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 8px 20px rgba(30,41,59,.10);
+}
+.auth-wrap.lamp.off .auth-card{ pointer-events:auto; visibility:visible; transition:none; }
+.auth-wrap.lamp .auth-name{ color:var(--ink); }
+.auth-wrap.lamp .auth-sub{ color:var(--muted); }
+.auth-wrap.lamp .auth-alt{ color:var(--muted); }
+.auth-wrap.lamp .auth-pending-txt{ color:var(--body); }
+.auth-wrap.lamp .auth-pending-txt b{ color:var(--ink); }
+.auth-wrap.lamp .link-btn{ color:var(--teal-d); }
+.auth-wrap.lamp .field label{ color:var(--ink); }
+.auth-wrap.lamp .field input{ background:#fff; border-color:var(--line); color:var(--ink); }
+.auth-wrap.lamp .field input::placeholder{ color:var(--muted); }
+.auth-wrap.lamp .field input:focus{ border-color:var(--teal); outline-color:var(--teal); background:#fff; }
+.auth-wrap.lamp .pass-toggle{ color:var(--muted); }
+.auth-wrap.lamp .pass-toggle:hover{ background:var(--teal-soft); color:var(--teal-d); }
+.auth-wrap.lamp .auth-form .btn-run{ filter:none; }
+.auth-wrap.lamp ~ #toast{ bottom:24px; }
+
+/* ---------- Màn mới: bộ lọc segmented, trạng thái trống, skeleton, hộp thư ---------- */
+.seg-filter{
+  display:flex; flex-wrap:wrap; gap:4px;
+  background:var(--track); border-radius:14px; padding:4px; margin-bottom:16px;
+}
+.seg-filter button{
+  border:0; background:transparent; border-radius:10px;
+  padding:8px 14px; min-height:44px;
+  font-size:13px; font-weight:600; color:var(--body); font-family:inherit;
+  cursor:pointer;
+}
+.seg-filter button.on{
+  background:#fff; color:var(--ink);
+  box-shadow:0 3px 8px rgba(30,41,59,.12);
+}
+.empty{ text-align:center; padding:48px 20px; }
+.empty .empty-ic{
+  width:84px; height:84px; border-radius:24px; background:#fff;
+  box-shadow:0 8px 20px rgba(30,41,59,.10);
+  display:grid; place-items:center; margin:0 auto 14px; color:var(--teal-d);
+}
+.empty .empty-ic .ic{ width:36px; height:36px; }
+.empty h3{ margin:0 0 4px; font-size:16px; font-weight:700; color:var(--ink); }
+.empty p{ margin:0 0 16px; font-size:13px; color:var(--muted); }
+.sk{ background:var(--track); border-radius:14px; animation:skpulse 1.1s ease-in-out infinite; }
+@keyframes skpulse{ 0%,100%{ opacity:1; } 50%{ opacity:.55; } }
+.msg-list{ display:grid; gap:12px; }
+.msg-card{
+  display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:start;
+  background:var(--glass); border:1px solid var(--glass-line);
+  border-left:3px solid var(--teal);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-radius:20px; padding:16px 18px;
+  box-shadow:0 8px 20px rgba(30,41,59,.10);
+  cursor:pointer; text-align:left; width:100%; font-family:inherit;
+}
+.msg-card:hover{ box-shadow:0 12px 26px rgba(30,41,59,.14); }
+.msg-card .msg-dot{
+  width:9px; height:9px; border-radius:50%; margin-top:7px; flex:none;
+  background:var(--gold);
+}
+.msg-card.read .msg-dot{ background:var(--track); }
+.msg-card .msg-name{ font-size:14px; font-weight:600; color:var(--ink); }
+.msg-card .msg-time{ font-size:12px; color:var(--muted); white-space:nowrap; }
+.msg-card .msg-txt{ font-size:14px; color:var(--body); grid-column:2; margin-top:2px; }
+.msg-card .msg-chip{ grid-column:3; grid-row:1; }
+
+/* ---------- Thẻ dự án / skill / kho: kính, viền trái màu ---------- */
+.pj-card, .skill-card{
+  background:var(--glass); border:1px solid var(--glass-line);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-radius:20px; box-shadow:0 8px 20px rgba(30,41,59,.10);
+}
+.skill-card{ border-left:3px solid var(--teal); }
+.skill-card:nth-child(2){ border-left-color:var(--violet); }
+.skill-card:nth-child(3){ border-left-color:var(--sky); }
+.vault-row{ border-bottom:1px dashed var(--line); }
+.pd-tab.on{ background:#fff; color:var(--ink); box-shadow:0 3px 8px rgba(30,41,59,.12); }
+
+/* ---------- Toggle xem Admin/Nhân viên, công tắc ---------- */
+.view-toggle button.active{ background:var(--teal); color:#fff; box-shadow:0 4px 12px rgba(11,143,124,.28); }
+.vb-switch input:checked + span, .vb-switch input:checked{ accent-color:var(--teal); }
+input[type="checkbox"]{ accent-color:var(--teal); }
+input[type="radio"]{ accent-color:var(--teal); }
+
+/* ---------- Panel xem trước Design Web / modal ---------- */
+.preview-panel{
+  background:var(--glass); border:1px solid var(--glass-line);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-radius:20px; box-shadow:0 8px 20px rgba(30,41,59,.10);
+}
+.usage-modal{
+  background:var(--glass); border:1px solid var(--glass-line);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-radius:20px;
+}
+
+/* ---------- Responsive V20 (Word mục 21) ---------- */
+@media (max-width:1180px){
+  .stats{ grid-template-columns:repeat(2,1fr); }
+  .cols-ai, .cols-2{ grid-template-columns:1fr; }
+}
+@media (max-width:760px){
+  .app{ padding:0 0 88px; gap:0; }
+  .rail{ display:none; }
+  .stage{ border-radius:0; box-shadow:none; overflow-y:auto; }
+  .content{ overflow:visible; padding:0 16px 32px; }
+  .topbar{ padding:0 16px; height:auto; min-height:64px; flex-wrap:wrap; row-gap:8px; }
+  .topbar h1{ font-size:22px; }
+  .search{ order:3; flex-basis:100%; max-width:none; margin-left:0; }
+  .stats{ grid-template-columns:1fr; }
+  .stat-num{ font-size:28px; }
+  .card{ padding:17px 16px; }
+  .task{ grid-template-columns:1fr; }
+  .task .t-side{ text-align:left; min-width:0; }
+  .msg-card{ grid-template-columns:auto 1fr; }
+  .msg-card .msg-chip{ grid-column:2; grid-row:1; justify-self:end; }
+  .msg-card .msg-time{ display:none; }
+  .assign-form{ grid-template-columns:1fr; }
+  .video-brief{ grid-template-columns:1fr; padding:12px; }
+  .branch-fields{ grid-template-columns:1fr; }
+  .ps-nums{ grid-template-columns:repeat(2,1fr); }
+  .dock{ grid-template-columns:1fr; padding:12px; }
+  .tabbar{
+    display:flex; position:fixed; left:0; right:0; bottom:0; z-index:90;
+    background:var(--bg); border-top:1px solid var(--line);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom)); gap:2px;
+    overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+    border-radius:0; box-shadow:none;
+  }
+  .tabbar::-webkit-scrollbar{ display:none; }
+  .tab-btn{
+    flex:0 0 auto; min-width:52px; padding:4px 6px; border:0;
+    background:transparent; border-radius:14px;
+    color:var(--muted); min-height:52px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    font-size:11px; font-weight:500; font-family:inherit;
+  }
+  .tab-btn .ic{ width:21px; height:21px; }
+  .tab-btn.active{ background:var(--teal-soft); color:var(--teal-d); }
+  .toast{ bottom:84px; }
+  .auth-wrap{ padding:18px 12px 32px; }
+  .auth-card{ padding:26px 20px 22px; border-radius:20px; }
+  .link-entry-card{ padding:26px 20px 22px; }
+}
+
     </style>
   </head>
   <body>
@@ -1972,62 +2458,58 @@
 
     <div class="app">
 
-      <!-- ============ SIDEBAR VIÊN THUỐC ============ -->
+      <!-- ============ SIDEBAR 260px CÓ NHÃN — V20 CLAY ============ -->
       <nav class="rail" aria-label="Điều hướng chính">
         <div class="mark" aria-hidden="true">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+          <span class="mark-name">Ứng Dụng Điều Khiển AI<span class="mark-sub">Thư Ký Mỹ Linh</span></span>
         </div>
-        <button class="rail-btn active" type="button" data-go="dashboard" aria-label="Dashboard thống kê">
+        <button class="rail-btn active" type="button" data-go="dashboard" aria-label="Dashboard">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
-          <span class="tip">Dashboard thống kê</span>
+          <span class="tip">Dashboard</span>
         </button>
-        <button class="rail-btn" type="button" data-go="web" aria-label="Chăm sóc web">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          <span class="tip">Chăm sóc web</span>
+        <button class="rail-btn" type="button" data-go="tasks" aria-label="Danh sách nhiệm vụ">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+          <span class="tip">Nhiệm vụ</span>
         </button>
-        <button class="rail-btn" type="button" data-go="page" data-admin-only aria-label="Chăm sóc page">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
-          <span class="tip">Chăm sóc page</span>
+        <button class="rail-btn" type="button" data-go="create" aria-label="Tạo nhiệm vụ">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+          <span class="tip">Tạo nhiệm vụ</span>
         </button>
-        <button class="rail-btn" type="button" data-go="kenh" aria-label="Xây dựng kênh">
+        <button class="rail-btn" type="button" data-go="inbox" aria-label="Hộp thư">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          <span class="tip">Hộp thư</span>
+        </button>
+        <button class="rail-btn" type="button" data-go="kenh" data-scroll-brief="1" aria-label="Dựng video">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9.2 5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg>
-          <span class="tip">Xây dựng kênh</span>
+          <span class="tip">Dựng video</span>
         </button>
-        <button class="rail-btn" type="button" data-go="truyen" aria-label="Viết truyện">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="m16 8-14 14"/><path d="M17.5 15H9"/></svg>
-          <span class="tip">Viết truyện</span>
+        <button class="rail-btn" type="button" data-go="projects" aria-label="Quản lý dự án">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span class="tip">Quản lý dự án</span>
         </button>
-        <button class="rail-btn" type="button" data-go="anh" aria-label="Thiết kế hình ảnh">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/><circle cx="7.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/></svg>
-          <span class="tip">Thiết kế hình ảnh</span>
+        <button class="rail-btn" type="button" data-go="skills" aria-label="Skill mẫu">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="tip">Skill mẫu</span>
         </button>
-        <button class="rail-btn" type="button" data-go="designweb" aria-label="Design Web">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
-          <span class="tip">Design Web</span>
+        <button class="rail-btn" type="button" data-go="admin-room" aria-label="Phòng riêng của Admin">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span class="tip">Phòng riêng</span>
+        </button>
+        <button class="rail-btn" type="button" data-go="autojob" aria-label="Cài đặt">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          <span class="tip">Cài đặt</span>
         </button>
         <button class="rail-btn" type="button" data-go="accounts" data-admin-nav aria-label="Quản lý tài khoản">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <span class="tip-badge" aria-hidden="true" hidden></span>
           <span class="tip">Quản lý tài khoản</span>
         </button>
-        <button class="rail-btn" type="button" data-go="projects" aria-label="Quản lý dự án">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-          <span class="tip">Quản lý dự án</span>
-        </button>
-        <button class="rail-btn" type="button" data-go="skills" aria-label="Bộ skill mẫu">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          <span class="tip">Bộ skill mẫu</span>
-        </button>
-        <button class="rail-btn" type="button" data-go="autojob" aria-label="Cài đặt tự nhận việc">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-          <span class="tip">Cài đặt tự nhận việc</span>
-        </button>
-        <button class="rail-btn" type="button" data-go="admin-room" aria-label="Phòng riêng của Admin">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span class="tip">Phòng riêng của Admin</span>
-        </button>
         <div class="spacer"></div>
-        <div class="avatar" id="railAvatar" title="Tài khoản của anh Dy">Dy</div>
+        <div class="rail-user">
+          <div class="avatar" id="railAvatar" title="Tài khoản của anh Dy">Dy</div>
+          <span class="ru-id"><span class="ru-name" id="railUserName">—</span><span class="ru-role" id="railUserRole">—</span></span>
+        </div>
       </nav>
 
       <!-- ============ SÂN KHẤU CHÍNH ============ -->
@@ -3994,6 +4476,99 @@
             </div>
           </section>
 
+          <!-- ======== MÀN HÌNH: DANH SÁCH NHIỆM VỤ (3) — V20 CLAY 30/11 ======== -->
+          <section class="screen" data-screen="tasks" aria-label="Danh sách nhiệm vụ">
+            <div class="card">
+              <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>Danh sách nhiệm vụ <span class="count-chip" id="tasksCount"></span></h2>
+              <p class="hint">Tất cả nhiệm vụ của đội — lọc theo trạng thái, bấm “Chi tiết nhiệm vụ” trên thẻ để xem đầy đủ.</p>
+              <div class="seg-filter" id="tasksFilter" role="tablist" aria-label="Lọc theo trạng thái">
+                <button type="button" data-f="" class="on">Tất cả</button>
+                <button type="button" data-f="running">Đang chạy</button>
+                <button type="button" data-f="waiting">Hàng chờ</button>
+                <button type="button" data-f="luna">Chờ Luna</button>
+                <button type="button" data-f="review">Chờ duyệt</button>
+                <button type="button" data-f="completed">Hoàn thành</button>
+                <button type="button" data-f="error">Lỗi</button>
+              </div>
+              <div id="tasksLoading" hidden><div class="sk" style="height:120px; margin-bottom:12px;"></div><div class="sk" style="height:120px; margin-bottom:12px;"></div><div class="sk" style="height:120px;"></div></div>
+              <ul class="tasks" id="tasksList"></ul>
+              <div class="empty" id="tasksEmpty" hidden>
+                <div class="empty-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg></div>
+                <h3>Chưa có nhiệm vụ nào.</h3>
+                <p>Nhiệm vụ mới giao sẽ hiện ở đây.</p>
+                <button class="btn-run" type="button" data-go="create">Tạo nhiệm vụ đầu tiên</button>
+              </div>
+              <p class="hint" id="tasksError" hidden></p>
+            </div>
+          </section>
+
+          <!-- ======== MÀN HÌNH: TẠO NHIỆM VỤ (5) — V20 CLAY 30/11 ======== -->
+          <section class="screen" data-screen="create" aria-label="Tạo nhiệm vụ">
+            <div class="card">
+              <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>Tạo nhiệm vụ</h2>
+              <p class="hint">Chọn tính năng, đặt tên việc rồi giao — AI phụ trách sẽ nhận việc ngay.</p>
+              <form class="assign-form" id="createForm" novalidate>
+                <div class="field">
+                  <label for="createFeature">Tính năng</label>
+                  <select id="createFeature">
+                    <option value="web">Chăm sóc web</option>
+                    <option value="page">Chăm sóc page</option>
+                    <option value="kenh">Xây dựng kênh</option>
+                    <option value="truyen">Viết truyện</option>
+                    <option value="anh">Thiết kế hình ảnh</option>
+                    <option value="designweb">Design Web</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="createAi">AI phụ trách</label>
+                  <select id="createAi"></select>
+                </div>
+                <div class="field full">
+                  <label for="createTitle">Tiêu đề nhiệm vụ</label>
+                  <input id="createTitle" type="text" placeholder="vd: Viết bài SEO về cửa kéo Đài Loan" autocomplete="off" />
+                </div>
+                <div class="field full">
+                  <label for="createDesc">Mô tả</label>
+                  <textarea id="createDesc" placeholder="Mô tả ngắn việc cần làm…"></textarea>
+                </div>
+                <div class="form-foot">
+                  <button class="btn-run" type="submit" id="createSubmit">Tạo nhiệm vụ</button>
+                  <span class="hint" id="createMsg"></span>
+                </div>
+              </form>
+              <div style="margin-top:20px;">
+                <p class="hint">Muốn điền đủ chi tiết từng tính năng? Mở form đầy đủ:</p>
+                <div class="chips">
+                  <button class="chip" type="button" data-go="web">Chăm sóc web</button>
+                  <button class="chip" type="button" data-go="page">Chăm sóc page</button>
+                  <button class="chip" type="button" data-go="kenh">Dựng video</button>
+                  <button class="chip" type="button" data-go="truyen">Viết truyện</button>
+                  <button class="chip" type="button" data-go="anh">Thiết kế hình ảnh</button>
+                  <button class="chip" type="button" data-go="designweb">Design Web</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ======== MÀN HÌNH: HỘP THƯ / CHAT CHUNG (6) — V20 CLAY 30/11 ========
+               Nguồn dữ liệu: GET /api/tasks (nhiệm vụ qua cầu nối Luna) — không có
+               endpoint tin nhắn riêng; 'review' = Luna đã trả kết quả (chưa đọc),
+               'luna' = đã gửi brief, đang chờ Luna làm. -->
+          <section class="screen" data-screen="inbox" aria-label="Hộp thư">
+            <div class="card">
+              <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Hộp thư — Thư Ký Mỹ Linh</h2>
+              <p class="hint">Tin Luna gửi cho Muse nhân viên và kết quả Luna trả về — bấm vào thẻ để xem chi tiết nhiệm vụ.</p>
+              <div id="inboxLoading" hidden><div class="sk" style="height:96px; margin-bottom:12px;"></div><div class="sk" style="height:96px;"></div></div>
+              <div class="msg-list" id="inboxList"></div>
+              <div class="empty" id="inboxEmpty" hidden>
+                <div class="empty-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+                <h3>Chưa có tin nhắn nào.</h3>
+                <p>Luna sẽ gửi prompt vào đây.</p>
+              </div>
+              <p class="hint" id="inboxError" hidden></p>
+            </div>
+          </section>
+
           <!-- ======== MÀN HÌNH: CHI TIẾT NHIỆM VỤ (4) — [luong-giao-viec 27/11] ========
                Vào bằng nút “Chi tiết nhiệm vụ” trên thẻ nhiệm vụ — không có mục riêng trong điều hướng. -->
           <section class="screen" data-screen="task-detail" aria-label="Chi tiết nhiệm vụ">
@@ -4052,43 +4627,43 @@
       </div>
     </div>
 
-    <!-- Thanh điều hướng dưới cùng trên điện thoại -->
+    <!-- Thanh điều hướng dưới cùng trên điện thoại — V20 full-width -->
     <nav class="tabbar" aria-label="Điều hướng chính trên điện thoại">
       <button class="tab-btn active" type="button" data-go="dashboard">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
         Thống kê
       </button>
-      <button class="tab-btn" type="button" data-go="web">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        Web
+      <button class="tab-btn" type="button" data-go="tasks">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+        Nhiệm vụ
       </button>
-      <button class="tab-btn" type="button" data-go="page" data-admin-only>
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
-        Page
+      <button class="tab-btn" type="button" data-go="create">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+        Tạo mới
       </button>
-      <button class="tab-btn" type="button" data-go="kenh">
+      <button class="tab-btn" type="button" data-go="inbox">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        Hộp thư
+      </button>
+      <button class="tab-btn" type="button" data-go="kenh" data-scroll-brief="1">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9.2 5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg>
-        Kênh
-      </button>
-      <button class="tab-btn" type="button" data-go="truyen">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="m16 8-14 14"/><path d="M17.5 15H9"/></svg>
-        Truyện
-      </button>
-      <button class="tab-btn" type="button" data-go="anh">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/><circle cx="7.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/></svg>
-        Thiết kế
-      </button>
-      <button class="tab-btn" type="button" data-go="designweb">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
-        Design
+        Video
       </button>
       <button class="tab-btn" type="button" data-go="projects">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
         Dự án
       </button>
+      <button class="tab-btn" type="button" data-go="skills">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Skill
+      </button>
       <button class="tab-btn" type="button" data-go="admin-room">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         Phòng riêng
+      </button>
+      <button class="tab-btn" type="button" data-go="autojob">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        Cài đặt
       </button>
       <button class="tab-btn" type="button" data-go="accounts" data-admin-nav>
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -4195,8 +4770,8 @@
                   '<div class="d-sub">Giao việc mới ở form bên trên để bắt đầu.</div>'
         },
         kenh: {
-          title: "Xây dựng kênh",
-          sub: "Sản xuất video cho YouTube, TikTok và Fanpage",
+          title: "Dựng video",
+          sub: "Sản xuất video cho YouTube, TikTok và Fanpage — bảng brief 6 mục",
           stats: '<div class="d-label">THỐNG KÊ KÊNH</div>' +
                  '<div class="d-big">0/0 nhiệm vụ hoàn thành — đạt 0%</div>' +
                  '<div class="d-nums"><div><b>0</b><span>Tổng nhiệm vụ</span></div><div><b>0</b><span>Đã xong</span></div><div><b>0</b><span>Lỗi cần xử lý</span></div></div>',
@@ -4244,7 +4819,37 @@
                   '<div class="d-big">Design Web: 1 lượt / tuần / nhân viên</div>' +
                   '<div class="d-sub">Vượt giới hạn thì phải mua thêm lượt trong app</div>' +
                   '<div class="bar"><i style="width:100%"></i></div>'
-        }
+        },
+        tasks: {
+          title: "Danh sách nhiệm vụ",
+          sub: "Tất cả nhiệm vụ của đội — lọc theo trạng thái",
+          stats: '<div class="d-label">THỐNG KÊ NHIỆM VỤ</div>' +
+                 '<div class="d-big">Mở màn Nhiệm vụ để xem danh sách đầy đủ</div>' +
+                 '<div class="d-nums"><div><b>—</b><span>Tổng nhiệm vụ</span></div><div><b>—</b><span>Đang chạy</span></div><div><b>—</b><span>Chờ duyệt</span></div></div>',
+          detail: '<div class="d-label"><span class="live-dot"></span>DANH SÁCH NHIỆM VỤ</div>' +
+                  '<div class="d-big">Lọc theo trạng thái ở đầu màn hình</div>' +
+                  '<div class="d-sub">Bấm “Chi tiết nhiệm vụ” trên thẻ để xem đầy đủ.</div>'
+        },
+        create: {
+          title: "Tạo nhiệm vụ",
+          sub: "Chọn tính năng, đặt tên việc rồi giao",
+          stats: '<div class="d-label">TẠO NHIỆM VỤ MỚI</div>' +
+                 '<div class="d-big">Điền form bên dưới để giao việc</div>' +
+                 '<div class="d-nums"><div><b>6</b><span>Tính năng</span></div><div><b>1</b><span>Lượt / tuần / tính năng</span></div><div><b>10</b><span>Video / tuần / nhân viên</span></div></div>',
+          detail: '<div class="d-label"><span class="live-dot"></span>GHI CHÚ</div>' +
+                  '<div class="d-big">Muốn điền đủ chi tiết? Mở form đầy đủ từng tính năng ở cuối màn.</div>' +
+                  '<div class="d-sub">Video dựng qua bảng brief 6 mục ở màn Dựng video.</div>'
+        },
+        inbox: {
+          title: "Hộp thư",
+          sub: "Tin nhắn của Thư Ký Mỹ Linh cho đội",
+          stats: '<div class="d-label">HỘP THƯ</div>' +
+                 '<div class="d-big">Tin Luna gửi và kết quả Luna trả về</div>' +
+                 '<div class="d-nums"><div><b>—</b><span>Chưa đọc</span></div><div><b>—</b><span>Đang chờ Luna</span></div><div><b>—</b><span>Đã trả kết quả</span></div></div>',
+          detail: '<div class="d-label"><span class="live-dot"></span>HỘP THƯ CHUNG</div>' +
+                  '<div class="d-big">Luna gửi prompt cho Muse nhân viên tại đây</div>' +
+                  '<div class="d-sub">Bấm vào thẻ để xem chi tiết nhiệm vụ.</div>'
+        },
       };
 
       var contentEl = document.getElementById("content");
@@ -9566,6 +10171,260 @@
       /* Khởi tạo lần đầu (sau khi vào bằng link thì loadAll của AppBackend chạy;
          ở đây chỉ chuẩn bị dữ liệu mẫu cho các màn mới). */
       loadVideoQuotaAll();
+    })();
+    </script>
+
+    <script>
+    /* ======================================================================
+       V20 CLAY — MÀN MỚI 30/11/2026: Nhiệm vụ (3), Tạo nhiệm vụ (5), Hộp thư (6)
+       Chỉ dùng API đã có: GET /api/tasks, POST /api/tasks, window.AppBackend.api,
+       window.AppRuntime.renderTaskItem, window.openTaskDetail, window.go.
+       Không sửa backend, không thêm endpoint.
+       ====================================================================== */
+    (function v20NewScreens() {
+      function $(id) { return document.getElementById(id); }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function fmtTime(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return "";
+        return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) +
+          " " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+      }
+      function api() { return window.AppBackend && window.AppBackend.api; }
+
+      /* ---------- Đồng bộ thẻ user cuối sidebar với chip user trên topbar ---------- */
+      function syncRailUser() {
+        var n = $("userChipName"), r = $("userChipRole");
+        var rn = $("railUserName"), rr = $("railUserRole");
+        if (n && rn && n.textContent !== "—") rn.textContent = n.textContent;
+        if (r && rr && r.textContent) rr.textContent = r.textContent;
+      }
+      if (window.MutationObserver) {
+        var mo = new MutationObserver(syncRailUser);
+        ["userChipName", "userChipRole"].forEach(function (id) {
+          var el = $(id);
+          if (el) mo.observe(el, { childList: true, characterData: true, subtree: true });
+        });
+      }
+      syncRailUser();
+      setTimeout(syncRailUser, 1500);
+
+      /* ---------- Màn 3: Danh sách nhiệm vụ ---------- */
+      var tasksCache = [];
+      var tasksFilter = "";
+      var tasksLoaded = false;
+      var tasksLoading = false;
+      function taskTitle(t) {
+        var p = t.payload || {};
+        return t.title || p.title || "(Không tên)";
+      }
+      function matchFilter(t) {
+        if (!tasksFilter) return true;
+        if (tasksFilter === "running") return t.status === "running" || t.status === "luna";
+        if (tasksFilter === "waiting") return t.status === "waiting" || t.status === "scheduled";
+        return t.status === tasksFilter;
+      }
+      function renderTasks() {
+        var list = $("tasksList"), empty = $("tasksEmpty"), count = $("tasksCount");
+        if (!list) return;
+        var shown = tasksCache.filter(matchFilter);
+        list.innerHTML = "";
+        if (count) count.textContent = shown.length ? String(shown.length) : "";
+        if (!shown.length) {
+          if (empty) empty.hidden = false;
+          return;
+        }
+        if (empty) empty.hidden = true;
+        shown.forEach(function (t) {
+          if (window.AppRuntime && window.AppRuntime.renderTaskItem) {
+            list.appendChild(window.AppRuntime.renderTaskItem(t));
+          }
+        });
+      }
+      function loadTasks(force) {
+        if (tasksLoading) return;
+        if (tasksLoaded && !force) { renderTasks(); return; }
+        var a = api();
+        var list = $("tasksList"), loading = $("tasksLoading"), err = $("tasksError");
+        if (!a) {
+          if (err) { err.hidden = false; err.textContent = "Chưa tải được — thử mở lại app."; }
+          return;
+        }
+        tasksLoading = true;
+        if (loading) loading.hidden = false;
+        if (list) list.innerHTML = "";
+        if (err) err.hidden = true;
+        a("/api/tasks?limit=100").then(function (res) {
+          tasksCache = res.tasks || [];
+          tasksLoaded = true;
+          renderTasks();
+        }).catch(function (e) {
+          if (err) { err.hidden = false; err.textContent = "Không tải được danh sách: " + (e.message || "lỗi mạng"); }
+        }).then(function () {
+          tasksLoading = false;
+          if (loading) loading.hidden = true;
+        });
+      }
+      var tasksFilterEl = $("tasksFilter");
+      if (tasksFilterEl) {
+        tasksFilterEl.addEventListener("click", function (e) {
+          var b = e.target && e.target.closest ? e.target.closest("button[data-f]") : null;
+          if (!b) return;
+          tasksFilter = b.getAttribute("data-f") || "";
+          tasksFilterEl.querySelectorAll("button").forEach(function (x) {
+            x.classList.toggle("on", x === b);
+          });
+          renderTasks();
+        });
+      }
+
+      /* ---------- Màn 5: Tạo nhiệm vụ (form chung 6 tính năng) ---------- */
+      var FEATURE_NAMES = { web: "Chăm sóc web", page: "Chăm sóc page", kenh: "Xây dựng kênh", truyen: "Viết truyện", anh: "Thiết kế hình ảnh", designweb: "Design Web" };
+      function fillAiSelect() {
+        var f = $("createFeature"), s = $("createAi");
+        if (!f || !s) return;
+        var key = f.value;
+        var cfg = window.APP_CONFIG && window.APP_CONFIG.features && window.APP_CONFIG.features[key];
+        var opts = [];
+        if (cfg) {
+          if (cfg.aiPrimary) opts.push(cfg.aiPrimary);
+          if (cfg.aiBackup && cfg.aiBackup !== cfg.aiPrimary) opts.push(cfg.aiBackup);
+        }
+        if (!opts.length) opts = ["Thư Ký Mỹ Linh", "Gemini API"];
+        var cur = s.value;
+        s.innerHTML = opts.map(function (o) {
+          return '<option value="' + esc(o) + '"' + (o === cur ? " selected" : "") + ">" + esc(o) + "</option>";
+        }).join("");
+      }
+      var createFeature = $("createFeature");
+      if (createFeature) {
+        createFeature.addEventListener("change", fillAiSelect);
+        fillAiSelect();
+        setTimeout(fillAiSelect, 1200);
+      }
+      var createForm = $("createForm");
+      if (createForm) {
+        createForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var a = api();
+          var msg = $("createMsg"), btn = $("createSubmit");
+          var feature = $("createFeature").value;
+          var title = ($("createTitle").value || "").trim();
+          var desc = ($("createDesc").value || "").trim();
+          var aiName = $("createAi").value || "";
+          if (!title) {
+            if (msg) msg.textContent = "Nhập tiêu đề nhiệm vụ.";
+            $("createTitle").focus();
+            return;
+          }
+          if (!a) { if (msg) msg.textContent = "Chưa tải được — thử mở lại app."; return; }
+          if (btn) btn.disabled = true;
+          if (msg) msg.textContent = "Đang tạo nhiệm vụ…";
+          a("/api/tasks", {
+            method: "POST",
+            body: { feature: feature, title: title, payload: { title: title, description: desc, meta: desc, ai: aiName } }
+          }).then(function (res) {
+            var q = res.task && res.task.quota;
+            if (msg) msg.textContent = "Đã tạo nhiệm vụ “" + title + "”" + (q ? " — còn " + q.remaining + " lượt tuần này." : ".");
+            createForm.reset();
+            fillAiSelect();
+            tasksLoaded = false;
+            if (window.AppBackend && window.AppBackend.afterTaskChange) window.AppBackend.afterTaskChange();
+            setTimeout(function () { if (window.go) window.go("tasks"); loadTasks(true); }, 600);
+          }).catch(function (err) {
+            if (msg) msg.textContent = "Không tạo được: " + (err.message || "lỗi mạng");
+          }).then(function () { if (btn) btn.disabled = false; });
+        });
+      }
+
+      /* ---------- Màn 6: Hộp thư (nhiệm vụ qua cầu nối Luna) ---------- */
+      var inboxLoaded = false;
+      var inboxLoading = false;
+      function inboxSnippet(t) {
+        var p = t.payload || {};
+        if (t.status === "review") {
+          var rt = (t.result_text || (p && p.result_text) || "").toString();
+          if (rt) return rt.length > 140 ? rt.slice(0, 140) + "…" : rt;
+          return "Luna đã trả kết quả — chờ anh duyệt.";
+        }
+        return "Đã gửi brief — Thư Ký Mỹ Linh đang làm…";
+      }
+      function renderInbox() {
+        var list = $("inboxList"), empty = $("inboxEmpty");
+        if (!list) return;
+        var items = tasksCache.filter(function (t) { return t.status === "luna" || t.status === "review"; });
+        list.innerHTML = "";
+        if (!items.length) { if (empty) empty.hidden = false; return; }
+        if (empty) empty.hidden = true;
+        items.forEach(function (t) {
+          var unread = t.status === "review";
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "msg-card" + (unread ? "" : " read");
+          b.setAttribute("data-filter", taskTitle(t));
+          b.innerHTML =
+            '<span class="msg-dot" aria-hidden="true"></span>' +
+            '<span><span class="msg-name">Thư Ký Mỹ Linh</span>' +
+            '<span class="msg-txt">' + esc(inboxSnippet(t)) + " — “" + esc(taskTitle(t)) + "”</span></span>" +
+            '<span class="msg-time">' + esc(fmtTime(t.updated_at || t.created_at)) + "</span>" +
+            '<span class="msg-chip"><span class="tag ' + (unread ? "wait" : "done") + '">' + (unread ? "Chưa đọc" : "Đã nhận") + "</span></span>";
+          b.addEventListener("click", function () {
+            if (window.openTaskDetail) window.openTaskDetail(t.id);
+          });
+          list.appendChild(b);
+        });
+      }
+      function loadInbox() {
+        if (inboxLoading) return;
+        var a = api();
+        var loading = $("inboxLoading"), err = $("inboxError");
+        if (!a) {
+          if (err) { err.hidden = false; err.textContent = "Chưa tải được — thử mở lại app."; }
+          return;
+        }
+        inboxLoading = true;
+        if (loading) loading.hidden = false;
+        if (err) err.hidden = true;
+        a("/api/tasks?limit=100").then(function (res) {
+          tasksCache = res.tasks || [];
+          tasksLoaded = true;
+          inboxLoaded = true;
+          renderInbox();
+          renderTasks();
+        }).catch(function (e) {
+          if (err) { err.hidden = false; err.textContent = "Không tải được hộp thư: " + (e.message || "lỗi mạng"); }
+        }).then(function () {
+          inboxLoading = false;
+          if (loading) loading.hidden = true;
+        });
+      }
+
+      /* ---------- Mở màn thì tải dữ liệu (theo dõi class .active) ---------- */
+      function watchScreen(key, onOpen) {
+        var sec = document.querySelector('.screen[data-screen="' + key + '"]');
+        if (!sec || !window.MutationObserver) return;
+        new MutationObserver(function () {
+          if (sec.classList.contains("active")) onOpen();
+        }).observe(sec, { attributes: true, attributeFilter: ["class"] });
+        if (sec.classList.contains("active")) onOpen();
+      }
+      watchScreen("tasks", function () { loadTasks(false); });
+      watchScreen("inbox", function () { if (!inboxLoaded) loadInbox(); else renderInbox(); });
+      watchScreen("create", fillAiSelect);
+
+      /* ---------- "Dựng video" trên sidebar/tabbar: mở màn kênh rồi cuộn tới brief ---------- */
+      document.addEventListener("click", function (e) {
+        var b = e.target && e.target.closest ? e.target.closest("[data-scroll-brief]") : null;
+        if (!b) return;
+        setTimeout(function () {
+          var vb = document.getElementById("videoBrief");
+          if (vb && vb.scrollIntoView) vb.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 120);
+      });
     })();
     </script>
 
