@@ -9152,10 +9152,11 @@ input[type="radio"]{ accent-color:var(--teal); }
       function mcClear() { try { window.localStorage.removeItem(MC_KEY); } catch (e) {} }
       function mcCodeNorm(v) { return String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
       function mcFormatCode(v) {
-        var raw = mcCodeNorm(v).slice(0, 20);
-        var out = "";
-        for (var i = 0; i < raw.length; i++) { if (i > 0 && i % 4 === 0) out += "-"; out += raw[i]; }
-        return out;
+        // Chỉ viết hoa + bỏ ký tự lạ, GIỮ NGUYÊN dấu gạch nối người gõ (mã dạng
+        // TÊN-XXXX, nhóm tên dài ngắn khác nhau nên không nhóm lại mỗi 4 ký tự —
+        // nhóm lại làm VU-PHAN-PCA2 thành VUPH-ANPC-A2, sai dạng mã). Tối đa 29
+        // ký tự (mã dài nhất do server sinh: tiền tố 24 + "-" + 4 ký tự).
+        return String(v || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").replace(/-+/g, "-").slice(0, 30);
       }
       function mcAppOrigin() {
         try { return window.location.origin || "https://ung-dung-dieu-khien-ai.pages.dev"; }
@@ -10709,10 +10710,14 @@ input[type="radio"]{ accent-color:var(--teal); }
           var nm = rv.getAttribute("data-mc-name") || "";
           if (!window.confirm || !window.confirm("Thu hồi mã này? Muse đang dùng mã này sẽ mất kết nối." + (nm ? "\nNhân viên: " + nm : ""))) return;
           if (!api) { toast("API chưa trả về — chưa thu hồi được mã."); return; }
+          if (rv.disabled) return;
+          rv.disabled = true;
+          var oldRvText = rv.textContent;
+          rv.textContent = "Đang thu hồi…";
           apiCall("/api/admin/muse-codes/revoke", "POST", { id: id }).then(function () {
             toast("Đã thu hồi mã kết nối.");
             loadMuseCodes();
-          }).catch(function (err) { toast("Không thu hồi được mã: " + (err.message || "lỗi mạng")); });
+          }).catch(function (err) { toast("Không thu hồi được mã: " + (err.message || "lỗi mạng")); rv.disabled = false; rv.textContent = oldRvText; });
         }
       });
 
