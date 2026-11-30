@@ -925,21 +925,17 @@
       .auth-wrap.lamp{
         --lamp-light:1;
         display:block; padding:0; overflow:hidden;
-        background:
-          radial-gradient(ellipse 120% 55% at 50% -10%, #141a22 0%, transparent 60%),
-          #0a0d12;
+        background:#0a0d12;
       }
       .auth-wrap.lamp .lamp-ambient{
         position:absolute; inset:0; pointer-events:none;
-        background:
-          radial-gradient(ellipse 75% 46% at 50% 16%, rgba(255,196,110,.20), transparent 62%),
-          radial-gradient(ellipse 46% 30% at 50% 58%, rgba(255,178,92,.10), transparent 70%);
+        background:none;
         opacity:var(--lamp-light);
       }
       .auth-wrap.lamp .lamp-pool{
         position:absolute; left:50%; bottom:4vh; width:min(680px, 92vw); height:120px;
         transform:translateX(-50%);
-        background:radial-gradient(ellipse at center, rgba(255,190,105,.28), transparent 68%);
+        background:none;
         opacity:var(--lamp-light); pointer-events:none;
       }
       .auth-wrap.lamp .lamp-ceiling{
@@ -963,12 +959,7 @@
       }
       .auth-wrap.lamp .lamp-window-frame::before{
         content:""; position:absolute; inset:0;
-        background:
-          radial-gradient(circle at 78% 16%, rgba(255,244,190,.95) 0 16px, rgba(255,244,190,.35) 17px 30px, transparent 31px),
-          radial-gradient(ellipse 52px 13px at 26% 18%, rgba(255,255,255,.92) 60%, transparent 61%),
-          radial-gradient(ellipse 38px 10px at 58% 27%, rgba(255,255,255,.75) 60%, transparent 61%),
-          radial-gradient(ellipse 130% 42% at 18% 108%, #6fae5c 52%, transparent 53%),
-          radial-gradient(ellipse 120% 38% at 88% 110%, #4d8a42 52%, transparent 53%);
+        background:none;
       }
       .auth-wrap.lamp .lamp-window-frame::after{
         content:""; position:absolute; inset:0;
@@ -1001,7 +992,7 @@
       }
       .auth-wrap.lamp .lamp-vignette{
         position:absolute; inset:0; pointer-events:none;
-        background:radial-gradient(ellipse 105% 90% at 50% 42%, transparent 55%, rgba(0,0,0,.55) 100%);
+        background:none;
       }
       .auth-wrap.lamp .lamp-swing{
         position:absolute; top:0; left:50%; width:0; height:0;
@@ -1014,7 +1005,7 @@
       .auth-wrap.lamp .lamp-glow{
         position:absolute; top:158px; left:0; width:380px; height:380px;
         transform:translate(-50%, -50%);
-        background:radial-gradient(circle, rgba(255,224,166,.9) 0%, rgba(255,186,96,.32) 42%, transparent 68%);
+        background:none;
         opacity:var(--lamp-light); pointer-events:none;
       }
       .auth-wrap.lamp .lamp-cone{
@@ -1028,7 +1019,7 @@
       .auth-wrap.lamp .lamp-bulb{
         position:absolute; top:158px; left:0; width:34px; height:34px;
         transform:translate(-50%, -50%); border-radius:50%;
-        background:radial-gradient(circle at 42% 38%, #fffbe9, #ffd98c 55%, #f7ae4e);
+        background:#ffd98c;
         opacity:var(--lamp-light);
         box-shadow:0 0 34px 10px rgba(255,196,100,.55);
         pointer-events:none;
