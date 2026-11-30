@@ -10662,13 +10662,16 @@ input[type="radio"]{ accent-color:var(--teal); }
         });
       }
       wireInboxComposer();
-      /* M4: hiện tên file brief đã chọn (thay cho "No file chosen" của trình duyệt). */
+      /* M4: hiện tên file brief đã chọn (thay cho "No file chosen" của trình duyệt).
+         LƯU Ý: helper fileName() nằm ở IIFE khác nên không gọi được ở đây —
+         đọc thẳng inp.files[0].name. */
       ["vb-ref-front", "vb-ref-side", "vb-ref-full", "vb-voice-file"].forEach(function (id) {
         var inp = $(id);
         if (!inp) return;
         inp.addEventListener("change", function () {
           var nm = $(id + "-name");
-          if (nm) nm.textContent = fileName(inp) ? "Đã chọn: " + fileName(inp) : "Chưa chọn file nào";
+          var fn = (inp.files && inp.files[0] && inp.files[0].name) || "";
+          if (nm) nm.textContent = fn ? "Đã chọn: " + fn : "Chưa chọn file nào";
         });
       });
       function loadInbox() {
