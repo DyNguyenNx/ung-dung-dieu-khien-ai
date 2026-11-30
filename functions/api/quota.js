@@ -8,6 +8,9 @@ export async function onRequestGet(context) {
   const { user } = await optionalAuth(context.env, context.request);
   const out = {};
   for (const f of FEATURE_KEYS) {
+    // Tin nhắn hộp thư (feature 'chat', 30/11/2026) KHÔNG phải việc — không
+    // hiện trong bảng hạn mức.
+    if (f === 'chat') continue;
     if (!user) {
       const row = await context.env.DB.prepare(
         `SELECT COUNT(*) AS n FROM tasks WHERE feature = ? AND ${weekKeySql()} = strftime('%Y-%W', 'now', '+7 hours')`,

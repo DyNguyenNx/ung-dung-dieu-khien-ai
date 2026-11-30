@@ -37,7 +37,9 @@ export async function onRequestGet(context) {
   const db = context.env.DB;
   const staff = user.role !== 'admin';
   // Nhân viên: loại Chăm sóc page khỏi bảng (YC38).
-  const scope = staff ? "AND t.feature != 'page'" : '';
+  // Tin nhắn hộp thư (feature 'chat', 30/11/2026) KHÔNG phải việc — không đếm
+  // vào Bảng tín hiệu, với mọi vai trò (giữ nguyên số liệu bảng như trước).
+  const scope = (staff ? "AND t.feature != 'page'" : '') + " AND t.feature != 'chat'";
 
   const byStatus = {};
   for (const s of TASK_STATUSES) byStatus[s] = 0;

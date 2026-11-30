@@ -14,7 +14,9 @@ export async function onRequestGet(context) {
   const isAdmin = !!(user && user.role === 'admin');
   // Yêu cầu 38 (bổ sung): Chăm sóc page CHỈ Admin — số liệu Dashboard của nhân
   // viên không đếm nhiệm vụ page (kể cả page cũ của chính mình).
-  const scope = isAdmin || !user ? '' : 'AND t.user_id = ? AND t.feature != ?';
+  // Tin nhắn hộp thư (feature 'chat', 30/11/2026) KHÔNG phải việc — không đếm
+  // vào bất kỳ số Dashboard nào, với mọi vai trò.
+  const scope = isAdmin || !user ? "AND t.feature != 'chat'" : "AND t.user_id = ? AND t.feature != ? AND t.feature != 'chat'";
   const args = isAdmin || !user ? [] : [user.id, 'page'];
   const count = async (sql, a = []) => (await db.prepare(sql).bind(...a).first()).n;
   const today = await count(
@@ -93,7 +95,7 @@ export async function onRequestGet(context) {
     for (const f of FEATURE_KEYS) {
       byFeatureDetail[f] = { total: 0, done: 0, running: 0, luna: 0, review: 0, error: 0 };
     }
-    const allQ = await db.prepare('SELECT feature, status, title, payload FROM tasks').all();
+    const allQ = await db.prepare("SELECT feature, status, title, payload FROM tasks WHERE feature != 'chat'").all();
     for (const t of (allQ.results || [])) {
       // byStatus đã tính có phạm vi ở trên (Yêu cầu 32) — dùng chung cho admin.
       const fd = byFeatureDetail[t.feature];

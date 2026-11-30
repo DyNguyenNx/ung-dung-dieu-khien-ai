@@ -7,6 +7,12 @@ export const FEATURES = {
   truyen: 'Viết truyện',
   anh: 'Thiết kế hình ảnh',
   designweb: 'Design Web',
+  // Tin nhắn hộp thư (30/11/2026): tin nhắn là một nhiệm vụ (task) với
+  // feature riêng, dùng payload JSON có sẵn — hộp thư vốn đã đọc từ tasks.
+  // Tin nhắn KHÔNG phải việc: không tính hạn mức, không qua hàng chờ, không
+  // đếm vào Dashboard/Bảng tín hiệu (xem tasks/index.js, dashboard.js,
+  // quota.js, board.js). Chỉ hiện trong Hộp thư.
+  chat: 'Tin nhắn',
 };
 export const FEATURE_KEYS = Object.keys(FEATURES);
 export const TASK_STATUSES = ['running', 'completed', 'waiting', 'scheduled', 'error', 'luna', 'review'];

@@ -29,7 +29,7 @@ export async function onRequestPost(context) {
     'SELECT t.*, u.name AS user_name, u.email AS user_email FROM tasks t JOIN users u ON u.id = t.user_id WHERE t.id = ?',
   ).bind(taskId).first();
   if (!row) return err('Không tìm thấy nhiệm vụ.', 404);
-  if (row.feature !== 'designweb' && row.feature !== 'web' && row.feature !== 'page') {
+  if (row.feature !== 'designweb' && row.feature !== 'web' && row.feature !== 'page' && row.feature !== 'chat') {
     return err('Nhiệm vụ này không qua cầu nối Thư Ký Mỹ Linh.', 400);
   }
   if (row.status !== 'luna' && row.status !== 'review') {
@@ -91,7 +91,10 @@ export async function onRequestPost(context) {
   // Yêu cầu 45: giao xong NHẢ suất Đang tạo — đẩy việc chờ lên làm tiếp.
   await promoteNext(context.env, row.feature, row.payload).catch(() => {});
   // Thông báo cho anh Dy (best-effort — lỗi Telegram không làm hỏng việc giao kết quả).
-  await notifyDelivery(context.env, { id: taskId, title: row.title, feature: row.feature }, versionId, kind).catch(() => {});
+  // Tin nhắn hộp thư thì KHÔNG báo Telegram — trả lời chat, không phải bàn giao.
+  if (row.feature !== 'chat') {
+    await notifyDelivery(context.env, { id: taskId, title: row.title, feature: row.feature }, versionId, kind).catch(() => {});
+  }
   const kindLabel = kind === 'posted' ? 'đã tự đăng' : 'nội dung để nhân viên tự đăng';
   return json({
     ok: true,

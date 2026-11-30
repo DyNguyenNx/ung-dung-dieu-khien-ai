@@ -58,6 +58,12 @@ function pendingItem(t) {
     notified: !!luna.notified,
     sendError: luna.sendError || '',
   };
+  // Tin nhắn hộp thư (30/11/2026): tin nhắn là nhiệm vụ feature 'chat' —
+  // kèm nguyên văn tin + tên người gửi để Luna đọc và trả lời.
+  if (payload && payload.kind === 'chat') {
+    item.message = String(payload.message || '');
+    item.sender_name = String(payload.sender_name || t.user_name || '');
+  }
   // Vòng chỉnh sửa: kèm HTML bản mới nhất để Luna sửa từ đó (không cần vẽ lại từ đầu).
   if (versions.length && t.result_html) item.latest_html = t.result_html;
   // Yêu cầu 30: vòng chỉnh sửa web/page — kèm kết quả text mới nhất để Luna sửa từ đó.
@@ -84,8 +90,9 @@ export async function onRequestGet(context) {
   const url = new URL(context.request.url);
   const status = url.searchParams.get('status') || 'luna';
   const limit = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 1), 200);
-  // Yêu cầu 30: cả 3 tính năng qua cầu nối (designweb, web, page).
-  let where = "t.feature IN ('designweb', 'web', 'page')";
+  // Yêu cầu 30: cả 3 tính năng qua cầu nối (designweb, web, page) +
+  // tin nhắn hộp thư (chat, 30/11/2026) — Luna đọc tin nhân viên gửi.
+  let where = "t.feature IN ('designweb', 'web', 'page', 'chat')";
   const args = [];
   if (status === 'luna') where += " AND t.status = 'luna'";
   else if (status === 'review') where += " AND t.status = 'review'";

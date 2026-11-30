@@ -911,6 +911,9 @@
         .view-toggle{ order:4; width:100%; }
         .view-toggle button{ flex:1; text-align:center; padding:9px 8px; }
         .view-banner{ padding:12px 14px; font-size:13px; }
+        /* Màn 390: tên hiển thị trong chip "Đang xem" phải hiện đủ — cho
+           banner xuống dòng thay vì cắt "…". */
+        .view-banner .vb-short{ white-space:normal; overflow:visible; }
       }
       @media (max-width:1080px){
         .view-toggle button small{ display:none; }
@@ -1658,6 +1661,11 @@
       .vb-switch, .vb-check{ display:flex; gap:10px; align-items:flex-start; font-weight:500; color:var(--ink); cursor:pointer; line-height:1.5; }
       .vb-switch input, .vb-check input{ width:22px; height:22px; flex:none; margin-top:1px; accent-color:var(--accent); }
       .vb-error{ color:var(--red); font-weight:600; }
+      /* Lỗi sai PIN (Word Màn 7): chữ đỏ #B03340 12px + icon ⚠ — .card .hint có
+         độ đặc hiệu cao hơn .vb-error nên ép bằng ID. */
+      #admin-pin-error{ color:#B03340; font-size:12px; }
+      #admin-pin-error::before{ content:"⚠ "; }
+      #admin-pin-input.pin-error{ border-color:#B03340; }
       .vb-timeline, .vb-scenes{ display:grid; gap:10px; }
       .vb-tl-row, .vb-sc-row{ display:grid; grid-template-columns:64px 64px 1fr auto; gap:8px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px; }
       .vb-tl-row input, .vb-sc-row input, .vb-sc-row textarea{ width:100%; min-height:44px; font-family:inherit; font-size:14px; color:var(--ink); background:var(--stage); border:1.5px solid var(--line); border-radius:10px; padding:8px 10px; }
@@ -2130,13 +2138,39 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .msg-card:hover{ box-shadow:0 12px 26px rgba(30,41,59,.14); }
 .msg-card .msg-dot{
   width:9px; height:9px; border-radius:50%; margin-top:7px; flex:none;
-  background:var(--gold);
+  background:var(--coral);
 }
 .msg-card.read .msg-dot{ background:var(--track); }
-.msg-card .msg-name{ font-size:14px; font-weight:600; color:var(--ink); }
+.msg-card .msg-name{ display:block; font-size:14px; font-weight:600; color:var(--ink); margin-bottom:2px; }
 .msg-card .msg-time{ font-size:12px; color:var(--muted); white-space:nowrap; }
 .msg-card .msg-txt{ font-size:14px; color:var(--body); grid-column:2; margin-top:2px; }
+/* Tin của chính mình: thẻ kính không viền teal (viền teal chỉ dành cho tin của Luna). */
+.msg-card.mine{ border-left-color:var(--line); }
+/* Trả lời của Luna nằm trong cùng thẻ tin nhắn. */
+.msg-reply{ display:block; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); }
+.msg-reply .msg-name{ color:var(--teal-d); }
 .msg-card .msg-chip{ grid-column:3; grid-row:1; }
+
+/* ---------- Ô nhập + nút gửi Hộp thư (Word Màn 6: ô 44px, nút gửi clay tròn 44px) ---------- */
+.inbox-composer{ position:sticky; bottom:0; z-index:5; margin-top:16px; padding:12px 0 4px; background:var(--bg); }
+.inbox-composer-row{ display:flex; gap:10px; align-items:center; }
+.inbox-composer input{
+  flex:1; min-width:0; height:44px; border-radius:12px; background:#fff;
+  border:1.5px solid var(--line); padding:0 14px; font-size:14px; font-family:inherit; color:var(--ink);
+}
+.inbox-composer input:focus{ outline:3px solid var(--teal); outline-offset:1px; border-color:var(--teal); }
+.inbox-send{
+  flex:none; width:44px; height:44px; border-radius:50%; border:0; cursor:pointer;
+  background:var(--teal); color:#fff; display:grid; place-items:center;
+  box-shadow:0 5px 0 var(--clay-edge), 0 12px 20px rgba(11,143,124,.25), inset 0 2px 0 rgba(255,255,255,.40);
+  transition:transform .08s ease, box-shadow .08s ease, filter .18s ease;
+}
+.inbox-send .ic{ width:20px; height:20px; }
+.inbox-send:hover{ filter:brightness(1.07); }
+.inbox-send:active{ transform:translateY(2px); box-shadow:0 3px 0 var(--clay-edge), 0 6px 10px rgba(11,143,124,.22), inset 0 2px 0 rgba(255,255,255,.40); }
+.inbox-send:disabled{ background:var(--track); color:var(--muted); box-shadow:none; cursor:default; filter:none; }
+.inbox-send-error{ margin:8px 0 0; font-size:12px; color:#B03340; font-weight:600; }
+.inbox-send-error[hidden]{ display:none; }
 
 /* ---------- Thẻ dự án / skill / kho: kính, viền trái màu ---------- */
 .pj-card, .skill-card{
@@ -3505,15 +3539,30 @@ input[type="radio"]{ accent-color:var(--teal); }
                   <div class="vb-sec"><span class="vb-num">3</span><h4>Ảnh tham chiếu 360°</h4></div>
                   <div class="field">
                     <label for="vb-ref-front">Mặt trước</label>
-                    <input id="vb-ref-front" type="file" accept="image/*" />
+                    <input class="ref-input" id="vb-ref-front" type="file" accept="image/*" />
+                    <label class="btn-ghost ref-pick" for="vb-ref-front">
+                      <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                      Chọn ảnh
+                    </label>
+                    <span class="ref-note" id="vb-ref-front-name">Chưa chọn file nào</span>
                   </div>
                   <div class="field">
                     <label for="vb-ref-side">Góc nghiêng 45°</label>
-                    <input id="vb-ref-side" type="file" accept="image/*" />
+                    <input class="ref-input" id="vb-ref-side" type="file" accept="image/*" />
+                    <label class="btn-ghost ref-pick" for="vb-ref-side">
+                      <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                      Chọn ảnh
+                    </label>
+                    <span class="ref-note" id="vb-ref-side-name">Chưa chọn file nào</span>
                   </div>
                   <div class="field">
                     <label for="vb-ref-full">Toàn thân</label>
-                    <input id="vb-ref-full" type="file" accept="image/*" />
+                    <input class="ref-input" id="vb-ref-full" type="file" accept="image/*" />
+                    <label class="btn-ghost ref-pick" for="vb-ref-full">
+                      <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                      Chọn ảnh
+                    </label>
+                    <span class="ref-note" id="vb-ref-full-name">Chưa chọn file nào</span>
                   </div>
 
                   <div class="vb-sec"><span class="vb-num">4</span><h4>Giữ nguyên &amp; đồng bộ nhân vật</h4></div>
@@ -3554,7 +3603,12 @@ input[type="radio"]{ accent-color:var(--teal); }
                   </div>
                   <div class="field">
                     <label for="vb-voice-file">File giọng mẫu / voice reference</label>
-                    <input id="vb-voice-file" type="file" accept="audio/*" />
+                    <input class="ref-input" id="vb-voice-file" type="file" accept="audio/*" />
+                    <label class="btn-ghost ref-pick" for="vb-voice-file">
+                      <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                      Chọn file giọng
+                    </label>
+                    <span class="ref-note" id="vb-voice-file-name">Chưa chọn file nào</span>
                   </div>
 
                   <div class="vb-sec"><span class="vb-num">7</span><h4>Kịch bản + Bảng mốc thời gian</h4></div>
@@ -4569,6 +4623,14 @@ input[type="radio"]{ accent-color:var(--teal); }
                 <p>Luna sẽ gửi prompt vào đây.</p>
               </div>
               <p class="hint" id="inboxError" hidden></p>
+            </div>
+            <!-- Ô nhập tin nhắn (Word Màn 6): cuối màn, cố định; ô cao 44px, nút gửi clay tròn 44px. -->
+            <div class="inbox-composer">
+              <div class="inbox-composer-row">
+                <input id="inboxInput" type="text" placeholder="Nhắn cho Thư Ký Mỹ Linh…" maxlength="5000" autocomplete="off" />
+                <button class="inbox-send" type="button" id="inboxSend" aria-label="Gửi tin nhắn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
+              </div>
+              <p class="inbox-send-error" id="inboxSendError" hidden></p>
             </div>
           </section>
 
@@ -6601,7 +6663,14 @@ input[type="radio"]{ accent-color:var(--teal); }
         /* YC45: bảng chung — lấy dữ liệu bảng toàn app (/api/board) trước,
            rồi mới lấy danh sách nhiệm vụ (phạm vi người xem) cho màn tính
            năng. Lỗi board thì giữ dữ liệu bảng cũ. */
-        window.AppBackend.api("/api/board").then(function (res) {
+        /* M5 (30/11): /api/board yêu cầu đăng nhập — khách link (role 'link')
+           gọi sẽ 401, chỉ thêm noise console mà không có dữ liệu (bảng của
+           khách link vẽ từ danh sách nhiệm vụ local, như trước). Bỏ qua lần
+           gọi này, vẫn lấy /api/tasks bên dưới. */
+        var boardCall = (AppState.me && AppState.me.role === "link")
+          ? Promise.resolve(null)
+          : window.AppBackend.api("/api/board");
+        boardCall.then(function (res) {
           if (res && res.ok) {
             AppState.boardData = res;
             AppState.boardTasks = res.tasks || [];
@@ -7266,7 +7335,9 @@ input[type="radio"]{ accent-color:var(--teal); }
         }
         function loadAll() {
           refreshQuota();
-          loadWebsites();
+          /* M5 (30/11): /api/websites yêu cầu đăng nhập — khách link gọi sẽ 401
+             mà không nhận được website nào; bỏ qua cho sạch console. */
+          if (!(AppState.me && AppState.me.role === "link")) loadWebsites();
           /* Yêu cầu 36: lấy trạng thái kết nối Canva TRƯỚC khi vẽ danh sách
              nhiệm vụ để thẻ ảnh đã hoàn thành hiện đúng nút (Chỉnh tiếp /
              Kết nối Canva / dòng nhờ admin). refreshCanvaStatus tự gọi lại
@@ -7458,9 +7529,13 @@ input[type="radio"]{ accent-color:var(--teal); }
                Trước đây SCREENS.tasks/inbox không được cập nhật ở đây nên
                dock giữ "—" tĩnh mãi; số lấy cùng nguồn với màn create. */
             var allT = AppState.tasks || [];
-            var runN = allT.filter(function (t) { return t.status === "running" || t.status === "luna"; }).length;
-            var revN = allT.filter(function (t) { return t.status === "review"; }).length;
+            /* Tin nhắn (feature 'chat') không phải việc: dock Nhiệm vụ chỉ đếm
+               việc; dock Hộp thư đếm cả tin nhắn (tin chờ Luna + trả lời chưa đọc). */
+            var workT = allT.filter(function (t) { return t.feature !== "chat"; });
+            var runN = workT.filter(function (t) { return t.status === "running" || t.status === "luna"; }).length;
+            var revN = workT.filter(function (t) { return t.status === "review"; }).length;
             var lunaN = allT.filter(function (t) { return t.status === "luna"; }).length;
+            var unreadN = allT.filter(function (t) { return t.status === "review"; }).length;
             if (SCREENS.tasks) {
               SCREENS.tasks.stats = '<div class="d-label">THỐNG KÊ NHIỆM VỤ</div>' +
                 '<div class="d-big">' + d.total + ' nhiệm vụ — ' + runN + ' đang chạy · ' + revN + ' chờ duyệt</div>' +
@@ -7468,8 +7543,8 @@ input[type="radio"]{ accent-color:var(--teal); }
             }
             if (SCREENS.inbox) {
               SCREENS.inbox.stats = '<div class="d-label">HỘP THƯ</div>' +
-                '<div class="d-big">' + revN + ' tin chưa đọc — ' + lunaN + ' đang chờ Luna</div>' +
-                '<div class="d-nums"><div><b>' + revN + '</b><span>Chưa đọc</span></div><div><b>' + lunaN + '</b><span>Đang chờ Luna</span></div><div><b>' + revN + '</b><span>Đã trả kết quả</span></div></div>';
+                '<div class="d-big">' + unreadN + ' tin chưa đọc — ' + lunaN + ' đang chờ Luna</div>' +
+                '<div class="d-nums"><div><b>' + unreadN + '</b><span>Chưa đọc</span></div><div><b>' + lunaN + '</b><span>Đang chờ Luna</span></div><div><b>' + unreadN + '</b><span>Đã trả kết quả</span></div></div>';
             }
             var rows = document.querySelectorAll('[data-screen="dashboard"] .prog-row');
             FEATURE_KEYS.forEach(function (key, i) {
@@ -7803,6 +7878,13 @@ input[type="radio"]{ accent-color:var(--teal); }
            connected (du de hien nut / thong bao tren the nhiem vu). */
         var canvaStatus = { loaded: false, connected: false, configured: false };
         function refreshCanvaStatus() {
+          /* M5 (30/11): /api/canva/status yêu cầu đăng nhập — khách link gọi sẽ
+             401; coi như chưa kết nối, không gọi nữa cho sạch console. */
+          if (window.AppState && window.AppState.me && window.AppState.me.role === "link") {
+            canvaStatus = { loaded: true, connected: false, configured: false };
+            if (window.AppBackend && window.AppBackend.loadTasks) window.AppBackend.loadTasks();
+            return Promise.resolve(canvaStatus);
+          }
           return api("/api/canva/status").then(function (res) {
             canvaStatus = { loaded: true, connected: !!res.connected, configured: !!res.configured };
             if (window.AppBackend && window.AppBackend.loadTasks) window.AppBackend.loadTasks();
@@ -9912,6 +9994,9 @@ input[type="radio"]{ accent-color:var(--teal); }
           if (window.go) window.go(tdBackTo);
         });
       }
+      // M6 (30/11): hộp thư gọi window.openTaskDetail — hàm nằm trong IIFE nên
+      // phải gắn lên window, không thì bấm thẻ tin không mở được chi tiết.
+      window.openTaskDetail = openTaskDetail;
       // B2 (27/11): GET /api/tasks/[id]/scenes trả về mảng taskRow — dữ liệu
       // cảnh nằm trong payload.scene.{index,start,end,narration,image_ref,
       // frame_link}, prompt của cảnh nằm trong payload.prompt (xem
@@ -10219,20 +10304,33 @@ input[type="radio"]{ accent-color:var(--teal); }
         if (showing) { masked.textContent = "••••••••"; masked.setAttribute("data-shown", "0"); t.textContent = "Hiện mật khẩu"; }
         else { masked.textContent = masked.getAttribute("data-mask"); masked.setAttribute("data-shown", "1"); t.textContent = "Ẩn mật khẩu"; }
       });
+      /* Lỗi sai PIN (Word Màn 7): hiện chữ đỏ + viền đỏ ô nhập; gõ lại thì xóa
+         trạng thái lỗi (không xóa số đã nhập). */
+      function pinFail(msg) {
+        var errEl = $("admin-pin-error"), inp = $("admin-pin-input");
+        if (errEl) { errEl.hidden = false; errEl.textContent = msg; }
+        if (inp) inp.classList.add("pin-error");
+      }
+      function pinClear() {
+        var errEl = $("admin-pin-error"), inp = $("admin-pin-input");
+        if (errEl) errEl.hidden = true;
+        if (inp) inp.classList.remove("pin-error");
+      }
+      var pinInput = $("admin-pin-input");
+      if (pinInput) pinInput.addEventListener("input", pinClear);
       var pinForm = $("admin-pin-form");
       if (pinForm) pinForm.addEventListener("submit", function (e) {
         e.preventDefault();
         var pin = ($("admin-pin-input").value || "").trim();
-        var errEl = $("admin-pin-error");
-        if (!pin) { if (errEl) { errEl.hidden = false; errEl.textContent = "Nhập mã PIN."; } return; }
-        if (!api) { if (errEl) { errEl.hidden = false; errEl.textContent = "API /api/admin/pin chưa trả về (backend chưa chạy) — chưa mở được phòng riêng."; } return; }
+        if (!pin) { pinFail("Nhập mã PIN."); return; }
+        if (!api) { pinFail("API /api/admin/pin chưa trả về (backend chưa chạy) — chưa mở được phòng riêng."); return; }
         apiCall("/api/admin/pin", "POST", { pin: pin }).then(function () {
           adminAuthed = true;
-          if (errEl) errEl.hidden = true;
+          pinClear();
           showVault();
           toast("Đã mở phòng riêng của Admin.");
         }).catch(function (err) {
-          if (errEl) { errEl.hidden = false; errEl.textContent = "Sai mã PIN — không mở được phòng riêng." + (err.status === 503 ? " (Chưa cấu hình ADMIN_PIN trên server.)" : ""); }
+          pinFail("Sai mã PIN — không mở được phòng riêng." + (err.status === 503 ? " (Chưa cấu hình ADMIN_PIN trên server.)" : ""));
         });
       });
       var revokeBtn = $("admin-revoke-btn");
@@ -10321,7 +10419,8 @@ input[type="radio"]{ accent-color:var(--teal); }
       function renderTasks() {
         var list = $("tasksList"), empty = $("tasksEmpty"), count = $("tasksCount");
         if (!list) return;
-        var shown = tasksCache.filter(matchFilter);
+        /* Tin nhắn (feature 'chat') không phải việc — chỉ hiện trong Hộp thư, không hiện trong danh sách Nhiệm vụ. */
+        var shown = tasksCache.filter(function (t) { return t.feature !== "chat" && matchFilter(t); });
         list.innerHTML = "";
         if (count) count.textContent = shown.length ? String(shown.length) : "";
         if (!shown.length) {
@@ -10434,6 +10533,18 @@ input[type="radio"]{ accent-color:var(--teal); }
       /* ---------- Màn 6: Hộp thư (nhiệm vụ qua cầu nối Luna) ---------- */
       var inboxLoaded = false;
       var inboxLoading = false;
+      /* ---------- Màn 6: Hộp thư (nhiệm vụ qua cầu nối Luna + tin nhắn chat) ---------- */
+      var inboxLoaded = false;
+      var inboxLoading = false;
+      function isChatTask(t) {
+        return t && t.feature === "chat" && t.payload && t.payload.kind === "chat";
+      }
+      function inboxSenderName() {
+        var n = "";
+        try { n = window.localStorage.getItem("luna_display_name") || ""; } catch (e) {}
+        if (!n && window.AppState && window.AppState.me) n = window.AppState.me.name || "";
+        return n || "Khách vào bằng link";
+      }
       function inboxSnippet(t) {
         var p = t.payload || {};
         if (t.status === "review") {
@@ -10451,23 +10562,112 @@ input[type="radio"]{ accent-color:var(--teal); }
         if (!items.length) { if (empty) empty.hidden = false; return; }
         if (empty) empty.hidden = true;
         items.forEach(function (t) {
-          var unread = t.status === "review";
+          var isChat = isChatTask(t);
+          var p = t.payload || {};
+          /* Trả lời của Luna cho tin nhắn: result_text (giao qua /api/luna/delivery). */
+          var reply = (isChat && t.status === "review" && (t.result_text || "")) ? String(t.result_text) : "";
+          var read = !!p.read;
+          var unread = !isChat ? t.status === "review" : !!reply && !read;
           var b = document.createElement("button");
           b.type = "button";
-          b.className = "msg-card" + (unread ? "" : " read");
+          b.className = "msg-card" + (unread ? "" : " read") + (isChat && !reply ? " mine" : "");
           b.setAttribute("data-filter", taskTitle(t));
+          var chip = unread ? "Chưa đọc" : (isChat && !reply ? "Đã gửi" : "Đã nhận");
+          var chipCls = unread ? "wait" : "done";
+          var bodyHtml;
+          if (isChat) {
+            bodyHtml = '<span class="msg-name">' + esc(p.sender_name || t.assignee_name || "Khách vào bằng link") + '</span>' +
+              '<span class="msg-txt">' + esc(p.message || "") + '</span>' +
+              (reply ? '<span class="msg-reply"><span class="msg-name">Thư Ký Mỹ Linh</span><span class="msg-txt">' + esc(reply) + '</span></span>' : '');
+          } else {
+            bodyHtml = '<span class="msg-name">Thư Ký Mỹ Linh</span>' +
+              '<span class="msg-txt">' + esc(inboxSnippet(t)) + " — “" + esc(taskTitle(t)) + "”</span>";
+          }
           b.innerHTML =
             '<span class="msg-dot" aria-hidden="true"></span>' +
-            '<span><span class="msg-name">Thư Ký Mỹ Linh</span>' +
-            '<span class="msg-txt">' + esc(inboxSnippet(t)) + " — “" + esc(taskTitle(t)) + "”</span></span>" +
+            '<span>' + bodyHtml + '</span>' +
             '<span class="msg-time">' + esc(fmtTime(t.updated_at || t.created_at)) + "</span>" +
-            '<span class="msg-chip"><span class="tag ' + (unread ? "wait" : "done") + '">' + (unread ? "Chưa đọc" : "Đã nhận") + "</span></span>";
+            '<span class="msg-chip"><span class="tag ' + chipCls + '">' + chip + "</span></span>";
           b.addEventListener("click", function () {
+            /* Tin nhắn có trả lời chưa đọc: bấm để đánh dấu đã đọc (lưu vào
+               payload.read — tin vẫn ở trong hộp thư). Tin nhắn chưa có trả
+               lời thì không có gì để mở. */
+            if (isChat) {
+              if (reply && !read) markInboxRead(t);
+              return;
+            }
             if (window.openTaskDetail) window.openTaskDetail(t.id);
           });
           list.appendChild(b);
         });
       }
+      /* Đánh dấu đã đọc một tin nhắn có trả lời của Luna (PATCH payload.read). */
+      function markInboxRead(t) {
+        var a = api();
+        if (!a) return;
+        var p = {};
+        var src = t.payload || {};
+        for (var k in src) { if (Object.prototype.hasOwnProperty.call(src, k)) p[k] = src[k]; }
+        p.read = true;
+        a("/api/tasks/" + encodeURIComponent(t.id), { method: "PATCH", body: { payload: p } }).then(function (res) {
+          var nt = res && res.task;
+          if (nt) {
+            for (var i = 0; i < tasksCache.length; i++) { if (tasksCache[i].id === nt.id) { tasksCache[i] = nt; break; } }
+          } else { t.payload = p; }
+          renderInbox();
+        }).catch(function () { /* Giữ nguyên trạng thái chưa đọc. */ });
+      }
+      /* ---------- Gửi tin nhắn trong Hộp thư (Word Màn 6) ---------- */
+      var inboxSending = false;
+      function sendInboxMessage() {
+        var input = $("inboxInput"), btn = $("inboxSend"), errEl = $("inboxSendError");
+        if (!input || inboxSending) return;
+        var text = (input.value || "").trim();
+        if (!text) {
+          if (errEl) { errEl.hidden = false; errEl.textContent = "Nhập tin nhắn trước khi gửi."; }
+          input.focus();
+          return;
+        }
+        var a = api();
+        if (!a) {
+          if (errEl) { errEl.hidden = false; errEl.textContent = "Chưa gửi được — thử mở lại app."; }
+          return;
+        }
+        if (errEl) errEl.hidden = true;
+        inboxSending = true;
+        if (btn) btn.disabled = true;
+        var sender = inboxSenderName();
+        a("/api/tasks", { method: "POST", body: { feature: "chat", title: text.length > 100 ? text.slice(0, 100) + "…" : text, payload: { kind: "chat", message: text, sender_name: sender } } }).then(function (res) {
+          var nt = res && res.task;
+          if (nt) { tasksCache.unshift(nt); tasksLoaded = true; }
+          input.value = "";
+          renderInbox();
+          if (window.showToast) window.showToast("Đã gửi tin cho Thư Ký Mỹ Linh.");
+        }).catch(function (e) {
+          if (errEl) { errEl.hidden = false; errEl.textContent = "Không gửi được: " + (e.message || "lỗi mạng"); }
+        }).then(function () {
+          inboxSending = false;
+          if (btn) btn.disabled = false;
+          input.focus();
+        });
+      }
+      function wireInboxComposer() {
+        var btn = $("inboxSend"), input = $("inboxInput");
+        if (btn) btn.addEventListener("click", sendInboxMessage);
+        if (input) input.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") { e.preventDefault(); sendInboxMessage(); }
+        });
+      }
+      wireInboxComposer();
+      /* M4: hiện tên file brief đã chọn (thay cho "No file chosen" của trình duyệt). */
+      ["vb-ref-front", "vb-ref-side", "vb-ref-full", "vb-voice-file"].forEach(function (id) {
+        var inp = $(id);
+        if (!inp) return;
+        inp.addEventListener("change", function () {
+          var nm = $(id + "-name");
+          if (nm) nm.textContent = fileName(inp) ? "Đã chọn: " + fileName(inp) : "Chưa chọn file nào";
+        });
+      });
       function loadInbox() {
         if (inboxLoading) return;
         var a = api();

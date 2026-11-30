@@ -169,7 +169,7 @@ export async function onRequestPost(context) {
     return err('Dữ liệu gửi lên không hợp lệ.', 400);
   }
   const feature = String(body.feature || '');
-  const title = String(body.title || '').trim();
+  let title = String(body.title || '').trim();
   if (!FEATURE_KEYS.includes(feature)) return err('Tính năng không hợp lệ.', 400);
   // Yêu cầu 38 (bổ sung): Chăm sóc page CHỈ Admin — chặn ngay trước khi kiểm
   // tra lượt dùng hay tạo nhiệm vụ. Khách link cũng không được tạo nhiệm vụ page.
@@ -178,6 +178,17 @@ export async function onRequestPost(context) {
   }
   const pg = forbidStaffPage(user, feature);
   if (pg) return pg;
+  // Tin nhắn hộp thư (30/11/2026): feature 'chat' — nội dung nằm ở
+  // payload.message; tiêu đề lấy 100 ký tự đầu nếu client không gửi.
+  const isChat = feature === 'chat';
+  let chatMessage = '';
+  if (isChat) {
+    const p = (body.payload && typeof body.payload === 'object' && !Array.isArray(body.payload)) ? body.payload : {};
+    chatMessage = String(p.message || '').trim();
+    if (!chatMessage) return err('Nhập tin nhắn trước khi gửi.', 400);
+    if (chatMessage.length > 5000) return err('Tin nhắn tối đa 5000 ký tự.', 400);
+    if (!title) title = chatMessage.length > 100 ? chatMessage.slice(0, 100) + '…' : chatMessage;
+  }
   if (!title) return err('Thiếu tiêu đề nhiệm vụ.', 400);
   if (body.payload !== undefined && (typeof body.payload !== 'object' || body.payload === null || Array.isArray(body.payload))) {
     return err('Payload phải là object JSON.', 400);
@@ -234,7 +245,7 @@ export async function onRequestPost(context) {
   // Khách link không có tài khoản nên không áp hạn mức cũ (chỉ video mới
   // chịu hạn mức 10 lượt/tuần ở trên).
   let quota = null;
-  if (!video && user && user.role !== 'admin') {
+  if (!video && !isChat && user && user.role !== 'admin') {
     const limit = await getLimit(context.env, user.id, feature);
     const used = await getUsedThisWeek(context.env, user.id, feature);
     quota = { used, limit };
@@ -254,6 +265,11 @@ export async function onRequestPost(context) {
   // Video kênh: qua Luna khi AI phụ trách là Thư Ký Mỹ Linh.
   const payloadObj = body.payload ? { ...body.payload } : {};
   if (video && video.ai && !payloadObj.ai) payloadObj.ai = video.ai;
+  if (isChat) {
+    payloadObj.kind = 'chat';
+    payloadObj.message = chatMessage;
+    payloadObj.sender_name = assigneeName;
+  }
   const isLunaTask = feature === 'designweb'
     || ((feature === 'web' || feature === 'page') && isLunaAi(payloadObj.ai))
     || (feature === 'kenh' && !!video && isLunaAi(payloadObj.ai));
@@ -270,8 +286,10 @@ export async function onRequestPost(context) {
   // Nhiệm vụ không có AI giữ cổng theo tính năng. 'anh' không còn được miễn:
   // việc ảnh dùng AI khác với việc của Luna nên tự chạy song song; hai việc
   // ảnh cùng AI thì xếp hàng như luật chung. Lỗi thiếu key không qua hàng chờ.
-  let initialStatus = isLunaTask ? 'luna' : (pollinationsMissingKey ? 'error' : 'running');
-  if (initialStatus === 'luna' || initialStatus === 'running') {
+  // Tin nhắn vào thẳng trạng thái 'luna' (chờ Thư Ký Mỹ Linh đọc), KHÔNG qua
+  // cổng xếp hàng — tin nhắn nào cũng phải tới được Luna ngay.
+  let initialStatus = isChat ? 'luna' : isLunaTask ? 'luna' : (pollinationsMissingKey ? 'error' : 'running');
+  if (!isChat && (initialStatus === 'luna' || initialStatus === 'running')) {
     initialStatus = await gateInitialStatus(context.env, feature, initialStatus, payloadObj);
   }
   const id = uuid();
