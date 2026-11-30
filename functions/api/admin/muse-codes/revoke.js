@@ -3,8 +3,8 @@
 // Body { id }. Mã về 'revoked' — Muse đang dùng mã này lần hỏi sau nhận
 // mã đã thu hồi. Thu hồi mã đã thu hồi rồi vẫn trả 200 (idempotent).
 // Chỉ Admin sau mã PIN.
-import { json, err, requirePin } from '../../_lib/auth.js';
-import { museLinkRow } from '../../_lib/muse-links.js';
+import { json, err, requirePin } from '../../../_lib/auth.js';
+import { museLinkRow } from '../../../_lib/muse-links.js';
 
 export async function onRequestPost(context) {
   const { ok, response } = await requirePin(context.env, context.request);
