@@ -927,7 +927,7 @@
         display:block; padding:0; overflow:hidden;
         background:
           radial-gradient(ellipse 120% 55% at 50% -10%, #141a22 0%, transparent 60%),
-          linear-gradient(#0a0d12, #05070a 78%);
+          #0a0d12;
       }
       .auth-wrap.lamp .lamp-ambient{
         position:absolute; inset:0; pointer-events:none;
@@ -944,7 +944,7 @@
       }
       .auth-wrap.lamp .lamp-ceiling{
         position:absolute; top:0; left:0; right:0; height:10px;
-        background:linear-gradient(#232a33, #12161c);
+        background:#232a33;
         box-shadow:0 2px 10px rgba(0,0,0,.6); z-index:3;
       }
       .auth-wrap.lamp .lamp-window{
@@ -957,7 +957,7 @@
         position:relative; height:252px;
         border:10px solid #4a3420; border-bottom-width:6px;
         border-radius:6px 6px 2px 2px;
-        background:linear-gradient(180deg, #9ec7e8 0%, #cfe6f2 38%, #e6efd2 62%, #8fbf7a 63%, #5e9a4e 100%);
+        background:#cfe6f2;
         box-shadow:inset 0 0 0 2px rgba(255,255,255,.35), inset 0 0 34px rgba(30,60,30,.18), 0 18px 34px rgba(0,0,0,.55);
         overflow:hidden;
       }
@@ -972,21 +972,21 @@
       }
       .auth-wrap.lamp .lamp-window-frame::after{
         content:""; position:absolute; inset:0;
-        background:linear-gradient(112deg, transparent 30%, rgba(255,255,255,.20) 42%, rgba(255,255,255,.05) 50%, transparent 58%);
+        background:rgba(255,255,255,.12);
       }
       .auth-wrap.lamp .lamp-mullion-v, .auth-wrap.lamp .lamp-mullion-h{ position:absolute; background:#4a3420; z-index:2; box-shadow:0 0 0 1px rgba(0,0,0,.15); }
       .auth-wrap.lamp .lamp-mullion-v{ top:0; bottom:0; left:50%; width:8px; transform:translateX(-50%); }
       .auth-wrap.lamp .lamp-mullion-h{ left:0; right:0; top:44%; height:8px; }
       .auth-wrap.lamp .lamp-window-curtain{
         position:absolute; top:0; bottom:0; width:30px; z-index:3;
-        background:linear-gradient(90deg, rgba(250,243,225,.95), rgba(238,222,188,.82) 55%, rgba(226,204,160,.55));
+        background:rgba(238,222,188,.82);
         box-shadow:inset -6px 0 10px rgba(120,90,40,.18);
       }
       .auth-wrap.lamp .lamp-window-curtain.left{ left:0; border-radius:0 0 14px 0; }
       .auth-wrap.lamp .lamp-window-curtain.right{ right:0; transform:scaleX(-1); border-radius:0 0 14px 0; }
       .auth-wrap.lamp .lamp-window-sill{
         position:relative; height:14px; margin:0 -12px;
-        background:linear-gradient(180deg, #6b4c2c, #4a3420);
+        background:#6b4c2c;
         border-radius:3px;
         box-shadow:0 8px 16px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,235,200,.35);
       }
@@ -996,7 +996,7 @@
       @media (max-width:900px){ .auth-wrap.lamp .lamp-window{ display:none; } }
       .auth-wrap.lamp .lamp-baseboard{
         position:absolute; left:0; right:0; bottom:0; height:14px;
-        background:linear-gradient(rgba(255,255,255,.05), rgba(0,0,0,.35));
+        background:rgba(0,0,0,.15);
         opacity:calc(.25 + var(--lamp-light) * .75);
       }
       .auth-wrap.lamp .lamp-vignette{
@@ -1009,7 +1009,7 @@
       }
       .auth-wrap.lamp .lamp-cord{
         position:absolute; top:0; left:-1.5px; width:3px; height:84px;
-        background:linear-gradient(#3d434c, #22272e); border-radius:2px;
+        background:#3d434c; border-radius:2px;
       }
       .auth-wrap.lamp .lamp-glow{
         position:absolute; top:158px; left:0; width:380px; height:380px;
@@ -1021,7 +1021,7 @@
         position:absolute; top:150px; left:0; width:min(900px, 170vw); height:76vh;
         transform:translateX(-50%);
         clip-path:polygon(46.5% 0, 53.5% 0, 100% 100%, 0 100%);
-        background:linear-gradient(rgba(255,208,138,.26), rgba(255,182,94,.06) 62%, transparent 92%);
+        background:rgba(255,208,138,.15);
         opacity:var(--lamp-light); pointer-events:none;
       }
       .auth-wrap.lamp .lamp-shade{ position:absolute; top:72px; left:0; transform:translateX(-50%); }
@@ -1050,7 +1050,7 @@
       }
       .auth-wrap.lamp .lamp-pull-line{
         width:3px; height:56px; border-radius:2px;
-        background:repeating-linear-gradient(#cbbfa9 0 4px, #9d8f74 4px 8px);
+        background:#cbbfa9;
         box-shadow:0 0 0 .5px rgba(0,0,0,.35);
       }
       .auth-wrap.lamp .lamp-pull-line.lamp-snap{ transition:height .5s cubic-bezier(.3, 1.7, .45, 1); }
@@ -1064,7 +1064,7 @@
       .auth-wrap.lamp .lamp-bead-btn:focus-visible{ outline:2px solid #f2a93b; outline-offset:4px; border-radius:12px; }
       .auth-wrap.lamp .lamp-bead{
         width:24px; height:38px; border-radius:12px / 16px;
-        background:linear-gradient(100deg, #c98d4b, #8a5a24 55%, #6f4519);
+        background:#8a5a24;
         box-shadow:inset 0 3px 5px rgba(255,235,200,.55), inset 0 -6px 8px rgba(0,0,0,.45), 0 4px 8px rgba(0,0,0,.5);
         position:relative;
       }
@@ -1090,7 +1090,7 @@
         position:absolute; left:50%; top:55%;
         transform:translate(-50%, calc(-50% + (1 - var(--lamp-light)) * 22px)) scale(calc(.965 + var(--lamp-light) * .035));
         width:min(420px, calc(100vw - 36px)); margin:0; z-index:4;
-        background:linear-gradient(175deg, #fffaf0, #fdeed3);
+        background:#fffaf0;
         color:#2b2115;
         border:1px solid rgba(122,78,22,.18); border-radius:22px;
         padding:30px 28px 24px;
@@ -1112,7 +1112,7 @@
       .auth-wrap.lamp .pass-toggle{ color:#8a6f45; }
       .auth-wrap.lamp .pass-toggle:hover{ background:rgba(242,169,59,.14); color:#8a6f45; }
       .auth-wrap.lamp .auth-form .btn-run{
-        background:linear-gradient(180deg, #f5b64a, #d98d22); border:0; color:#fff8ea;
+        background:#f5b64a; border:0; color:#fff8ea;
         box-shadow:0 10px 22px rgba(198,127,29,.38), inset 0 1px 0 rgba(255,255,255,.5);
       }
       .auth-wrap.lamp .auth-form .btn-run:hover{ filter:brightness(1.06); }
@@ -2033,6 +2033,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .video-brief{ background:#fff; border:1.5px solid var(--line); }
 .td-prompt, .td-editor{ background:#fff; border:1.5px solid var(--line); }
 .brief-title{ color:var(--teal-d); }
+/* Mục brief còn thiếu: viền + nhãn đỏ (theo cách màn 11 đã chốt). */
+.video-brief .field.vb-missing > label{ color:var(--red); }
+.video-brief .field.vb-missing select, .video-brief .field.vb-missing input, .video-brief .field.vb-missing textarea{ border-color:var(--red); }
 .vb-num{ background:var(--teal-soft); color:var(--teal-d); }
 
 /* ---------- Màn đăng nhập / link / PIN: thẻ kính, logo clay teal ---------- */
@@ -2178,6 +2181,13 @@ input[type="radio"]{ accent-color:var(--teal); }
 @media (max-width:1180px){
   .stats{ grid-template-columns:repeat(2,1fr); }
   .cols-ai, .cols-2{ grid-template-columns:1fr; }
+}
+/* 768px: sidebar 260px còn hiện nên stage hẹp — cho topbar xuống 2 hàng
+   để tiêu đề không bị cắt (trước đây "Dashboard thốn…"). */
+@media (max-width:900px){
+  .topbar{ flex-wrap:wrap; height:auto; row-gap:8px; padding:12px 16px; }
+  .topbar h1{ font-size:22px; }
+  .search{ max-width:200px; }
 }
 @media (max-width:760px){
   .app{ padding:0 0 88px; gap:0; }
@@ -3472,6 +3482,7 @@ input[type="radio"]{ accent-color:var(--teal); }
                   <div class="field">
                     <label for="vb-style">Phong cách</label>
                     <select id="vb-style">
+                      <option value="">— Chọn phong cách —</option>
                       <option>Phim tài liệu lịch sử</option>
                       <option>Giới thiệu phần mềm Piano</option>
                       <option>Giới thiệu sản phẩm</option>
@@ -3483,6 +3494,7 @@ input[type="radio"]{ accent-color:var(--teal); }
                   <div class="field">
                     <label for="vb-camera">Máy quay</label>
                     <select id="vb-camera">
+                      <option value="">— Chọn máy quay —</option>
                       <option>Quay cố định (static)</option>
                       <option>Quay lia chậm (slow pan)</option>
                       <option>Quay theo dõi (tracking)</option>
@@ -7451,6 +7463,23 @@ input[type="radio"]{ accent-color:var(--teal); }
                   '<div class="d-big">Chưa có nhiệm vụ đang chạy</div>' +
                   '<div class="d-sub">Giao việc mới ở form bên trên để bắt đầu.</div>';
             });
+            /* Dock màn Nhiệm vụ + Hộp thư: số thật từ dữ liệu vừa tải.
+               Trước đây SCREENS.tasks/inbox không được cập nhật ở đây nên
+               dock giữ "—" tĩnh mãi; số lấy cùng nguồn với màn create. */
+            var allT = AppState.tasks || [];
+            var runN = allT.filter(function (t) { return t.status === "running" || t.status === "luna"; }).length;
+            var revN = allT.filter(function (t) { return t.status === "review"; }).length;
+            var lunaN = allT.filter(function (t) { return t.status === "luna"; }).length;
+            if (SCREENS.tasks) {
+              SCREENS.tasks.stats = '<div class="d-label">THỐNG KÊ NHIỆM VỤ</div>' +
+                '<div class="d-big">' + d.total + ' nhiệm vụ — ' + runN + ' đang chạy · ' + revN + ' chờ duyệt</div>' +
+                '<div class="d-nums"><div><b>' + d.total + '</b><span>Tổng nhiệm vụ</span></div><div><b>' + runN + '</b><span>Đang chạy</span></div><div><b>' + revN + '</b><span>Chờ duyệt</span></div></div>';
+            }
+            if (SCREENS.inbox) {
+              SCREENS.inbox.stats = '<div class="d-label">HỘP THƯ</div>' +
+                '<div class="d-big">' + revN + ' tin chưa đọc — ' + lunaN + ' đang chờ Luna</div>' +
+                '<div class="d-nums"><div><b>' + revN + '</b><span>Chưa đọc</span></div><div><b>' + lunaN + '</b><span>Đang chờ Luna</span></div><div><b>' + revN + '</b><span>Đã trả kết quả</span></div></div>';
+            }
             var rows = document.querySelectorAll('[data-screen="dashboard"] .prog-row');
             FEATURE_KEYS.forEach(function (key, i) {
               var row = rows[i];
@@ -9504,6 +9533,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           var dur3 = $("vb-duration"); if (dur3) dur3.value = 60;
         }
         updateModeLine();
+        updateAssignLock();
       }
 
       /* ================= 3. FORM DỰNG VIDEO — BRIEF 6 MỤC (màn 11) ================= */
@@ -9583,6 +9613,41 @@ input[type="radio"]{ accent-color:var(--teal); }
           updateAssignLock();
         });
       }
+      /* Bảng tra mục brief còn thiếu → trường tương ứng (đánh dấu đỏ) + nhãn hiển thị. */
+      var VB_MISSING_FIELDS = {
+        style: ["vb-style"], camera: ["vb-camera"], prompt: ["vb-prompt"],
+        ref360: ["vb-ref-front", "vb-ref-side", "vb-ref-full"],
+        character: ["vb-keep-char", "vb-character"],
+        duration: ["vb-duration"], voice: ["vb-voice", "vb-voice-file"],
+        project: ["vb-project"]
+      };
+      var VB_MISSING_LABELS = {
+        style: "Phong cách", camera: "Máy quay", prompt: "Prompt",
+        ref360: "Ảnh tham chiếu 360°", character: "Giữ nhân vật đồng bộ",
+        duration: "Khung hình & thời lượng", voice: "Voice", project: "Dự án"
+      };
+      function vbVal(id) { var el = $(id); return el ? (el.value || "") : ""; }
+      /* Trả về danh sách key các mục brief còn thiếu (rỗng = đủ 6 mục + dự án). */
+      function briefMissing() {
+        var missing = [];
+        var kind = $("vb-kind");
+        if (!kind || kind.value !== "video") return missing;
+        if (!vbVal("vb-style")) missing.push("style");
+        if (!vbVal("vb-camera")) missing.push("camera");
+        if (!vbVal("vb-prompt").trim()) missing.push("prompt");
+        /* Mục 3: có ít nhất 1 ảnh ref HOẶC đã chọn hồ sơ nhân vật (app tự đính kèm bộ 360°). */
+        var ref = fileName($("vb-ref-front")) || fileName($("vb-ref-side")) || fileName($("vb-ref-full")) || vbVal("vb-character");
+        if (!ref) missing.push("ref360");
+        /* Mục 4: checkbox "Giữ nhân vật đồng bộ" được tick HOẶC đã chọn hồ sơ nhân vật. */
+        var keepChar = $("vb-keep-char") && $("vb-keep-char").checked;
+        if (!keepChar && !vbVal("vb-character")) missing.push("character");
+        var dur = parseInt(vbVal("vb-duration") || "", 10);
+        if (!dur || dur < 1) missing.push("duration");
+        /* Mục 6: đã chọn giọng HOẶC có file giọng mẫu. */
+        if (!vbVal("vb-voice") && !fileName($("vb-voice-file"))) missing.push("voice");
+        if (!vbVal("vb-project")) missing.push("project");
+        return missing;
+      }
       function updateAssignLock() {
         var form = document.querySelector('.screen[data-screen="kenh"] form[data-assign]');
         if (!form) return;
@@ -9590,16 +9655,50 @@ input[type="radio"]{ accent-color:var(--teal); }
         var err = $("vb-error");
         var kind = $("vb-kind");
         var isVideo = kind && kind.value === "video";
+        /* Hết lượt video thì khóa hẳn (luật hạn mức 10 lượt/tuần) — giữ nguyên hành vi cũ. */
         if (btn && isVideo && vbQuota.remaining <= 0) {
           btn.disabled = true;
           if (err) { err.hidden = false; err.textContent = "Bạn đã hết lượt video tuần này (đã dùng " + vbQuota.used + "/" + vbQuota.limit + " lượt) — nút giao việc đã khóa, chờ làm mới tuần sau."; }
-        } else {
+          return;
+        }
+        if (!isVideo) {
           if (btn) btn.disabled = false;
           if (err && !err.hidden && err.textContent.indexOf("hết lượt") !== -1) err.hidden = true;
+          return;
+        }
+        var missing = briefMissing();
+        /* Đánh dấu đỏ từng mục thiếu trên bảng brief. */
+        var box = $("videoBrief");
+        if (box) {
+          var marked = box.querySelectorAll(".field.vb-missing");
+          for (var i = 0; i < marked.length; i++) marked[i].classList.remove("vb-missing");
+          missing.forEach(function (key) {
+            (VB_MISSING_FIELDS[key] || []).forEach(function (id) {
+              var el = $(id);
+              var f = el && el.closest ? el.closest(".field") : null;
+              if (f) f.classList.add("vb-missing");
+            });
+          });
+        }
+        if (btn) btn.disabled = missing.length > 0;
+        if (err) {
+          if (missing.length) {
+            err.hidden = false;
+            err.textContent = "Còn thiếu: " + missing.map(function (k) { return VB_MISSING_LABELS[k]; }).join(", ") + " — điền đủ mới giao việc được.";
+          } else if (err.textContent.indexOf("Còn thiếu") !== -1 || err.textContent.indexOf("hết lượt") !== -1) {
+            err.hidden = true;
+          }
         }
       }
       var vbKind = $("vb-kind");
       if (vbKind) vbKind.addEventListener("change", function () { toggleBrief(this.value === "video"); updateAssignLock(); });
+      /* Bất kỳ thay đổi nào trên bảng brief đều cập nhật lại khóa nút giao việc. */
+      var vbBriefBox = $("videoBrief");
+      if (vbBriefBox) {
+        vbBriefBox.addEventListener("input", function () { updateAssignLock(); });
+        vbBriefBox.addEventListener("change", function () { updateAssignLock(); });
+      }
+      updateAssignLock();
       var vbDuration = $("vb-duration");
       if (vbDuration) vbDuration.addEventListener("input", updateModeLine);
       var vbAddScene = $("vb-add-scene");
@@ -9764,7 +9863,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           }).catch(function (e) {
             toast("Không giao được việc: " + (e.message || "API chưa trả về."));
             if (err) { err.hidden = false; err.textContent = "Không giao được việc: " + (e.message || "API chưa trả về — backend có thể chưa chạy."); }
-          }).then(function () { if (btn) btn.disabled = false; });
+          }).then(function () { updateAssignLock(); });
           return true;
         }
       };
