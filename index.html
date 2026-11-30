@@ -10637,7 +10637,10 @@ input[type="radio"]{ accent-color:var(--teal); }
         inboxSending = true;
         if (btn) btn.disabled = true;
         var sender = inboxSenderName();
-        a("/api/tasks", { method: "POST", body: { feature: "chat", title: text.length > 100 ? text.slice(0, 100) + "…" : text, payload: { kind: "chat", message: text, sender_name: sender } } }).then(function (res) {
+        /* Backend lấy tên người gửi từ body.assignee_name (khách link) rồi
+           ghi đè payload.sender_name = assigneeName — phải gửi kèm ở đây,
+           nếu không tên sẽ rơi về mặc định "Khách vào bằng link". */
+        a("/api/tasks", { method: "POST", body: { feature: "chat", assignee_name: sender, title: text.length > 100 ? text.slice(0, 100) + "…" : text, payload: { kind: "chat", message: text, sender_name: sender } } }).then(function (res) {
           var nt = res && res.task;
           if (nt) { tasksCache.unshift(nt); tasksLoaded = true; }
           input.value = "";
