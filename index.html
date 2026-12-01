@@ -6412,10 +6412,15 @@ input[type="radio"]{ accent-color:var(--teal); }
         }
 
         /* ---- Render mot nhiem vu tu API thanh <li class="task"> ---- */
+        /* (01/12) Nhiệm vụ giao cho Muse của nhân viên: tiến độ thật do Muse
+           báo qua /api/muse/progress — dùng để phân biệt với mô phỏng. */
+        function isMuseAssigned(t) {
+          return !!(t && t.payload && typeof t.payload.ai === "string" && t.payload.ai.indexOf("Muse của ") === 0);
+        }
         function taskTag(task) {
-          if (task.status === "running") return '<span class="tag run">Đang chạy · ' + (task.progress || 0) + '%</span>';
+          if (task.status === "running") return '<span class="tag run">' + (isMuseAssigned(task) ? "Đã nhận" : "Đang chạy") + ' · ' + (task.progress || 0) + '%</span>';
           if (task.status === "completed") return '<span class="tag done">Hoàn thành</span>';
-          if (task.status === "waiting") return '<span class="tag wait">Đang chờ</span>';
+          if (task.status === "waiting") return '<span class="tag wait">Hàng chờ</span>';
           if (task.status === "scheduled") return '<span class="tag sched">Đã lên lịch</span>';
           if (task.status === "error") return '<span class="tag err">Cần xử lý</span>';
           /* Yêu cầu 28: trạng thái riêng của Design Web qua cầu nối Luna. */
@@ -6887,6 +6892,11 @@ input[type="radio"]{ accent-color:var(--teal); }
           if (window.AppBackend && window.AppBackend.afterTaskChange) window.AppBackend.afterTaskChange();
         }
         function resumeTask(task) {
+          /* (01/12) Nhiệm vụ giao cho Muse của nhân viên có tiến độ thật do
+             Muse báo qua /api/muse/progress — KHÔNG chạy mô phỏng: tab trình
+             duyệt mở sẵn sẽ tự đẩy việc của Zero thành hoàn thành chỉ trong
+             vài giây (mô phỏng tick +10-24% mỗi 650ms rồi PATCH completed). */
+          if (isMuseAssigned(task)) return;
           /* Yêu cầu 33: nhiệm vụ 'anh' chạy bằng tiến độ thật từ server
              (Gemini) — không chạy mô phỏng khi tải lại trang; bật poller
              cập nhật tiến độ thay cho runSimulation. */
@@ -6931,7 +6941,7 @@ input[type="radio"]{ accent-color:var(--teal); }
               if (!li) return;
               if (t.status === "running") {
                 var tag = li.querySelector(".tag.run");
-                if (tag) tag.textContent = "Đang chạy · " + (t.progress || 0) + "%";
+                if (tag) tag.textContent = (isMuseAssigned(t) ? "Đã nhận" : "Đang chạy") + " · " + (t.progress || 0) + "%";
                 var barFill = li.querySelector(".bar > i");
                 if (barFill) barFill.style.width = (t.progress || 0) + "%";
               }
