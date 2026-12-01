@@ -3924,6 +3924,7 @@ input[type="radio"]{ accent-color:var(--teal); }
                     <div class="chat-thread-sub" id="chatThreadSub"></div>
                   </div>
                   <button class="chat-archive-btn" id="chatArchiveBtn" type="button" style="display:none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg><span class="chat-arch-label">Lưu trữ</span><span class="chat-arch-count" id="chatArchiveCount" hidden></span></button>
+                  <button class="chat-archive-btn" id="chatInviteToggle" type="button" style="display:none;" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span class="chat-arch-label">Mời vào phòng</span></button>
                 </div>
                 <div class="chat-invite" id="chatInvite" hidden></div>
                 <div class="chat-thread-empty" id="chatThreadEmpty">
@@ -9661,6 +9662,7 @@ input[type="radio"]{ accent-color:var(--teal); }
       var chatSending = false;
       var chatArchiveTab = "images";
       var chatArchiveOpen = false;
+      var chatInviteOpen = false;
       var chatSearchQ = "";
       var CHAT_POLL_MS = 10000;
 
@@ -9905,6 +9907,7 @@ input[type="radio"]{ accent-color:var(--teal); }
             return chatAvatarHtml(mb.kind, mb.name, "thread-av");
           }).join("") + "</span>";
         }
+        chatInviteOpen = false;
         chatRenderInvite();
         chatLoadRoom(false);
         chatUpdateArchiveBtn();
@@ -10346,17 +10349,26 @@ input[type="radio"]{ accent-color:var(--teal); }
           if (body) body.innerHTML = '<p class="hint" style="padding:12px;">Không tải được kho lưu trữ.</p>';
         });
       }
-      /* ---------- Phòng riêng của Sếp Dy: mời vào phòng ---------- */
+      /* ---------- Phòng riêng của Sếp Dy: mời vào phòng ----------
+         Theo gallery đã duyệt: nút "Mời vào phòng" nằm TRÊN ĐẦU khung chat
+         (cạnh nút Lưu trữ), bấm thì mở panel mời ngay dưới đầu khung; panel
+         đóng mặc định, đổi phòng thì tự đóng. Không để panel hiện thường trực
+         chiếm chỗ như trước (anh chê "bị dư" 01/12). */
       function chatRenderInvite() {
         var panel = $("chatInvite");
-        if (!panel) return;
-        if (chatCurrentRoom !== "sep-dy" || !chatIsAdmin()) { panel.hidden = true; panel.innerHTML = ""; return; }
+        var toggle = $("chatInviteToggle");
+        if (!panel || !toggle) return;
+        var show = chatCurrentRoom === "sep-dy" && chatIsAdmin();
+        toggle.style.display = show ? "" : "none";
+        if (!show) { chatInviteOpen = false; panel.hidden = true; panel.innerHTML = ""; toggle.setAttribute("aria-expanded", "false"); return; }
+        toggle.setAttribute("aria-expanded", chatInviteOpen ? "true" : "false");
+        if (!chatInviteOpen) { panel.hidden = true; return; }
         panel.hidden = false;
         panel.innerHTML = '<div class="invite-head">Mời vào phòng riêng của Sếp Dy</div>' +
           '<div class="invite-row"><input id="chatInviteInput" type="text" placeholder="Tên người được mời, vd Diễm Quỳnh" autocomplete="off">' +
           '<button type="button" class="pill-btn" id="chatInviteBtn">Mời vào phòng</button></div>' +
           '<div class="invite-list" id="chatInviteList"><p class="hint">Đang tải danh sách…</p></div>' +
-          '<p class="hint">Chỉ người được mời mới vào được phòng này. Gõ @ + "vào phòng anh" trong phòng chung KHÔNG tính là lời mời — phải bấm "Mời vào phòng" ở đây.</p>';
+          '<p class="hint">Chỉ người được anh mời mới thấy phòng riêng này và vào nói chuyện với anh được. Thu hồi lời mời thì người đó không vào phòng được nữa.</p>';
         var btn = $("chatInviteBtn"), input = $("chatInviteInput");
         if (btn) btn.addEventListener("click", function () { chatDoInvite(); });
         if (input) input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); chatDoInvite(); } });
@@ -10426,6 +10438,11 @@ input[type="radio"]{ accent-color:var(--teal); }
         var archBtn = $("chatArchiveBtn");
         if (archBtn) archBtn.addEventListener("click", function () {
           if (chatArchiveOpen) chatCloseArchive(); else chatOpenArchive();
+        });
+        var invToggle = $("chatInviteToggle");
+        if (invToggle) invToggle.addEventListener("click", function () {
+          chatInviteOpen = !chatInviteOpen;
+          chatRenderInvite();
         });
         var archClose = $("chatArchiveClose");
         if (archClose) archClose.addEventListener("click", chatCloseArchive);
