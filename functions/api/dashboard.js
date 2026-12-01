@@ -12,12 +12,11 @@ export async function onRequestGet(context) {
   const { user } = await optionalAuth(context.env, context.request);
   const db = context.env.DB;
   const isAdmin = !!(user && user.role === 'admin');
-  // Yêu cầu 38 (bổ sung): Chăm sóc page CHỈ Admin — số liệu Dashboard của nhân
-  // viên không đếm nhiệm vụ page (kể cả page cũ của chính mình).
-  // Tin nhắn hộp thư (feature 'chat', 30/11/2026) KHÔNG phải việc — không đếm
-  // vào bất kỳ số Dashboard nào, với mọi vai trò.
-  const scope = isAdmin || !user ? "AND t.feature != 'chat'" : "AND t.user_id = ? AND t.feature != ? AND t.feature != 'chat'";
-  const args = isAdmin || !user ? [] : [user.id, 'page'];
+  // [refocus 01/12] Chỉ đếm việc xây kênh — nhiệm vụ cũ web/page/designweb
+  // và tin nhắn hộp thư (feature 'chat') KHÔNG đếm vào bất kỳ số Dashboard
+  // nào, với mọi vai trò.
+  const scope = isAdmin || !user ? "AND t.feature IN ('kenh','truyen','anh')" : "AND t.user_id = ? AND t.feature IN ('kenh','truyen','anh')";
+  const args = isAdmin || !user ? [] : [user.id];
   const count = async (sql, a = []) => (await db.prepare(sql).bind(...a).first()).n;
   const today = await count(
     `SELECT COUNT(*) AS n FROM tasks t WHERE strftime('%Y-%m-%d', t.created_at, '+7 hours') = strftime('%Y-%m-%d', 'now', '+7 hours') ${scope}`,
@@ -45,7 +44,8 @@ export async function onRequestGet(context) {
     }
     return { id: r.id, feature: r.feature, title: r.title, meta, status: r.status, progress: r.progress, owner: r.user_name, created_at: r.created_at };
   });
-  // ---------- Yêu cầu 32: số liệu theo trạng thái cho Bảng tín hiệu ----------
+  // ---------- Yêu cầu 32: số liệu theo trạng thái (dùng cho thống kê theo
+  // dự án của Admin) ----------
   // Tính cho MỌI vai trò (đếm có phạm vi: nhân viên chỉ đếm việc của mình).
   // Trước đây byStatus chỉ có trong projectStats của Admin; nhân viên không có
   // nguồn đếm chính xác (đếm từ danh sách /api/tasks bị cắt ở limit) nên bổ
@@ -95,7 +95,7 @@ export async function onRequestGet(context) {
     for (const f of FEATURE_KEYS) {
       byFeatureDetail[f] = { total: 0, done: 0, running: 0, luna: 0, review: 0, error: 0 };
     }
-    const allQ = await db.prepare("SELECT feature, status, title, payload FROM tasks WHERE feature != 'chat'").all();
+    const allQ = await db.prepare("SELECT feature, status, title, payload FROM tasks WHERE feature IN ('kenh','truyen','anh')").all();
     for (const t of (allQ.results || [])) {
       // byStatus đã tính có phạm vi ở trên (Yêu cầu 32) — dùng chung cho admin.
       const fd = byFeatureDetail[t.feature];

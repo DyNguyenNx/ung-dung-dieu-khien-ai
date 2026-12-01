@@ -1,17 +1,17 @@
 // Helpers dùng chung cho mọi API endpoint.
 // Thư mục này bắt đầu bằng "_" nên Cloudflare Pages KHÔNG tạo route cho nó.
 export const FEATURES = {
-  web: 'Chăm sóc web',
-  page: 'Chăm sóc page',
+  // [refocus 01/12/2026] Chỉ còn 3 tính năng xây kênh + tin nhắn hộp thư.
+  // Nhiệm vụ cũ web/page/designweb vẫn trong D1 nhưng không còn trong map này
+  // nên endpoint list/dashboard không đếm/hiện chúng nữa.
   kenh: 'Xây dựng kênh',
-  truyen: 'Viết truyện',
+  truyen: 'Viết content',
   anh: 'Thiết kế hình ảnh',
-  designweb: 'Design Web',
   // Tin nhắn hộp thư (30/11/2026): tin nhắn là một nhiệm vụ (task) với
   // feature riêng, dùng payload JSON có sẵn — hộp thư vốn đã đọc từ tasks.
   // Tin nhắn KHÔNG phải việc: không tính hạn mức, không qua hàng chờ, không
-  // đếm vào Dashboard/Bảng tín hiệu (xem tasks/index.js, dashboard.js,
-  // quota.js, board.js). Chỉ hiện trong Hộp thư.
+  // đếm vào Dashboard (xem tasks/index.js, dashboard.js, quota.js).
+  // Chỉ hiện trong Hộp thư.
   chat: 'Tin nhắn',
 };
 export const FEATURE_KEYS = Object.keys(FEATURES);
@@ -251,9 +251,9 @@ export function forbidStaffPage(user, feature) {
 }
 
 // ---------- Cầu nối Thư Ký Mỹ Linh (Yêu cầu 28 + 30) ----------
-// Nhiệm vụ qua cầu nối khi AI phụ trách là Thư Ký Mỹ Linh. Design Web mặc định
-// là Luna nên không cần kiểm tra; web/page chỉ qua Luna khi nhân viên chọn
-// "Thư Ký Mỹ Linh" ở bộ chọn AI (payload.ai ghi lúc giao việc).
+// Nhiệm vụ qua cầu nối khi AI phụ trách là Thư Ký Mỹ Linh. Video kênh chỉ
+// qua Luna khi nhân viên chọn "Thư Ký Mỹ Linh" ở bộ chọn AI (payload.ai ghi
+// lúc giao việc).
 export function isLunaAi(ai) {
   return String(ai || '').indexOf('Mỹ Linh') !== -1;
 }

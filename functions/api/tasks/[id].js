@@ -5,7 +5,7 @@
 // PATCH {prompt?} — đổi prompt hiện hành của nhiệm vụ (1 video chỉ 1 prompt
 // hiện hành): prompt cũ append vào payload.prompt_versions, prompt mới thành
 // payload.prompt. Không tạo nhiệm vụ mới, không trừ lượt.
-import { json, err, FEATURES, TASK_STATUSES, optionalAuth, nowIso, forbidStaffPage } from '../../_lib/auth.js';
+import { json, err, FEATURES, TASK_STATUSES, optionalAuth, nowIso } from '../../_lib/auth.js';
 import { taskRow, loadTask, parsePayload } from '../../_lib/task-row.js';
 import { promoteNext, isActiveStatus } from '../../_lib/queue.js';
 
@@ -55,7 +55,7 @@ export async function onRequestPatch(context) {
     // POST /api/tasks/:id/approve). Nhân viên không tự chuyển "Chờ Thư Ký
     // Mỹ Linh" / "Chờ anh duyệt" thành Hoàn thành.
     if (['designweb', 'web', 'page'].includes(row.feature) && (row.status === 'luna' || row.status === 'review') && (!user || user.role !== 'admin')) {
-      return err(`Nhiệm vụ ${FEATURES[row.feature]} đang chờ Thư Ký Mỹ Linh / chờ anh duyệt — chỉ Admin mới đổi trạng thái.`, 403);
+      return err(`Nhiệm vụ${FEATURES[row.feature] ? ' ' + FEATURES[row.feature] : ''} đang chờ Thư Ký Mỹ Linh / chờ anh duyệt — chỉ Admin mới đổi trạng thái.`, 403);
     }
     sets.push('status = ?');
     args.push(body.status);

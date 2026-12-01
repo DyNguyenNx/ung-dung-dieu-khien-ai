@@ -1,11 +1,12 @@
 // /api/tasks — Danh sách + tạo nhiệm vụ.
 // GET  ?feature=&status=&today=1&limit=  (nhân viên chỉ thấy việc của mình;
-//   khách vào bằng link thấy việc chung, trừ feature 'page' — page chỉ admin)
+//   khách vào bằng link thấy việc chung)
 // POST {feature, title, payload}         (kiểm tra lượt dùng theo tuần ISO)
-// POST multipart (Design Web: clientPhotos[] + refPhotos[]; Thiết kế hình ảnh
-// Yêu cầu 33: refPhotos[] tối đa 4 ảnh mẫu gửi kèm Gemini): fields + ảnh
-// Yêu cầu 30: Chăm sóc web / Chăm sóc page cũng qua cầu nối Luna KHI VÀ CHỈ KHI
-// AI phụ trách là Thư Ký Mỹ Linh (payload.ai) — brief text gửi Telegram, không ảnh.
+// POST multipart (Thiết kế hình ảnh — Yêu cầu 33: refPhotos[] tối đa 4 ảnh
+// mẫu gửi kèm Gemini): fields + ảnh
+// [refocus 01/12/2026] Chỉ còn 3 tính năng xây kênh (kenh/truyen/anh) + tin
+// nhắn hộp thư (chat). Nhiệm vụ cũ web/page/designweb vẫn trong D1, chỉ ẩn
+// khỏi danh sách và Dashboard — xem được qua chi tiết từng nhiệm vụ.
 //
 // Link mode (Word v3, 25/11/2026): không bắt buộc đăng nhập (optionalAuth).
 // Khách link dùng user_id='link' + assignee_name lấy từ body (mặc định
@@ -21,9 +22,9 @@
 // riêng của cảnh). Hạn mức video: 10 lượt/tuần/nhân viên, tính THEO VIDEO
 // (chỉ nhiệm vụ cha), theo assignee_name; nhiệm vụ con không tính lượt;
 // admin (session role admin) không giới hạn.
-import { json, err, FEATURES, FEATURE_KEYS, TASK_STATUSES, optionalAuth, getLimit, getUsedThisWeek, getVideoUsedThisWeek, VIDEO_WEEKLY_LIMIT, nowIso, uuid, isLunaAi, forbidStaffPage } from '../../_lib/auth.js';
+import { json, err, FEATURES, FEATURE_KEYS, TASK_STATUSES, optionalAuth, getLimit, getUsedThisWeek, getVideoUsedThisWeek, VIDEO_WEEKLY_LIMIT, nowIso, uuid, isLunaAi } from '../../_lib/auth.js';
 import { taskRow } from '../../_lib/task-row.js';
-import { notifyBrief, MAX_CLIENT_PHOTOS, MAX_REF_PHOTOS, MAX_PHOTO_BYTES } from '../../_lib/telegram.js';
+import { notifyBrief, MAX_REF_PHOTOS, MAX_PHOTO_BYTES } from '../../_lib/telegram.js';
 import { runPollinationsImageTask, POLLINATIONS_KEY_MISSING_MSG } from '../../_lib/pollinations-image.js';
 import { gateInitialStatus } from '../../_lib/queue.js';
 
@@ -38,30 +39,17 @@ export async function onRequestGet(context) {
   const status = url.searchParams.get('status');
   const today = url.searchParams.get('today') === '1';
   const limit = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '100', 10) || 100, 1), 500);
-  // Yêu cầu 38 (bổ sung): Chăm sóc page CHỈ Admin — nhân viên không xem được
-  // nhiệm vụ page, kể cả nhiệm vụ page cũ của chính mình. Khách link cũng vậy.
-  if (feature) {
-    // Tính năng không hợp lệ → 400 trước (kể cả khách link): 'bogus' không
-    // phải là 'page' nên không được 403.
-    if (!FEATURE_KEYS.includes(feature)) return err('Tính năng không hợp lệ.', 400);
-    // Chỉ feature 'page' mới 403: nhân viên qua forbidStaffPage, khách link
-    // (user null) qua kiểm tra riêng. Các feature khác đi tiếp luồng lọc.
-    const pg = forbidStaffPage(user, feature);
-    if (pg) return pg;
-    if (feature === 'page' && !user) {
-      return err('Chăm sóc page chỉ Admin dùng — khách vào bằng link không xem được nhiệm vụ page.', 403);
-    }
-  }
+  if (feature && !FEATURE_KEYS.includes(feature)) return err('Tính năng không hợp lệ.', 400);
   const where = [];
   const args = [];
   if (user && user.role !== 'admin') {
     where.push('t.user_id = ?');
     args.push(user.id);
-    where.push("t.feature != 'page'");
-  } else if (!user) {
-    // Khách link: văn phòng chung — thấy hết việc chung, trừ nhiệm vụ page.
-    where.push("t.feature != 'page'");
   }
+  // [refocus 01/12] Chỉ hiện việc xây kênh — nhiệm vụ cũ web/page/designweb
+  // vẫn trong D1 nhưng ẩn khỏi danh sách (xem được qua chi tiết từng nhiệm vụ).
+  // Tin nhắn hộp thư (chat) giữ lại để Hộp thư đọc chung từ endpoint này.
+  where.push("t.feature IN ('kenh','truyen','anh','chat')");
   if (feature) {
     if (!FEATURE_KEYS.includes(feature)) return err('Tính năng không hợp lệ.', 400);
     where.push('t.feature = ?');
@@ -171,13 +159,6 @@ export async function onRequestPost(context) {
   const feature = String(body.feature || '');
   let title = String(body.title || '').trim();
   if (!FEATURE_KEYS.includes(feature)) return err('Tính năng không hợp lệ.', 400);
-  // Yêu cầu 38 (bổ sung): Chăm sóc page CHỈ Admin — chặn ngay trước khi kiểm
-  // tra lượt dùng hay tạo nhiệm vụ. Khách link cũng không được tạo nhiệm vụ page.
-  if (feature === 'page' && !user) {
-    return err('Chăm sóc page chỉ Admin dùng — khách vào bằng link không tạo được nhiệm vụ page.', 403);
-  }
-  const pg = forbidStaffPage(user, feature);
-  if (pg) return pg;
   // Tin nhắn hộp thư (30/11/2026): feature 'chat' — nội dung nằm ở
   // payload.message; tiêu đề lấy 100 ký tự đầu nếu client không gửi.
   const isChat = feature === 'chat';
@@ -205,18 +186,14 @@ export async function onRequestPost(context) {
     const proj = await context.env.DB.prepare('SELECT id FROM video_projects WHERE id = ?').bind(projectId).first();
     if (!proj) return err('Không tìm thấy dự án video.', 400);
   }
-  if (feature === 'designweb') {
-    const bad = checkPhotos(clientPhotos, MAX_CLIENT_PHOTOS, 'ảnh thật của khách')
-      || checkPhotos(refPhotos, MAX_REF_PHOTOS, 'ảnh mẫu / tài liệu tham khảo');
-    if (bad) return err(bad, 400);
-  } else if (feature === 'anh') {
+  if (feature === 'anh') {
     // Yêu cầu 35: Thiết kế hình ảnh nhận ảnh mẫu (tối đa 4, mỗi ảnh ≤ 5MB)
     // để gửi kèm Pollinations làm tham chiếu phong cách / sửa / ghép.
     const bad = checkPhotos(refPhotos, MAX_REF_PHOTOS, 'ảnh mẫu');
     if (bad) return err(bad, 400);
     if (clientPhotos.length) return err('Thiết kế hình ảnh chỉ nhận ảnh mẫu (refPhotos), không nhận ảnh thật của khách.', 400);
   } else if (clientPhotos.length || refPhotos.length) {
-    return err('Chỉ nhiệm vụ Design Web mới nhận ảnh đính kèm.', 400);
+    return err('Chỉ nhiệm vụ Thiết kế hình ảnh mới nhận ảnh đính kèm.', 400);
   }
 
   const video = isVideoBody(body) ? body.video : null;
@@ -259,10 +236,11 @@ export async function onRequestPost(context) {
   }
 
   // Yêu cầu 28 + 30: nhiệm vụ qua cầu nối Luna vào trạng thái 'luna'.
-  // Design Web: mọi nhiệm vụ đều qua Luna (AI mặc định là Thư Ký Mỹ Linh).
-  // Chăm sóc web/page: CHỈ khi AI phụ trách là Thư Ký Mỹ Linh (payload.ai) —
-  // chọn Gemini thì giữ nguyên 'running' (chạy tiến độ mô phỏng ở frontend).
   // Video kênh: qua Luna khi AI phụ trách là Thư Ký Mỹ Linh.
+  // [refocus 01/12] Nhiệm vụ giao cho Muse của nhân viên (payload.ai =
+  // "Muse của {Tên}") vào trạng thái 'waiting' — không chạy mô phỏng,
+  // không qua cổng hàng chờ, không gửi brief Telegram; Muse của nhân viên
+  // đó thấy việc khi hỏi /api/muse/updates kèm mã kết nối.
   const payloadObj = body.payload ? { ...body.payload } : {};
   if (video && video.ai && !payloadObj.ai) payloadObj.ai = video.ai;
   if (isChat) {
@@ -270,14 +248,13 @@ export async function onRequestPost(context) {
     payloadObj.message = chatMessage;
     payloadObj.sender_name = assigneeName;
   }
-  const isLunaTask = feature === 'designweb'
-    || ((feature === 'web' || feature === 'page') && isLunaAi(payloadObj.ai))
-    || (feature === 'kenh' && !!video && isLunaAi(payloadObj.ai));
+  const isLunaTask = feature === 'kenh' && !!video && isLunaAi(payloadObj.ai);
+  const isMuseTask = typeof payloadObj.ai === 'string' && payloadObj.ai.indexOf('Muse của ') === 0;
   // Yêu cầu 35: Thiết kế hình ảnh chạy Pollinations thật ở server (thay
   // Gemini từ YC33 — quota free của Gemini cho model tạo ảnh = 0). Thiếu key
   // thì nhiệm vụ sang 'error' NGAY lúc tạo (kèm lý do rõ ràng) — không giả
   // vờ thành công, không chạy mô phỏng.
-  const pollinationsMissingKey = feature === 'anh' && !context.env.POLLINATIONS_API_KEY;
+  const pollinationsMissingKey = feature === 'anh' && !isMuseTask && !context.env.POLLINATIONS_API_KEY;
   if (pollinationsMissingKey) {
     payloadObj.pollinations = { error: POLLINATIONS_KEY_MISSING_MSG, at: nowIso() };
   }
@@ -288,8 +265,8 @@ export async function onRequestPost(context) {
   // ảnh cùng AI thì xếp hàng như luật chung. Lỗi thiếu key không qua hàng chờ.
   // Tin nhắn vào thẳng trạng thái 'luna' (chờ Thư Ký Mỹ Linh đọc), KHÔNG qua
   // cổng xếp hàng — tin nhắn nào cũng phải tới được Luna ngay.
-  let initialStatus = isChat ? 'luna' : isLunaTask ? 'luna' : (pollinationsMissingKey ? 'error' : 'running');
-  if (!isChat && (initialStatus === 'luna' || initialStatus === 'running')) {
+  let initialStatus = isChat ? 'luna' : isMuseTask ? 'waiting' : isLunaTask ? 'luna' : (pollinationsMissingKey ? 'error' : 'running');
+  if (!isChat && !isMuseTask && (initialStatus === 'luna' || initialStatus === 'running')) {
     initialStatus = await gateInitialStatus(context.env, feature, initialStatus, payloadObj);
   }
   const id = uuid();
@@ -368,7 +345,7 @@ export async function onRequestPost(context) {
   // Yêu cầu 35: gọi Pollinations BẤT ĐỒNG BỘ (waitUntil) — tạo ảnh mất
   // 10–60 giây nên không chặn response tạo nhiệm vụ; tiến độ thật được cập
   // nhật theo từng chặng (10 prompt đã ghép → 30 đã gửi → 80 đã nhận ảnh → 100).
-  if (feature === 'anh' && !pollinationsMissingKey && context.waitUntil) {
+  if (feature === 'anh' && !isMuseTask && !pollinationsMissingKey && context.waitUntil) {
     context.waitUntil(runPollinationsImageTask(context.env, id, refPhotos));
   }
 
