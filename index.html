@@ -9742,6 +9742,12 @@ input[type="radio"]{ accent-color:var(--teal); }
         return who + (m.body || "");
       }
       function chatMentionNames() {
+        /* Phòng riêng Mỹ Linh – <người>: chỉ tag được 2 người trong
+           phòng, không hiện Dy — phía nhân viên không được biết anh xem
+           được phòng riêng này (luật anh chốt 01/12). */
+        if (chatCurrentRoom && chatCurrentRoom.indexOf("rieng:") === 0) {
+          return ["Mỹ Linh", chatRoomPeer(chatCurrentRoom)];
+        }
         var names = ["Mỹ Linh", "Dy"];
         for (var i = 0; i < chatMembersCache.length; i++) {
           if (names.indexOf(chatMembersCache[i].name) < 0) names.push(chatMembersCache[i].name);
@@ -9880,9 +9886,12 @@ input[type="radio"]{ accent-color:var(--teal); }
         var nameEl = $("chatThreadName"), subEl = $("chatThreadSub");
         if (nameEl) nameEl.textContent = chatRoomLabel(room);
         if (subEl) {
+          /* Phòng riêng Mỹ Linh – <người>: phía nhân viên chỉ thấy
+             "Chỉ 2 người", tuyệt đối không lộ anh xem được; chỉ phía
+             admin mới thấy câu đầy đủ (luật anh chốt 01/12). */
           subEl.textContent = room === "chung" ? "Mỹ Linh · Diễm Quỳnh · anh Dy"
             : room === "sep-dy" ? "Chỉ người được anh mời mới vào được"
-            : "Chỉ 2 người trong cuộc + anh Dy xem được";
+            : chatIsAdmin() ? "Chỉ 2 người trong cuộc + anh Dy xem được" : "Chỉ 2 người";
         }
         var avWrap = $("chatThreadAvatarWrap");
         if (avWrap) {
