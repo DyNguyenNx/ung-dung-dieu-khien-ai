@@ -724,34 +724,6 @@
         .ps-nums{ grid-template-columns:repeat(2,1fr); }
       }
 
-            /* ---------- Bảng tín hiệu MCP (Yêu cầu 42) ----------
-         Thay bảng YC32 v2 bằng đồ thị MCP của demo (bố cục Figma
-         "so-do-bo-cuc-mcp 1": khung 1600x940, 18 dây luồng, 5 thẻ số,
-         cột AI tạo trong đồ thị, bấm vòng tính năng để mở màn hình,
-         bấm vòng trạng thái để lọc cột AI tạo).
-         Yêu cầu 44 (17/11): ĐÃ BỎ danh sách nhiệm vụ HTML bên dưới đồ
-         thị (#sigList + renderSigList) — cột AI tạo trong đồ thị là
-         nơi duy nhất liệt kê nhiệm vụ trên bảng; bấm vòng tính năng
-         mở thẳng màn hình tính năng đó, không lọc nữa. */
-      .sig-live{ display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:var(--green); margin:10px 0 2px; flex-wrap:wrap; }
-      .sig-live .live-dot{ flex:none; }
-      .sig-live.paused{ color:var(--muted); }
-      .sig-live.paused .live-dot{ background:var(--muted); animation:none; }
-      .sig-live.stale{ color:var(--red); }
-      .sig-live.stale .live-dot{ background:var(--red); animation:none; }
-      .sig-updated{ font-weight:600; color:var(--muted); font-variant-numeric:tabular-nums; }
-      /* Khung đồ thị MCP: nền tối như demo, tự co theo chiều rộng thẻ. */
-      .mcp-board{ background:#0b0b22; border:1px solid rgba(139,140,255,.12); border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(2,2,16,.5); margin-top:12px; }
-      .mcp-board svg{ display:block; width:100%; height:auto; }
-      .mcp-board text{ font-family:"Be Vietnam Pro",system-ui,sans-serif; }
-      #signalBoard .mcp-node{ cursor:pointer; }
-      #signalBoard .mcp-node .mcp-selring{ opacity:0; transition:opacity .2s; }
-      #signalBoard .mcp-node.selected .mcp-selring{ opacity:.95; }
-      #signalBoard .mcp-node:focus{ outline:none; }
-      #signalBoard .mcp-node:focus .mcp-selring{ opacity:.55; }
-      #signalBoard .mcp-node:hover .mcp-glowc{ opacity:.3; }
-      #signalBoard .mcp-lbl{ paint-order:stroke; stroke:#0b0b22; stroke-width:5px; stroke-linejoin:round; }
-      #signalBoard .mcp-task{ cursor:pointer; }
 
       .btn-sm{ height:44px; padding:0 14px; font-size:12.5px; }
 
@@ -2636,9 +2608,9 @@ input[type="radio"]{ accent-color:var(--teal); }
           <!-- Banner giải thích quy tắc phân quyền theo chế độ xem -->
           <div class="view-banner" id="viewBanner">
             <span class="vb-ic"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-            <div class="vb-short" id="viewBannerShort"><span class="vb-mode">Đang xem: Admin</span> — xem tất cả · Nhân viên chỉ thấy việc của mình · Bảng tín hiệu chung cho cả đội</div>
+            <div class="vb-short" id="viewBannerShort"><span class="vb-mode">Đang xem: Admin</span> — xem tất cả · Nhân viên chỉ thấy việc của mình</div>
             <button class="vb-help" type="button" id="viewBannerHelp" aria-label="Giải thích quy tắc phân quyền" aria-expanded="false">?</button>
-            <div class="vb-full" id="viewBannerText" hidden><span class="vb-mode">Đang xem: Admin</span> — Admin thấy <b>tất cả nhiệm vụ của mọi nhân viên</b>, mục “Quản lý tài khoản” và số liệu toàn app. Bảng tín hiệu là chung cho cả đội. Quy tắc của app: <b>mỗi nhân viên đăng nhập chỉ thấy việc của mình, không thấy việc của người khác — chỉ admin mới thấy tất cả.</b></div>
+            <div class="vb-full" id="viewBannerText" hidden><span class="vb-mode">Đang xem: Admin</span> — Admin thấy <b>tất cả nhiệm vụ của mọi nhân viên</b>, mục “Quản lý tài khoản” và số liệu toàn app. Quy tắc của app: <b>mỗi nhân viên đăng nhập chỉ thấy việc của mình, không thấy việc của người khác — chỉ admin mới thấy tất cả.</b></div>
           </div>
 
           <!-- ======== MÀN HÌNH: DASHBOARD ======== -->
@@ -2679,7 +2651,7 @@ input[type="radio"]{ accent-color:var(--teal); }
                 </div>
                 <div class="stat-num">—</div>
                 <div class="stat-label">Lỗi cần xử lý</div>
-                <div class="stat-note">Chi tiết ở bảng tín hiệu bên dưới</div>
+                <div class="stat-note">Bấm vào thẻ để xem chi tiết</div>
               </div>
             </div>
 
@@ -2777,230 +2749,6 @@ input[type="radio"]{ accent-color:var(--teal); }
                 <div class="ps-table-wrap" style="margin-top:10px;">
                   <table class="usage-table" id="psAppProject"></table>
                 </div>
-              </div>
-            </div>
-
-                        <!-- ======== Yêu cầu 42: Bảng tín hiệu MCP (thay YC32 v2) ======== -->
-            <div class="card" id="signalBoard" style="margin-top:16px;">
-              <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Bảng tín hiệu</h2>
-              <p class="hint">Bảng tín hiệu chung cho cả đội — mọi người đều thấy. Nhiệm vụ thật trong app, cập nhật mỗi 15 giây. Chấm sáng chạy dọc các luồng khi có việc thật; bấm vòng tính năng để mở màn hình tính năng đó; bấm vòng trạng thái để xem các nhiệm vụ ở trạng thái đó trong cột AI tạo; bấm một nhiệm vụ để mở đúng màn hình tính năng đó.</p>
-              <div class="sig-live" id="sigLive">
-                <span class="live-dot"></span><span id="sigLiveText">Đang live</span>
-                <span class="sig-updated" id="sigUpdated">Cập nhật lần cuối —</span>
-              </div>
-              <!-- Đồ thị MCP (Yêu cầu 42): bố cục + dây luồng lấy đúng từ demo
-                   "Bảng Tín Hiệu MCP" (frame Figma "so-do-bo-cuc-mcp 1",
-                   1600x940); số liệu do JS điền live từ /api/dashboard,
-                   không còn số cứng của demo. -->
-              <div class="mcp-board">
-<svg id="mcpBoardSvg" viewBox="0 0 1600 940" role="img" aria-label="Sơ đồ luồng tín hiệu MCP: 6 tính năng bên trái, Thư Ký Mỹ Linh chỉ huy ở giữa, vành trạng thái quanh Đang tạo và vòng Muse bên phải">
-          <defs>
-            <linearGradient id="gradDone" gradientUnits="userSpaceOnUse" x1="973" y1="511" x2="887.766" y2="601.599">
-              <stop offset="0" stop-color="#A78BFA" />
-              <stop offset="1" stop-color="#4ADE80" />
-            </linearGradient>
-            <clipPath id="hubClip"><circle cx="640" cy="470" r="58" /></clipPath>
-          </defs>
-
-          <!-- Nền khung -->
-          <rect x="0" y="0" width="1600" height="940" fill="#0B0B22" />
-
-          <!-- ===== 5 thẻ số trên cùng: x 24/337/650/963/1276, y 24–104 ===== -->
-          <g>
-            <rect x="24" y="24" width="299" height="80" rx="12" fill="#12122E" stroke="#2B2B5E" stroke-width="1.1" />
-            <text x="173.5" y="68" text-anchor="middle" font-size="30" font-weight="800" fill="#F4F4FA" data-count="0" id="mcpStatRunning">—</text>
-            <text x="173.5" y="93" text-anchor="middle" font-size="13.5" font-weight="500" fill="#9A9AC8">Lệnh đang chạy</text>
-          </g>
-          <g>
-            <rect x="337" y="24" width="299" height="80" rx="12" fill="#12122E" stroke="#2B2B5E" stroke-width="1.1" />
-            <text x="486.5" y="68" text-anchor="middle" font-size="30" font-weight="800" fill="#F4F4FA" data-count="0" id="mcpStatFlows">—</text>
-            <text x="486.5" y="93" text-anchor="middle" font-size="13.5" font-weight="500" fill="#9A9AC8">Luồng đang chạy</text>
-          </g>
-          <g>
-            <rect x="650" y="24" width="299" height="80" rx="12" fill="#12122E" stroke="#2B2B5E" stroke-width="1.1" />
-            <text x="799.5" y="68" text-anchor="middle" font-size="30" font-weight="800" fill="#22D3EE" data-count="0" id="mcpStatMuse">—</text>
-            <text x="799.5" y="93" text-anchor="middle" font-size="13.5" font-weight="500" fill="#9A9AC8">Muse đang làm</text>
-          </g>
-          <g>
-            <rect x="963" y="24" width="299" height="80" rx="12" fill="#12122E" stroke="#2B2B5E" stroke-width="1.1" />
-            <text x="1112.5" y="68" text-anchor="middle" font-size="30" font-weight="800" fill="#4ADE80" data-count="0" id="mcpStatDone">—</text>
-            <text x="1112.5" y="93" text-anchor="middle" font-size="13.5" font-weight="500" fill="#9A9AC8">Hoàn tất</text>
-          </g>
-          <g>
-            <rect x="1276" y="24" width="299" height="80" rx="12" fill="#12122E" stroke="#2B2B5E" stroke-width="1.1" />
-            <text x="1425.5" y="68" text-anchor="middle" font-size="30" font-weight="800" fill="#F87171" data-count="0" id="mcpStatError">—</text>
-            <text x="1425.5" y="93" text-anchor="middle" font-size="13.5" font-weight="500" fill="#9A9AC8">Lỗi</text>
-          </g>
-
-          <!-- ===== Cột AI tạo: panel x 24–324, y 130–846 ===== -->
-          <rect x="24" y="130" width="300" height="716" rx="14" fill="#12122E" stroke="#2B2B5E" stroke-width="1.1" />
-          <text x="44" y="174" font-size="20" font-weight="800" fill="#F4F4FA">AI tạo</text>
-          <text id="mcpPanelCount" x="304" y="174" text-anchor="end" font-size="12.5" font-weight="600" fill="#9A9AC8">—</text>
-          <path d="M44 204H306" stroke="#2B2B5E" stroke-width="1.1" />
-
-          <!-- Pill báo đang lọc (bấm để bỏ lọc) -->
-          <g id="mcpFilterPill" class="mcp-node" style="display:none" role="button" tabindex="0" aria-label="Bỏ lọc cột AI tạo">
-            <rect id="mcpPillRect" x="164" y="146" width="144" height="30" rx="15" fill="rgba(139,124,246,.16)" stroke="#8B7CF6" stroke-width="1" />
-            <text id="mcpFilterPillText" x="180" y="166" font-size="11.5" font-weight="700" fill="#D9D4FF">Đang lọc</text>
-            <text id="mcpPillX" x="294" y="166" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">✕</text>
-          </g>
-
-          <!-- 4 thẻ nhiệm vụ thật: x 40–308, cao 140, cách nhau 153 -->
-          
-          
-          
-          
-          <g id="mcpPanelTasks"></g>
-          <g id="mcpPanelMore" style="display:none"><text id="mcpPanelMoreText" x="174" y="836" text-anchor="middle" font-size="12" font-weight="600" fill="#9A9AC8"></text></g>
-          <g id="mcpPanelEmpty" style="display:none">
-            <text x="174" y="500" text-anchor="middle" font-size="13" font-weight="600" fill="#9A9AC8">Không có nhiệm vụ nào ở mục này.</text>
-            <text x="174" y="524" text-anchor="middle" font-size="12" fill="#7777A8">Bấm vòng Thư Ký Mỹ Linh để xem tất cả.</text>
-          </g>
-
-          <!-- ===== 18 đường dây luồng — thuộc tính d lấy ĐÚNG từ file Figma ===== -->
-          <g fill="none" stroke-linecap="round">
-            <!-- 3 dây agent tỏa quạt về hub -->
-            <path id="w-agent-kenh" d="M439 414C513 414 543 454.32 581 463.28" stroke="#2DD4BF" stroke-width="1.1" opacity="0.13" />
-            <path id="w-agent-truyen" d="M439 526C513 526 543 485.68 581 476.72" stroke="#A78BFA" stroke-width="1.1" opacity="0.13" />
-            <path id="w-agent-anh" d="M439 638C513 638 543 517.04 581 490.16" stroke="#FBBF24" stroke-width="1.1" opacity="0.13" />
-            <!-- hub → HÀNG CHỜ: một cung tím duy nhất -->
-            <path id="w-hub-queue" d="M675 428C714.956 234.959 765.5 190 818 190" stroke="#A78BFA" stroke-width="2.2" opacity="0.9" />
-            <!-- HÀNG CHỜ → GỬI MUSE: thẳng ngang cyan -->
-            <path id="w-queue-sent" d="M904 190H1125" stroke="#22D3EE" stroke-width="2" opacity="0.6" />
-            <!-- GỬI MUSE → MUSE: cung cyan -->
-            <path id="w-sent-muse" d="M1197 190C1285.51 196.053 1305.63 371.593 1369 418" stroke="#22D3EE" stroke-width="2.2" opacity="0.95" />
-            <!-- MUSE → ĐANG TẠO: tia trắng thẳng ngang (quầng + lõi);
-                 Muse ra lệnh thì mới Đang tạo, nên hướng path (và chiều LED)
-                 đi từ phía MUSE (x 1349) về phía ĐANG TẠO (x 1067) -->
-            <path d="M1067 470H1349" stroke="#FFFFFF" stroke-width="7" opacity="0.15" />
-            <path id="w-beam" d="M1349 470H1067" stroke="#FFFFFF" stroke-width="2.6" opacity="0.95" />
-            <!-- LỖI → ĐANG TẠO: thẳng ngang đỏ; có chấm LED chạy về khi Lỗi > 0 (hiện Lỗi = 1) -->
-            <path id="w-error-creating" d="M833 470H955" stroke="#F87171" stroke-width="1.6" opacity="0.45" />
-            <!-- ĐANG TẠO → HOÀN TẤT: cung chuyển màu tím → xanh lá -->
-            <path id="w-creating-done" d="M973 511C948.35 565.765 903.577 664.646 891 690" stroke="url(#gradDone)" stroke-width="2.2" opacity="0.9" />
-            <!-- HOÀN TẤT → TÁI VỀ: thẳng ngang xanh lá -->
-            <path id="w-done-return" d="M910 740H1117" stroke="#4ADE80" stroke-width="2" opacity="0.6" />
-            <!-- TÁI VỀ → MUSE: cung hổ phách -->
-            <path id="w-return-muse" d="M1203 737C1286 731.292 1306 565.761 1369 522" stroke="#F59E0B" stroke-width="2.2" opacity="0.95" />
-            <!-- HOÀN TẤT → hub: luồng báo cáo NGƯỢC về Thư Ký Mỹ Linh (Mỹ Linh không ra lệnh cho Hoàn tất);
-                 đường cong giữ nguyên hình học Figma, chỉ đảo chiều chạy của chấm LED -->
-            <path id="w-done-hub" d="M813 737C721.044 730.133 682.5 592 674 538" stroke="#A78BFA" stroke-width="1.3" opacity="0.38" />
-            <!-- 2 đoạn nối vòng con — vòng con TÁCH khỏi ĐANG TẠO, dây bắc qua khe hở;
-                 mỗi đoạn 1 chấm LED chạy từ ĐANG TẠO ra vòng con, màu theo vòng của nó,
-                 chạy chậm ~0,5 giây/đoạn -->
-            <path id="w-sub-write" d="M1011 415V346" stroke="#C084FC" stroke-width="1.8" opacity="0.9" />
-            <path id="w-sub-web" d="M1010 526V592" stroke="#FB923C" stroke-width="1.8" opacity="0.9" />
-          </g>
-
-          <!-- ===== 3 vòng agent: tâm x 408, y 190/302/414/526/638/750, r 30 ===== -->
-                              <g class="mcp-node mcp-agent" data-feature="kenh" role="button" tabindex="0" aria-label="Xây dựng kênh — 0 đang chạy. Bấm để mở màn hình">
-            <circle class="mcp-glowc" cx="408" cy="414" r="37" fill="#2DD4BF" opacity="0.16" />
-            <circle class="mcp-selring" cx="408" cy="414" r="41" fill="none" stroke="#2DD4BF" stroke-width="1.6" stroke-dasharray="4 5" />
-            <circle cx="408" cy="414" r="30" fill="#141432" stroke="#2DD4BF" stroke-width="2.4" />
-            <text x="408" y="423" text-anchor="middle" font-size="25" font-weight="800" fill="#F4F4FA" data-count="0" id="mcpAgentCount-kenh">—</text>
-            <text class="mcp-lbl" x="408" y="468" text-anchor="middle" font-size="15" font-weight="700" fill="#E6E6F5">Xây dựng kênh</text>
-            <text class="mcp-lbl" x="408" y="488" text-anchor="middle" font-size="12.5" fill="#9A9AC8"><tspan id="mcpAgentSub-kenh">—</tspan> đang chạy</text>
-          </g>
-          <g class="mcp-node mcp-agent" data-feature="truyen" role="button" tabindex="0" aria-label="Viết content — 0 đang chạy. Bấm để mở màn hình">
-            <circle class="mcp-glowc" cx="408" cy="526" r="37" fill="#A78BFA" opacity="0.16" />
-            <circle class="mcp-selring" cx="408" cy="526" r="41" fill="none" stroke="#A78BFA" stroke-width="1.6" stroke-dasharray="4 5" />
-            <circle cx="408" cy="526" r="30" fill="#141432" stroke="#A78BFA" stroke-width="2.4" />
-            <text x="408" y="535" text-anchor="middle" font-size="25" font-weight="800" fill="#F4F4FA" data-count="0" id="mcpAgentCount-truyen">—</text>
-            <text class="mcp-lbl" x="408" y="580" text-anchor="middle" font-size="15" font-weight="700" fill="#E6E6F5">Viết content</text>
-            <text class="mcp-lbl" x="408" y="600" text-anchor="middle" font-size="12.5" fill="#9A9AC8"><tspan id="mcpAgentSub-truyen">—</tspan> đang chạy</text>
-          </g>
-          <g class="mcp-node mcp-agent" data-feature="anh" role="button" tabindex="0" aria-label="Thiết kế hình ảnh — 0 đang chạy. Bấm để mở màn hình">
-            <circle class="mcp-glowc" cx="408" cy="638" r="37" fill="#FBBF24" opacity="0.16" />
-            <circle class="mcp-selring" cx="408" cy="638" r="41" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="4 5" />
-            <circle cx="408" cy="638" r="30" fill="#141432" stroke="#FBBF24" stroke-width="2.4" />
-            <text x="408" y="647" text-anchor="middle" font-size="25" font-weight="800" fill="#F4F4FA" data-count="0" id="mcpAgentCount-anh">—</text>
-            <text class="mcp-lbl" x="408" y="692" text-anchor="middle" font-size="15" font-weight="700" fill="#E6E6F5">Thiết kế hình ảnh</text>
-            <text class="mcp-lbl" x="408" y="712" text-anchor="middle" font-size="12.5" fill="#9A9AC8"><tspan id="mcpAgentSub-anh">—</tspan> đang chạy</text>
-          </g>
-          
-          <!-- ===== Hub chỉ huy: tâm (640,470), r 62 + ảnh đại diện ===== -->
-          <g class="mcp-node" id="mcpHubNode" role="button" tabindex="0" aria-label="Thư Ký Mỹ Linh — Chỉ huy. Bấm để bỏ lọc, xem tất cả nhiệm vụ">
-            <circle cx="640" cy="470" r="76" fill="#A78BFA" opacity="0.13" />
-            <circle cx="640" cy="470" r="62" fill="#1C1C40" stroke="#A78BFA" stroke-width="3" />
-            <image href="assets/luna-avatar.webp" x="582" y="412" width="116" height="116" preserveAspectRatio="xMidYMid slice" clip-path="url(#hubClip)" />
-            <text class="mcp-lbl" x="640" y="562" text-anchor="middle" font-size="16" font-weight="800" letter-spacing="1.2" fill="#A78BFA">THƯ KÝ MỸ LINH</text>
-            <text class="mcp-lbl" x="640" y="584" text-anchor="middle" font-size="12.5" fill="#9A9AC8">Chỉ huy · <tspan id="mcpHubCount" data-count="0">—</tspan> lệnh đang chạy</text>
-          </g>
-
-          <!-- ===== Vành trạng thái quanh ĐANG TẠO ===== -->
-          <g class="mcp-node mcp-status" data-status="queue" role="button" tabindex="0" aria-label="Hàng chờ — 0 tác vụ. Bấm để xem trong cột AI tạo">
-            <circle class="mcp-glowc" cx="862" cy="191" r="50" fill="#A78BFA" opacity="0.15" />
-            <circle class="mcp-selring" cx="862" cy="191" r="51" fill="none" stroke="#A78BFA" stroke-width="1.6" stroke-dasharray="4 5" />
-            <circle cx="862" cy="191" r="42" fill="#141432" stroke="#A78BFA" stroke-width="2.4" />
-            <text x="862" y="201" text-anchor="middle" font-size="30" font-weight="800" fill="#F4F4FA" data-count="0" id="mcpStatusCount-queue">—</text>
-            <text class="mcp-lbl" x="862" y="259" text-anchor="middle" font-size="15" font-weight="800" letter-spacing="1" fill="#A78BFA">HÀNG CHỜ</text>
-            <text class="mcp-lbl" x="862" y="279" text-anchor="middle" font-size="12.5" fill="#9A9AC8"><tspan id="mcpStatusSub-queue">—</tspan> tác vụ</text>
-          </g>
-          <g class="mcp-node mcp-status" data-status="sent" role="button" tabindex="0" aria-label="Gửi Muse — 4 tác vụ. Bấm để xem trong cột AI tạo">
-            <circle class="mcp-glowc" cx="1151" cy="191" r="46" fill="#22D3EE" opacity="0.15" />
-            <circle class="mcp-selring" cx="1151" cy="191" r="48" fill="none" stroke="#22D3EE" stroke-width="1.6" stroke-dasharray="4 5" />
-            <circle cx="1151" cy="191" r="37" fill="#141432" stroke="#22D3EE" stroke-width="2.4" />
-            <text x="1151" y="201" text-anchor="middle" font-size="30" font-weight="800" fill="#F4F4FA" data-count="0" id="mcpStatusCount-sent">—</text>
-            <text class="mcp-lbl" x="1151" y="254" text-anchor="middle" font-size="15" font-weight="800" letter-spacing="1" fill="#22D3EE">GỬI MUSE</text>
-            <text class="mcp-lbl" x="1151" y="274" text-anchor="middle" font-size="12.5" fill="#9A9AC8"><tspan id="mcpStatusSub-sent">—</tspan> tác vụ</text>
-          </g>
-          <g class="mcp-node mcp-status" data-status="error" role="button" tabindex="0" aria-label="Lỗi, dừng — 1 tác vụ. Bấm để xem trong cột AI tạo">
-            <circle class="mcp-glowc" cx="795" cy="470" r="46" fill="#F87171" opacity="0.15" />
-            <circle class="mcp-selring" cx="795" cy="470" r="48" fill="none" stroke="#F87171" stroke-width="1.6" stroke-dasharray="4 5" />
-            <circle cx="795" cy="470" r="37" fill="#141432" stroke="#F87171" stroke-width="2.4" />
-            <text x="795" y="480" text-anchor="middle" font-size="30" font-weight="800" fill="#F4F4FA" data-count="0" id="mcpStatusCount-error">—</text>
-            <text class="mcp-lbl" x="795" y="533" text-anchor="middle" font-size="15" font-weight="800" letter-spacing="1" fill="#F87171">LỖI · DỪNG</text>
-            <text class="mcp-lbl" x="795" y="553" text-anchor="middle" font-size="12.5" fill="#9A9AC8"><tspan id="mcpStatusSub-error">—</tspan> tác vụ</text>
-          </g>
-          <g class="mcp-node mcp-status" data-status="creating" role="button" tabindex="0" aria-label="Đang tạo — 4 tác vụ. Bấm để xem trong cột AI tạo">
-            <circle class="mcp-glowc" cx="1010" cy="470" r="65" fill="#C084FC" opacity="0.15" />
-            <circle class="mcp-selring" cx="1010" cy="470" r="67" fill="none" stroke="#C084FC" stroke-width="1.6" stroke-dasharray="4 5" />
-            <circle cx="1010" cy="470" r="56" fill="#141432" stroke="#C084FC" stroke-width="2.4" />
-            <text x="1010" y="483" text-anchor="middle" font-size="38" font-weight="800" fill="#F4F4FA" data-count="0" id="mcpStatusCount-creating">—</text>
-            <text class="mcp-lbl" x="1010" y="552" text-anchor="middle" font-size="15" font-weight="800" letter-spacing="1" fill="#C084FC">ĐANG TẠO</text>
-            <text class="mcp-lbl" x="1010" y="572" text-anchor="middle" font-size="12.5" fill="#9A9AC8"><tspan id="mcpStatusSub-creating">—</tspan> tác vụ</text>
-          </g>
-          <g class="mcp-node mcp-status" data-status="done" role="button" tabindex="0" aria-label="Hoàn tất — 4 tác vụ. Bấm để xem trong cột AI tạo">
-            <circle class="mcp-glowc" cx="861" cy="729" r="50" fill="#4ADE80" opacity="0.15" />
-            <circle class="mcp-selring" cx="861" cy="729" r="53" fill="none" stroke="#4ADE80" stroke-width="1.6" stroke-dasharray="4 5" />
-            <circle cx="861" cy="729" r="42" fill="#141432" stroke="#4ADE80" stroke-width="2.4" />
-            <text x="861" y="739" text-anchor="middle" font-size="30" font-weight="800" fill="#F4F4FA" data-count="0" id="mcpStatusCount-done">—</text>
-            <text class="mcp-lbl" x="861" y="797" text-anchor="middle" font-size="15" font-weight="800" letter-spacing="1" fill="#4ADE80">HOÀN TẤT</text>
-            <text class="mcp-lbl" x="861" y="817" text-anchor="middle" font-size="12.5" fill="#9A9AC8"><tspan id="mcpStatusSub-done">—</tspan> tác vụ</text>
-          </g>
-          <g class="mcp-node mcp-status" data-status="returned" role="button" tabindex="0" aria-label="Tái về — 0 tác vụ. Bấm để xem trong cột AI tạo">
-            <circle class="mcp-glowc" cx="1160" cy="731" r="50" fill="#F59E0B" opacity="0.15" />
-            <circle class="mcp-selring" cx="1160" cy="731" r="53" fill="none" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="4 5" />
-            <circle cx="1160" cy="731" r="42" fill="#141432" stroke="#F59E0B" stroke-width="2.4" />
-            <text x="1160" y="741" text-anchor="middle" font-size="30" font-weight="800" fill="#F4F4FA" data-count="0" id="mcpStatusCount-returned">—</text>
-            <text class="mcp-lbl" x="1160" y="799" text-anchor="middle" font-size="15" font-weight="800" letter-spacing="1" fill="#F59E0B">TÁI VỀ</text>
-            <text class="mcp-lbl" x="1160" y="819" text-anchor="middle" font-size="12.5" fill="#9A9AC8"><tspan id="mcpStatusSub-returned">—</tspan> tác vụ</text>
-          </g>
-
-          <!-- 2 vòng con TÁCH khỏi ĐANG TẠO bằng khe hở, nằm đúng trên trục x=1011 -->
-          <g>
-            <text class="mcp-lbl" x="1011" y="281" text-anchor="middle" font-size="13" font-weight="700" fill="#C084FC">Content</text>
-            <circle cx="1011" cy="320" r="25" fill="#141432" stroke="#C084FC" stroke-width="2" />
-            <text id="mcpSubContent" x="1011" y="327" text-anchor="middle" font-size="19" font-weight="800" fill="#C084FC" data-count="0">—</text>
-          </g>
-          <g>
-            <circle cx="1010" cy="617" r="25" fill="#141432" stroke="#FB923C" stroke-width="2" />
-            <text id="mcpSubImage" x="1010" y="624" text-anchor="middle" font-size="19" font-weight="800" fill="#FB923C" data-count="0">—</text>
-            <text class="mcp-lbl" x="1010" y="664" text-anchor="middle" font-size="13" font-weight="700" fill="#FB923C">Tạo ảnh</text>
-          </g>
-
-          <!-- ===== Vòng MUSE: tâm (1420,470), r 72 — lớn nhất đồ thị ===== -->
-          <g>
-            <circle cx="1420" cy="470" r="84" fill="#2F9BFF" opacity="0.14" />
-            <circle cx="1420" cy="470" r="72" fill="#141432" stroke="#38BDF8" stroke-width="3" />
-            <image href="assets/muse-logo.png" x="1376" y="426" width="88" height="88" />
-            <text class="mcp-lbl" x="1420" y="570" text-anchor="middle" font-size="16" font-weight="800" letter-spacing="1.2" fill="#F4F4FA">MUSE · META AI</text>
-            <text class="mcp-lbl" x="1420" y="592" text-anchor="middle" font-size="12.5" fill="#9A9AC8"><tspan id="mcpMuseCount" data-count="0">—</tspan> đang làm</text>
-          </g>
-
-          <!-- Lớp chấm LED (JS tạo, chạy bằng animateMotion theo đúng path) -->
-          <g id="mcpLedLayer"></g>
-        </svg>
               </div>
             </div>
 
@@ -4380,7 +4128,7 @@ input[type="radio"]{ accent-color:var(--teal); }
         subEl.textContent = data.sub;
         dockStats.innerHTML = data.stats;
         dockDetail.innerHTML = data.detail;
-        /* Yêu cầu 43: poll nhiệm vụ chạy mọi màn (xem signalTick) nên go()
+        /* Yêu cầu 43: poll nhiệm vụ chạy mọi màn (xem pollTasks) nên go()
            không bật/tắt poll nữa — chỉ vẽ lại danh sách màn tính năng đích
            từ AppState.tasks mới nhất để % Luna đẩy về hiện ngay khi mở màn. */
         if (window.AppBackend && window.AppBackend.renderFeatureLists) window.AppBackend.renderFeatureLists();
@@ -5498,49 +5246,6 @@ input[type="radio"]{ accent-color:var(--teal); }
         if (projEl) projEl.innerHTML = projHtml;
       }
 
-      /* ---------- Bảng tín hiệu MCP (Yêu cầu 42) ----------
-         Thay bảng YC32 v2 bằng đồ thị MCP của demo (bố cục Figma
-         "so-do-bo-cuc-mcp 1": khung 1600x940, 18 dây luồng, 5 thẻ số,
-         cột AI tạo trong đồ thị, bấm vòng tính năng để mở màn hình,
-         bấm vòng trạng thái để lọc cột AI tạo).
-         Yêu cầu 44 (17/11): ĐÃ BỎ danh sách nhiệm vụ HTML bên dưới đồ
-         thị (#sigList + renderSigList) — cột AI tạo trong đồ thị là
-         nơi duy nhất liệt kê nhiệm vụ trên bảng; bấm vòng tính năng
-         mở thẳng màn hình tính năng đó, không lọc nữa.
-         DỮ LIỆU VẪN THẬT từ API như trước (byStatus + /api/tasks),
-         không bịa số; số cứng của demo đã bỏ hết, JS điền live.
-         Ánh xạ số liệu (xem spec Yêu cầu 42):
-           Lệnh đang chạy = running + luna; Luồng đang chạy =
-           running + luna + waiting + scheduled + review; Muse đang
-           làm = luna; Hoàn tất = completed; Lỗi = error.
-           HÀNG CHỜ = waiting + scheduled; GỬI MUSE = luna;
-           ĐANG TẠO = running + luna; TÁI VỀ = review.
-           Content = nhiệm vụ Đang tạo có viết bài (tiêu đề "Viết bài
-           SEO..." hoặc payload có dòng "Chủ đề:", hoặc tính năng
-           Viết content); Tạo ảnh = nhiệm vụ Đang tạo còn lại.
-         Chấm LED (giữ đúng demo, anh chốt 17/11): tia MUSE → ĐANG TẠO
-         (Muse ra lệnh thì mới Đang tạo); 2 đoạn nối vòng con mỗi đoạn
-         1 chấm, 0,5 giây/đoạn; dây LỖI chỉ có LED khi Lỗi > 0; dây
-         Hoàn tất → hub chỉ có LED khi Hoàn tất > 0. Dây agent chỉ
-         sáng khi tính năng đó đang có việc.
-         Polling 15 giây/nhịp (YC41), dừng khi tab ẩn / rời Dashboard.
-         Tiêu đề/nội dung nhiệm vụ LUÔN qua textContent (không
-         innerHTML chuỗi người dùng — chống XSS, soát bảo mật run-1). */
-      var SIG_FILTERS = { waiting: ["waiting", "scheduled"], running: ["running", "luna"], luna: ["luna"], review: ["review"], completed: ["completed"], error: ["error"] };
-      var SIG_FILTER_NAMES = { waiting: "Hàng chờ", running: "Đang chạy", luna: "Gửi Muse", review: "Chờ duyệt", completed: "Hoàn thành", error: "Lỗi" };
-      var SIG_FILTER = "running";
-      var SIG_POLL_MS = 15000; // Yêu cầu 41: 15 giây/nhịp — giảm lag do gọi dữ liệu.
-      var sigTimer = null;
-      var sigWired = false;
-      var sigReducedMotion = (typeof window.matchMedia === "function") && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var sigShown = {};      // id phần tử -> số đang hiển thị (cho hiệu ứng đếm lên)
-      var sigTweenToken = {}; // chống 2 lần đếm chồng nhau trên cùng 1 phần tử
-      var mcpLedSig = "";     // chữ ký số lượng ảnh hưởng LED (đổi mới vẽ lại chấm LED)
-      /* Khối này nằm ở script block 1 (top-level) nên KHÔNG thấy các biến trong
-         IIFE AppBackend (FEATURE_KEYS / FEATURE_NAMES / fmtTime) — dùng bản sao
-         cục bộ, và gọi AppBackend qua window.AppBackend (chẩn đoán QA32 16/11). */
-      var SIG_FEATURE_KEYS = ["kenh", "truyen", "anh"];
-      var SIG_FEATURE_NAMES = { kenh: "Xây dựng kênh", truyen: "Viết content", anh: "Thiết kế hình ảnh" };
       /* Yêu cầu 46: tiêu đề hiển thị của nhiệm vụ. Nhiệm vụ cũ trong D1 lưu
          tiêu đề chung chung ("Việc chăm sóc web mới", "Bài đăng page mới",
          "Video mới", "<loại ảnh> — dự án mới", "Trang chủ khách hàng mới")
@@ -5553,7 +5258,7 @@ input[type="radio"]{ accent-color:var(--teal); }
       window.displayTaskTitle = function (t) {
         if (!t) return "";
         var title = String(t.title || "").trim();
-        var name = (SIG_FEATURE_NAMES && SIG_FEATURE_NAMES[t.feature]) || t.feature || "";
+        var name = ({ kenh: "Xây dựng kênh", truyen: "Viết content", anh: "Thiết kế hình ảnh" })[t.feature] || t.feature || "";
         if (!title) return name;
         var legacy = LEGACY_GENERIC_TITLES[t.feature] || [];
         if (legacy.indexOf(title) !== -1) return name;
@@ -5563,424 +5268,24 @@ input[type="radio"]{ accent-color:var(--teal); }
         if (t.feature === "anh" && / — dự án mới$/.test(title)) return name;
         return title;
       };
-      var MCP_FEATURE_COLORS = { kenh: "#2DD4BF", truyen: "#A78BFA", anh: "#FBBF24" };
-      var MCP_AGENT_WIRE = { kenh: "w-agent-kenh", truyen: "w-agent-truyen", anh: "w-agent-anh" };
-      var MCP_STATUS_FILTER = { queue: "waiting", sent: "luna", error: "error", creating: "running", done: "completed", returned: "review" };
-      var MCP_STATUS_NAMES = { queue: "Hàng chờ", sent: "Gửi Muse", error: "Lỗi, dừng", creating: "Đang tạo", done: "Hoàn tất", returned: "Tái về" };
-      var MCP_PANEL_LABELS = { running: "đang chạy", luna: "đang gửi Muse", waiting: "hàng chờ", review: "chờ duyệt", completed: "đã xong", error: "lỗi" };
-      function sigCounts(d) {
-        var bs = (d && d.byStatus) || null;
-        if (bs) {
-          return {
-            running: (bs.running || 0) + (bs.luna || 0),
-            luna: bs.luna || 0,
-            waiting: (bs.waiting || 0) + (bs.scheduled || 0),
-            review: bs.review || 0,
-            completed: bs.completed || 0,
-            error: bs.error || 0
-          };
-        }
-        // Dự phòng: API cũ chưa có byStatus thì đếm từ danh sách nhiệm vụ đã tải.
-        var c = { running: 0, luna: 0, waiting: 0, review: 0, completed: 0, error: 0 };
-        (AppState.tasks || []).forEach(function (t) {
-          if (t.status === "running") c.running++;
-          else if (t.status === "luna") { c.running++; c.luna++; }
-          else if (t.status === "waiting" || t.status === "scheduled") c.waiting++;
-          else if (t.status === "review") c.review++;
-          else if (t.status === "completed") c.completed++;
-          else if (t.status === "error") c.error++;
-        });
-        return c;
-      }
-      /* Số đếm lên: từ số đang hiển thị tới số mới trong 600ms (ease-out). */
-      function sigSetNum(id, target) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        target = Math.max(0, Math.round(target || 0));
-        var cur = sigShown[id];
-        if (cur === undefined) { var p = parseInt((el.textContent || "").replace(/\D/g, ""), 10); cur = isNaN(p) ? 0 : p; }
-        var token = (sigTweenToken[id] || 0) + 1;
-        sigTweenToken[id] = token;
-        if (cur === target || sigReducedMotion) { el.textContent = String(target); sigShown[id] = target; return; }
-        var from = cur, t0 = null;
-        sigShown[id] = target;
-        function step(ts) {
-          if (sigTweenToken[id] !== token) return; // đã có lần đếm mới hơn
-          if (t0 === null) t0 = ts;
-          var k = Math.min(1, (ts - t0) / 600);
-          var eased = 1 - Math.pow(1 - k, 3);
-          el.textContent = String(Math.round(from + (target - from) * eased));
-          if (k < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      }
-      /* YC45: bảng chung — khi đã có dữ liệu /api/board thì dùng danh sách
-         toàn app (boardTasks); chưa có thì dùng danh sách đã tải (phạm vi
-         người xem) như trước. YC35 QA frontend (16/11): document.fonts.ready
-         / resize co the goi ham ve bang truoc khi block script sau dinh
-         nghia window.AppState (microtask chen giua 2 block) -> dung
-         window.AppState co kiem tra ton tai nhu cac cho khac trong file,
-         thay vi AppState tran. */
-      function sigBoardTasks() {
-        if (window.AppState && window.AppState.boardData) return window.AppState.boardTasks || [];
-        return (window.AppState && window.AppState.tasks) || [];
-      }
-      /* Số nhiệm vụ đang chạy (running + luna) theo từng tính năng — dữ liệu
-         thật từ danh sách đã tải; chấm sáng chỉ chạy khi số này > 0. */
-      function sigFeatCounts() {
-        var c = {};
-        SIG_FEATURE_KEYS.forEach(function (k) { c[k] = 0; });
-        sigBoardTasks().forEach(function (t) {
-          if ((t.status === "running" || t.status === "luna") && c[t.feature] !== undefined) c[t.feature]++;
-        });
-        return c;
-      }
-      /* Nhiệm vụ Đang tạo nào là "viết bài" (vòng con Content) — tiêu đề bài
-         SEO, hoặc payload có dòng "Chủ đề:", hoặc tính năng Viết content.
-         Nhiệm vụ Đang tạo còn lại vào vòng con Tạo ảnh. Tổng 2 vòng con
-         luôn bằng ĐANG TẠO (quy ước suy từ dữ liệu demo 14:16 17/11:
-         1 bài SEO + 3 việc chăm sóc web chung). */
-      function mcpIsArticle(t) {
-        if (t.feature === "truyen") return true;
-        if ((t.title || "").indexOf("Viết bài SEO") === 0) return true;
-        /* YC45: nhiệm vụ từ /api/board có sẵn mảng lines (không có payload). */
-        var lines = t.lines || (t.payload && t.payload.lines) || [];
-        for (var i = 0; i < lines.length; i++) {
-          if ((lines[i] || "").indexOf("Chủ đề:") === 0) return true;
-        }
-        return false;
-      }
-      function mcpSubCounts() {
-        var sub = { content: 0, image: 0 };
-        sigBoardTasks().forEach(function (t) {
-          if (t.status !== "running" && t.status !== "luna") return;
-          if (mcpIsArticle(t)) sub.content++;
-          else sub.image++;
-        });
-        return sub;
-      }
-      /* Dự án + số từ của nhiệm vụ, đọc từ payload.lines (dạng
-         "Website: BlueMax — bluemax.vn", "Số từ mong muốn: 1500").
-         YC45: nhiệm vụ từ /api/board có sẵn mảng lines (không có payload). */
-      function mcpTaskMeta(t) {
-        var lines = t.lines || (t.payload && t.payload.lines) || [];
-        var project = "", words = "";
-        for (var i = 0; i < lines.length; i++) {
-          var L = lines[i] || "";
-          if (!project && /^(Website|Page|Nền tảng|Tên truyện|Dự án):/.test(L)) project = L.replace(/^[^:]+:\s*/, "");
-          if (!words) { var m = L.match(/^Số từ mong muốn:\s*(\d+)/); if (m) words = m[1]; }
-        }
-        if (words) words = Number(words).toLocaleString("vi-VN") + " từ";
-        return { project: project, words: words };
-      }
-      /* Ngắt tiêu đề thành tối đa 2 dòng, mỗi dòng tối đa 26 ký tự. */
-      function mcpWrapTitle(title) {
-        var words = (title || "Không tiêu đề").split(/\s+/);
-        var lines = [], cur = "";
-        words.forEach(function (w) {
-          if (!cur) { cur = w; return; }
-          if ((cur + " " + w).length <= 26) cur += " " + w;
-          else { lines.push(cur); cur = w; }
-        });
-        if (cur) lines.push(cur);
-        if (lines.length <= 2) return [lines[0] || "", lines[1] || ""];
-        var l2 = lines[1];
-        if (lines.length > 2) l2 = l2.length > 25 ? l2.slice(0, 25) + "…" : l2 + "…";
-        return [lines[0], l2];
-      }
-      /* Cập nhật mọi số + trạng thái vòng trên đồ thị MCP từ số liệu live. */
-      function mcpUpdateCounts(c, fc, sub) {
-        sigSetNum("mcpStatRunning", c.running);
-        /* Luồng đang chạy = running + luna + waiting + scheduled + review
-           (số thô theo byStatus). CHÚ Ý: c.running của sigCounts ĐÃ GỘP
-           luna (running + luna) và c.waiting ĐÃ GỘP scheduled, nên chỉ cộng
-           c.running + c.waiting + c.review — cộng thêm c.luna là trùng. */
-        sigSetNum("mcpStatFlows", c.running + c.waiting + c.review);
-        sigSetNum("mcpStatMuse", c.luna);
-        sigSetNum("mcpStatDone", c.completed);
-        sigSetNum("mcpStatError", c.error);
-        sigSetNum("mcpHubCount", c.running);
-        sigSetNum("mcpMuseCount", c.luna);
-        sigSetNum("mcpSubContent", sub.content);
-        sigSetNum("mcpSubImage", sub.image);
-        SIG_FEATURE_KEYS.forEach(function (key) {
-          var n = fc[key] || 0;
-          sigSetNum("mcpAgentCount-" + key, n);
-          var subEl = document.getElementById("mcpAgentSub-" + key);
-          if (subEl) subEl.textContent = String(n);
-          var node = document.querySelector('.mcp-agent[data-feature="' + key + '"]');
-          if (node) {
-            if (n > 0) node.removeAttribute("opacity"); else node.setAttribute("opacity", "0.5");
-            node.setAttribute("aria-label", (SIG_FEATURE_NAMES[key] || key) + " — " + n + " đang chạy. Bấm để mở màn hình " + (SIG_FEATURE_NAMES[key] || key));
-            var glow = node.querySelector(".mcp-glowc");
-            if (glow) glow.style.display = n > 0 ? "" : "none";
-          }
-          var wire = document.getElementById(MCP_AGENT_WIRE[key]);
-          if (wire) {
-            wire.setAttribute("opacity", n > 0 ? "0.85" : "0.13");
-            wire.setAttribute("stroke-width", n > 0 ? "2" : "1.1");
-          }
-        });
-        var statusCounts = { queue: c.waiting, sent: c.luna, error: c.error, creating: c.running, done: c.completed, returned: c.review };
-        Object.keys(statusCounts).forEach(function (key) {
-          var n = statusCounts[key] || 0;
-          sigSetNum("mcpStatusCount-" + key, n);
-          var subEl = document.getElementById("mcpStatusSub-" + key);
-          if (subEl) subEl.textContent = String(n);
-          var node = document.querySelector('.mcp-status[data-status="' + key + '"]');
-          if (node) {
-            if (n > 0) node.removeAttribute("opacity"); else node.setAttribute("opacity", "0.55");
-            node.classList.toggle("selected", MCP_STATUS_FILTER[key] === SIG_FILTER);
-            node.setAttribute("aria-label", (MCP_STATUS_NAMES[key] || key) + " — " + n + " tác vụ. Bấm để xem trong cột AI tạo");
-            var glow = node.querySelector(".mcp-glowc");
-            if (glow) glow.style.display = n > 0 ? "" : "none";
-          }
-        });
-      }
-      /* Chấm LED chạy dọc đúng đường dây (animateMotion) — giữ đúng demo:
-         tốc độ ~430 đơn vị/giây, riêng 2 đoạn nối vòng con chạy chậm cố
-         định ~0,5 giây/đoạn. Chỉ vẽ lại khi chữ ký số lượng đổi (vẽ lại
-         giữa chừng làm chấm nhảy về đầu). */
-      function mcpLedSignature(c, fc, sub) {
-        return SIG_FEATURE_KEYS.map(function (k) { return k + ":" + (fc[k] || 0); }).join(",")
-          + "|q" + c.waiting + "|s" + c.luna + "|c" + c.running + "|d" + c.completed
-          + "|r" + c.review + "|e" + c.error + "|w" + sub.content + "|i" + sub.image;
-      }
-      function mcpBuildLeds(c, fc, sub) {
-        var sig = mcpLedSignature(c, fc, sub);
-        if (sig === mcpLedSig) return;
-        mcpLedSig = sig;
-        var layer = document.getElementById("mcpLedLayer");
-        if (!layer) return;
-        while (layer.firstChild) layer.removeChild(layer.firstChild);
-        var NS = "http://www.w3.org/2000/svg";
-        var XLINK = "http://www.w3.org/1999/xlink";
-        var LED_SPEED = 430;
-        var ledWires = [
-          { id: "w-hub-queue",     n: 3, color: "#A78BFA", haloR: 9,  coreR: 3.4 },
-          { id: "w-queue-sent",    n: 3, color: "#22D3EE", haloR: 9,  coreR: 3.4 },
-          { id: "w-sent-muse",     n: 3, color: "#22D3EE", haloR: 9,  coreR: 3.4 },
-          { id: "w-beam",          n: 3, color: "#FFFFFF", haloR: 11, coreR: 4.4 },
-          { id: "w-creating-done", n: 2, color: "#4ADE80", haloR: 9,  coreR: 3.4 },
-          { id: "w-done-return",   n: 3, color: "#4ADE80", haloR: 9,  coreR: 3.4 },
-          { id: "w-return-muse",   n: 3, color: "#F59E0B", haloR: 9,  coreR: 3.4 }
-        ];
-        SIG_FEATURE_KEYS.forEach(function (key) {
-          if ((fc[key] || 0) > 0) ledWires.push({ id: MCP_AGENT_WIRE[key], n: 2, color: MCP_FEATURE_COLORS[key], haloR: 9, coreR: 3.4 });
-        });
-        if (sub.content > 0) ledWires.push({ id: "w-sub-write", n: 1, color: "#C084FC", haloR: 9, coreR: 3.4, dur: 0.5 });
-        if (sub.image > 0) ledWires.push({ id: "w-sub-web", n: 1, color: "#FB923C", haloR: 9, coreR: 3.4, dur: 0.5 });
-        if (c.error > 0) ledWires.push({ id: "w-error-creating", n: 2, color: "#F87171", haloR: 9, coreR: 3.4 });
-        if (c.completed > 0) ledWires.push({ id: "w-done-hub", n: 2, color: "#A78BFA", haloR: 9, coreR: 3.4 });
-        ledWires.forEach(function (w) {
-          var path = document.getElementById(w.id);
-          if (!path) return;
-          var len = path.getTotalLength();
-          var dur = w.dur ? w.dur : len / LED_SPEED;
-          for (var k = 0; k < w.n; k++) {
-            var halo = document.createElementNS(NS, "circle");
-            halo.setAttribute("r", w.haloR);
-            halo.setAttribute("fill", w.color);
-            halo.setAttribute("opacity", "0.38");
-            var core = document.createElementNS(NS, "circle");
-            core.setAttribute("r", w.coreR);
-            core.setAttribute("fill", "#FFFFFF");
-            core.setAttribute("opacity", "0.95");
-            [halo, core].forEach(function (el) {
-              if (sigReducedMotion) {
-                var pt = path.getPointAtLength(len * (k + 0.5) / w.n);
-                el.setAttribute("cx", pt.x); el.setAttribute("cy", pt.y);
-              } else {
-                var am = document.createElementNS(NS, "animateMotion");
-                am.setAttribute("dur", dur.toFixed(3) + "s");
-                am.setAttribute("begin", (-(dur * k / w.n)).toFixed(3) + "s");
-                am.setAttribute("repeatCount", "indefinite");
-                var mp = document.createElementNS(NS, "mpath");
-                mp.setAttribute("href", "#" + w.id);
-                mp.setAttributeNS(XLINK, "xlink:href", "#" + w.id);
-                am.appendChild(mp);
-                el.appendChild(am);
-              }
-              layer.appendChild(el);
-            });
-          }
-        });
-      }
-      /* Vẽ tối đa 4 thẻ nhiệm vụ vào cột "AI tạo" bên trái đồ thị (hình học
-         đúng demo: thẻ x 40–308, cao 140, cách nhau 153, thẻ đầu y 218).
-         Bấm thẻ thì mở đúng màn hình tính năng đó. */
-      function mcpPanelCard(t, y) {
-        var NS = "http://www.w3.org/2000/svg";
-        var g = document.createElementNS(NS, "g");
-        g.setAttribute("class", "mcp-task");
-        g.setAttribute("data-mcp-go", t.feature || "");
-        g.setAttribute("role", "button");
-        g.setAttribute("tabindex", "0");
-        function rect(x, yy, w, h, rx, fill, stroke) {
-          var r = document.createElementNS(NS, "rect");
-          r.setAttribute("x", x); r.setAttribute("y", yy);
-          r.setAttribute("width", w); r.setAttribute("height", h);
-          r.setAttribute("rx", rx); r.setAttribute("fill", fill);
-          if (stroke) r.setAttribute("stroke", stroke);
-          r.setAttribute("stroke-width", "1.1");
-          g.appendChild(r);
-          return r;
-        }
-        function text(x, yy, str, size, weight, fill) {
-          var el = document.createElementNS(NS, "text");
-          el.setAttribute("x", x); el.setAttribute("y", yy);
-          el.setAttribute("font-size", size); el.setAttribute("font-weight", weight);
-          el.setAttribute("fill", fill);
-          el.textContent = str;
-          g.appendChild(el);
-          return el;
-        }
-        rect(40, y, 268, 140, 9, "#1A1A3E", "#2E2E63");
-        var lines = mcpWrapTitle(displayTaskTitle(t));
-        text(56, y + 37, lines[0], "15", "700", "#F4F4FA");
-        if (lines[1]) text(56, y + 59, lines[1], "15", "700", "#F4F4FA");
-        var meta = mcpTaskMeta(t);
-        var metaLine = [meta.project, meta.words].filter(Boolean).join(" · ");
-        text(56, y + 86, metaLine, "12.5", "600", "#C9CBE8");
-        var ai = (t.payload && t.payload.ai) || "";
-        var owner = (ai ? ai + " · " : "") + (t.user_name || "");
-        text(56, y + 106, owner, "11.5", "400", "#8F93BD");
-        var pct = Math.max(0, Math.min(100, t.progress || 0));
-        rect(56, y + 118, 176, 6, 3, "#26264D");
-        rect(56, y + 118, Math.round(176 * pct / 100), 6, 3, "#22D3EE");
-        text(242, y + 125, pct + "%", "13", "800", "#F4F4FA");
-        return g;
-      }
-      function mcpRenderPanelTasks(items, total) {
-        var layer = document.getElementById("mcpPanelTasks");
-        var empty = document.getElementById("mcpPanelEmpty");
-        var more = document.getElementById("mcpPanelMore");
-        var head = document.getElementById("mcpPanelCount");
-        if (head) head.textContent = total + " " + (MCP_PANEL_LABELS[SIG_FILTER] || "đang chạy");
-        if (empty) empty.style.display = total ? "none" : "";
-        if (more) {
-          if (total > 4) {
-            more.style.display = "";
-            var mt = document.getElementById("mcpPanelMoreText");
-            if (mt) mt.textContent = "…và " + (total - 4) + " nhiệm vụ nữa — mở màn hình tính năng để xem hết";
-          } else more.style.display = "none";
-        }
-        if (!layer) return;
-        while (layer.firstChild) layer.removeChild(layer.firstChild);
-        items.forEach(function (t, i) {
-          layer.appendChild(mcpPanelCard(t, 218 + i * 153));
-        });
-      }
-      /* Pill báo đang lọc trong đồ thị (bấm để bỏ lọc). */
-      function mcpUpdatePill() {
-        var pill = document.getElementById("mcpFilterPill");
-        if (!pill) return;
-        if (SIG_FILTER === "running") { pill.style.display = "none"; return; }
-        var label = SIG_FILTER_NAMES[SIG_FILTER] || "";
-        var txt = document.getElementById("mcpFilterPillText");
-        if (txt) txt.textContent = "Lọc: " + label;
-        pill.style.display = "";
-        try {
-          var rect = document.getElementById("mcpPillRect");
-          var xEl = document.getElementById("mcpPillX");
-          if (rect && xEl && txt && txt.getComputedTextLength) {
-            var w = Math.max(144, Math.ceil(txt.getComputedTextLength()) + 52);
-            rect.setAttribute("width", w);
-            xEl.setAttribute("x", 164 + w - 14);
-          }
-        } catch (e) { /* Đo chữ lỗi thì giữ kích thước mặc định. */ }
-      }
-      /* Yêu cầu 44: lọc CHỈ cho cột "AI tạo" trong đồ thị (tối đa 4 thẻ) —
-         danh sách HTML bên dưới đã bỏ, nhưng vòng trạng thái vẫn cần lọc
-         panel, nên hàm này giữ lại (bỏ nhánh lọc theo tính năng). */
-      function sigFilteredTasks() {
-        var want = SIG_FILTERS[SIG_FILTER] || SIG_FILTERS.running;
-        var out = sigBoardTasks().filter(function (t) {
-          if (want.indexOf(t.status) === -1) return false;
-          return true;
-        });
-        /* YC45: Hàng chờ hiển thị theo thứ tự tới trước làm trước (FIFO —
-           cũ nhất trước); các trạng thái khác giữ mới nhất trước như API trả. */
-        if (SIG_FILTER === "waiting") {
-          out.sort(function (a, b) {
-            var d = new Date(a.created_at) - new Date(b.created_at);
-            return d || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-          });
-        }
-        return out;
-      }
-      function renderSignalBoard(d) {
-        var board = document.getElementById("signalBoard");
-        if (!board) return;
-        if (d) AppState.dashData = d;
-        /* YC45: bảng chung — số liệu lấy từ /api/board (toàn app) khi đã có;
-           chưa có thì dùng số liệu dashboard (phạm vi người xem) như trước. */
-        var c = sigCounts(AppState.boardData || AppState.dashData);
-        var fc = sigFeatCounts();
-        var sub = mcpSubCounts();
-        mcpUpdateCounts(c, fc, sub);
-        mcpBuildLeds(c, fc, sub);
-        var items = sigFilteredTasks();
-        mcpRenderPanelTasks(items.slice(0, 4), items.length);
-        mcpUpdatePill();
-      }
-      function signalMarkOk() {
-        var live = document.getElementById("sigLive");
-        var txt = document.getElementById("sigLiveText");
-        var upd = document.getElementById("sigUpdated");
-        if (live) { live.classList.remove("paused"); live.classList.remove("stale"); }
-        if (txt) txt.textContent = "Đang live";
-        if (upd) {
-          var now = new Date();
-          upd.textContent = "Cập nhật lần cuối " + ("0" + now.getHours()).slice(-2) + ":" + ("0" + now.getMinutes()).slice(-2) + ":" + ("0" + now.getSeconds()).slice(-2);
-        }
-      }
-      function signalMarkPaused() {
-        var live = document.getElementById("sigLive");
-        var txt = document.getElementById("sigLiveText");
-        if (live) { live.classList.add("paused"); live.classList.remove("stale"); }
-        if (txt) txt.textContent = "Đã tạm dừng (tab đang ẩn)";
-      }
-      function signalMarkError() {
-        var live = document.getElementById("sigLive");
-        var txt = document.getElementById("sigLiveText");
-        if (live) { live.classList.add("stale"); live.classList.remove("paused"); }
-        if (txt) txt.textContent = "Mất kết nối — sẽ thử lại";
-      }
       /* Yêu cầu 43: chống 2 nhịp poll chồng nhau — nhịp trước chưa xong thì
          bỏ nhịp sau, tránh fetch chậm về sau ghi đè dữ liệu mới bằng dữ
-         liệu cũ (số bảng mới nhưng panel/danh sách cũ). */
-      var sigTickBusy = false;
-      function signalTick() {
+         liệu cũ (số liệu mới nhưng danh sách cũ). */
+      var TASK_POLL_MS = 15000; // Poll 15 giây/nhịp — giảm lag do gọi dữ liệu.
+      var pollTimer = null;
+      var pollBusy = false;
+      function pollTasks() {
         if (!AppState.me || document.hidden || !window.AppBackend) return;
-        if (sigTickBusy) return;
-        sigTickBusy = true;
-        /* YC45: bảng chung — lấy dữ liệu bảng toàn app (/api/board) trước,
-           rồi mới lấy danh sách nhiệm vụ (phạm vi người xem) cho màn tính
-           năng. Lỗi board thì giữ dữ liệu bảng cũ. */
-        /* M5 (30/11): /api/board yêu cầu đăng nhập — khách link (role 'link')
-           gọi sẽ 401, chỉ thêm noise console mà không có dữ liệu (bảng của
-           khách link vẽ từ danh sách nhiệm vụ local, như trước). Bỏ qua lần
-           gọi này, vẫn lấy /api/tasks bên dưới. */
-        var boardCall = (AppState.me && AppState.me.role === "link")
-          ? Promise.resolve(null)
-          : window.AppBackend.api("/api/board");
-        boardCall.then(function (res) {
-          if (res && res.ok) {
-            AppState.boardData = res;
-            AppState.boardTasks = res.tasks || [];
-            renderSignalBoard();
-          }
-        })
-          .catch(function () { /* Giữ dữ liệu bảng cũ. */ })
-          .then(function () { return window.AppBackend.api("/api/tasks?limit=500"); })
+        if (pollBusy) return;
+        pollBusy = true;
+        window.AppBackend.api("/api/tasks?limit=500")
           .then(function (res) { AppState.tasks = res.tasks || []; })
           .catch(function () { /* Giữ danh sách cũ, vẫn thử tải dashboard. */ })
           .then(function () {
             /* Yêu cầu 43: % Luna đẩy về phải hiện cả trên màn tính năng —
-               vẽ lại danh sách màn tính năng sau mỗi nhịp (chỉ màn đổi),
-               không chỉ vẽ bảng. Ngoài Dashboard thì chỉ lấy nhiệm vụ,
-               không lấy dashboard (đỡ 1 request/nhịp). */
+               vẽ lại danh sách màn tính năng sau mỗi nhịp (chỉ màn đổi).
+               Ngoài Dashboard thì chỉ lấy nhiệm vụ, không lấy dashboard
+               (đỡ 1 request/nhịp). */
             if (window.AppBackend.renderFeatureLists) window.AppBackend.renderFeatureLists();
             /* Yêu cầu 45 (sửa luật 17/11/2026): nhiệm vụ vừa được đẩy từ Hàng
                chờ lên Đang tạo thì chạy mô phỏng ngay trong phiên này — không
@@ -5991,62 +5296,21 @@ input[type="radio"]{ accent-color:var(--teal); }
             });
             if (currentScreen === "dashboard") return window.AppBackend.refreshDashboard();
           })
-          .then(function () { sigTickBusy = false; }, function () { sigTickBusy = false; });
+          .then(function () { pollBusy = false; }, function () { pollBusy = false; });
       }
-      function startSignalPolling() {
-        if (sigTimer || !AppState.me) return;
-        signalTick();
-        sigTimer = setInterval(signalTick, SIG_POLL_MS);
+      function startTaskPolling() {
+        if (pollTimer || !AppState.me) return;
+        pollTasks();
+        pollTimer = setInterval(pollTasks, TASK_POLL_MS);
       }
-      function stopSignalPolling() {
-        if (sigTimer) { clearInterval(sigTimer); sigTimer = null; }
+      function stopTaskPolling() {
+        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
       }
-      function wireSignalBoard() {
-        if (sigWired) return;
-        sigWired = true;
-        var board = document.getElementById("signalBoard");
-        if (!board) return;
-        board.addEventListener("click", function (e) {
-          var card = e.target && e.target.closest ? e.target.closest("[data-mcp-go]") : null;
-          if (card) { go(card.getAttribute("data-mcp-go")); return; } // Bấm thẻ nhiệm vụ: mở đúng màn hình tính năng
-          var hub = e.target && e.target.closest ? e.target.closest("#mcpHubNode") : null;
-          if (hub) { // Bấm vòng chỉ huy: về chế độ xem mặc định
-            SIG_FILTER = "running";
-            renderSignalBoard();
-            return;
-          }
-          var pill = e.target && e.target.closest ? e.target.closest("#mcpFilterPill") : null;
-          if (pill) { // Bấm pill ✕: bỏ lọc
-            SIG_FILTER = "running";
-            renderSignalBoard();
-            return;
-          }
-          var feat = e.target && e.target.closest ? e.target.closest(".mcp-agent") : null;
-          if (feat) { // Yêu cầu 44: bấm vòng tính năng mở thẳng màn hình tính năng đó (không lọc nữa)
-            go(feat.getAttribute("data-feature"));
-            return;
-          }
-          var st = e.target && e.target.closest ? e.target.closest(".mcp-status") : null;
-          if (st) { // Bấm vòng trạng thái: lọc cột AI tạo theo trạng thái (bấm lại vòng đang chọn để bỏ)
-            var f = MCP_STATUS_FILTER[st.getAttribute("data-status")] || "running";
-            if (f === SIG_FILTER) SIG_FILTER = "running";
-            else SIG_FILTER = f;
-            renderSignalBoard();
-            return;
-          }
-        });
-        board.addEventListener("keydown", function (e) {
-          if (e.key !== "Enter" && e.key !== " ") return;
-          var t = e.target && e.target.closest ? e.target.closest(".mcp-agent,.mcp-status,#mcpHubNode,#mcpFilterPill,[data-mcp-go]") : null;
-          if (t) { e.preventDefault(); t.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
-        });
-        document.addEventListener("visibilitychange", function () {
-          if (document.hidden) { stopSignalPolling(); signalMarkPaused(); }
-          else if (AppState.me) { startSignalPolling(); }
-        });
-      }
-      wireSignalBoard();
-
+      /* Tạm dừng poll khi tab ẩn, chạy lại khi tab hiện. */
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) { stopTaskPolling(); }
+        else if (AppState.me) { startTaskPolling(); }
+      });
 
       function setViewMode(mode, silent) {
         VIEW_MODE = mode === "staff" ? "staff" : mode === "link" ? "link" : "admin";
@@ -6067,17 +5331,17 @@ input[type="radio"]{ accent-color:var(--teal); }
         var bannerShort = document.getElementById("viewBannerShort");
         if (bannerShort) {
           bannerShort.innerHTML = staff
-            ? '<span class="vb-mode">Đang xem: Nhân viên — ' + escHtml(displayName) + '</span> — chỉ thấy việc của mình (trừ Bảng tín hiệu chung)'
+            ? '<span class="vb-mode">Đang xem: Nhân viên — ' + escHtml(displayName) + '</span> — chỉ thấy việc của mình'
             : linkMode
             ? '<span class="vb-mode">Đang xem: Văn phòng chung — ' + escHtml(displayName) + '</span> — vào bằng link, bảng việc chung cho cả đội · Mật khẩu/key chỉ có trong Phòng riêng (mã PIN)'
-            : '<span class="vb-mode">Đang xem: Admin</span> — xem tất cả · Nhân viên chỉ thấy việc của mình · Bảng tín hiệu chung cho cả đội';
+            : '<span class="vb-mode">Đang xem: Admin</span> — xem tất cả · Nhân viên chỉ thấy việc của mình';
         }
         if (banner) {
           banner.innerHTML = staff
-            ? '<span class="vb-mode">Đang xem: Nhân viên — ' + escHtml(displayName) + '</span> — Giao diện này <b>chỉ hiện nhiệm vụ của chính bạn</b>; nhiệm vụ của nhân viên khác đã ẩn, mục <b>Quản lý tài khoản bị ẩn hẳn</b> và số liệu Dashboard chỉ tính phần việc của bạn (trừ Bảng tín hiệu chung — cả đội đều thấy). Quy tắc của app: <b>mỗi nhân viên đăng nhập chỉ thấy việc của mình, không thấy việc của người khác — chỉ admin mới thấy tất cả.</b>'
+            ? '<span class="vb-mode">Đang xem: Nhân viên — ' + escHtml(displayName) + '</span> — Giao diện này <b>chỉ hiện nhiệm vụ của chính bạn</b>; nhiệm vụ của nhân viên khác đã ẩn, mục <b>Quản lý tài khoản bị ẩn hẳn</b> và số liệu Dashboard chỉ tính phần việc của bạn. Quy tắc của app: <b>mỗi nhân viên đăng nhập chỉ thấy việc của mình, không thấy việc của người khác — chỉ admin mới thấy tất cả.</b>'
             : linkMode
             ? '<span class="vb-mode">Đang xem: Văn phòng chung — ' + escHtml(displayName) + '</span> — Ai có link đều vào được văn phòng này, <b>không đăng ký, không đăng nhập</b>; bảng việc là <b>chung cho cả đội</b>, việc gắn theo <b>tên hiển thị</b>. Mật khẩu web khách, key API và kết nối GSC/Canva <b>không nằm ở khu vực chung</b> — chỉ Admin mở được bằng mã PIN ở mục <b>Phòng riêng</b>.'
-            : '<span class="vb-mode">Đang xem: Admin</span> — Admin thấy <b>tất cả nhiệm vụ của mọi nhân viên</b>, mục “Quản lý tài khoản” (duyệt tài khoản, giới hạn lượt dùng, danh sách thành viên) và số liệu toàn app. Bảng tín hiệu là chung cho cả đội. Quy tắc của app: <b>mỗi nhân viên đăng nhập chỉ thấy việc của mình, không thấy việc của người khác — chỉ admin mới thấy tất cả.</b>';
+            : '<span class="vb-mode">Đang xem: Admin</span> — Admin thấy <b>tất cả nhiệm vụ của mọi nhân viên</b>, mục “Quản lý tài khoản” (duyệt tài khoản, giới hạn lượt dùng, danh sách thành viên) và số liệu toàn app. Quy tắc của app: <b>mỗi nhân viên đăng nhập chỉ thấy việc của mình, không thấy việc của người khác — chỉ admin mới thấy tất cả.</b>';
         }
         updateDashStats();
         if (typeof closeDash === "function") closeDash();
@@ -6638,7 +5902,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           refreshDashboard();
           /* Yêu cầu 43: poll nhiệm vụ chạy mọi màn (chỉ dừng khi tab ẩn) để
              % Luna đẩy về hiện cả trên màn tính năng — không chỉ Dashboard. */
-          startSignalPolling();
+          startTaskPolling();
           if (AppState.me && AppState.me.role === "admin") loadAdminUsers();
         }
         function refreshQuota() {
@@ -6653,9 +5917,6 @@ input[type="radio"]{ accent-color:var(--teal); }
         function loadTasks() {
           return api("/api/tasks?limit=500").then(function (res) {
             AppState.tasks = res.tasks || [];
-            /* Yêu cầu 32: nhiệm vụ vừa tải xong thì vẽ lại bảng tín hiệu
-               (nếu dashboard đã có số liệu) — không đụng danh sách từng tính năng. */
-            if (AppState.dashData) renderSignalBoard(AppState.dashData);
             featListSig = {}; /* loadTasks luôn vẽ lại hết (vd nút Canva đổi theo trạng thái kết nối). */
             renderFeatureLists();
             AppState.tasks.filter(function (t) { return t.status === "running"; }).forEach(function (t) { window.AppRuntime.resumeTask(t); });
@@ -6839,15 +6100,11 @@ input[type="radio"]{ accent-color:var(--teal); }
             updateDashStats();
             /* Yêu cầu 31: khối thống kê theo dự án chỉ có ở response của Admin. */
             if (d.projectStats && AppState.me && AppState.me.role === "admin") initProjectStats(d.projectStats);
-            /* Yêu cầu 32: bảng tín hiệu live — vẽ lại từ số liệu vừa tải. */
-            renderSignalBoard(d);
-            signalMarkOk();
             var cur = screenData(currentScreen);
             if (cur) { dockStats.innerHTML = cur.stats; dockDetail.innerHTML = cur.detail; }
             applyFilter(searchInput.value);
           }).catch(function () {
             /* M6: API lỗi thì báo rõ, không để số mẫu hiện như số thật. */
-            signalMarkError();
             var liveChipErr = document.getElementById("liveChip");
             if (liveChipErr) {
               liveChipErr.innerHTML = '<span class="live-dot"></span>Không tải được số liệu — bấm để thử lại';
@@ -7625,8 +6882,8 @@ input[type="radio"]{ accent-color:var(--teal); }
           if (li) runSimulation(li, task, task.payload || {}, task.progress || 0);
         }
         /* ---- Yêu cầu 33 + 41: poll tiến độ thật của Thiết kế hình ảnh ----
-           Không có luồng refresh danh sách định kỳ ngoài Dashboard (signal board
-           chỉ poll khi ở màn Dashboard) nên riêng 'anh' cần poller của mình.
+           Không có luồng refresh danh sách định kỳ ngoài Dashboard (pollTasks
+           chỉ refresh Dashboard khi đang ở Dashboard) nên riêng 'anh' cần poller của mình.
            Yêu cầu 41 (giảm lag do gọi dữ liệu): 15 giây/nhịp (trước đây 5 giây);
            bỏ qua nhịp khi tab đang ẩn hoặc không còn ở màn hình Thiết kế hình
            ảnh; chỉ lấy nhiệm vụ đang chạy (?status=running, limit=10) thay vì
@@ -7794,6 +7051,7 @@ input[type="radio"]{ accent-color:var(--teal); }
             line("Dự án", selText("anh-project")); line("Loại hình ảnh", type); line("Tên / tiêu đề ảnh", d.img.name);
             line("Kích thước", (w && h) ? w + " × " + h + " px" : ""); line("Phong cách", d.img.style);
             line("Số lượng", d.img.count); line("Mô tả chi tiết", d.img.desc);
+          }
           return d;
         }
 
@@ -8014,9 +7272,8 @@ input[type="radio"]{ accent-color:var(--teal); }
         function closeOverlay() { if (overlay) overlay.hidden = true; }
 
         /* ---- Tạo nhiệm vụ qua API + chạy tiến độ ---- */
-        /* Giới hạn ảnh đính kèm Design Web (Yêu cầu 28): ảnh thật tối đa 6, ảnh
-           tham khảo tối đa 4, mỗi ảnh ≤ 5MB, chỉ nhận file ảnh. */
-        var MAX_PHOTOS_CLIENT = 6;
+        /* Giới hạn ảnh đính kèm (Yêu cầu 33): ảnh tham khảo tối đa 4,
+           mỗi ảnh ≤ 5MB, chỉ nhận file ảnh. */
         var MAX_PHOTOS_REF = 4;
         var MAX_PHOTO_MB = 5;
         function validatePhotoFiles(items, max, label) {
