@@ -2214,6 +2214,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .chat-invite .invite-chip button{ border:0; background:none; font-size:16px; line-height:1; cursor:pointer; color:var(--muted); }
 .chat-invite .hint{ margin:8px 0 0; }
 .chat-thread-empty{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; color:var(--muted); }
+.chat-thread-empty[hidden]{ display:none; }
 .chat-thread-empty h3{ color:var(--ink); margin:12px 0 4px; }
 .chat-msgs{ flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; }
 .msg{ display:flex; gap:8px; max-width:78%; margin-bottom:10px; align-items:flex-start; }
@@ -2242,6 +2243,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .chat-file-ic{ font-size:20px; }
 .chat-file-open{ color:var(--teal); font-weight:600; font-size:13px; white-space:nowrap; }
 .chat-drop{ position:absolute; inset:0; z-index:20; background:rgba(15,181,163,.12); border:2px dashed var(--teal); border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700; color:var(--teal); pointer-events:none; }
+.chat-drop[hidden]{ display:none; }
 .chat-staged{ display:flex; flex-wrap:wrap; gap:8px; padding:10px 16px 0; }
 .chat-staged[hidden]{ display:none; }
 .staged-item{ display:inline-flex; align-items:center; gap:8px; padding:6px 8px; border:1px solid var(--line); border-radius:12px; background:var(--card); font-size:12.5px; max-width:100%; }
@@ -9776,6 +9778,13 @@ input[type="radio"]{ accent-color:var(--teal); }
         for (var j = 0; j < chatLinkedCache.length; j++) {
           if (names.indexOf(chatLinkedCache[j]) < 0) names.push(chatLinkedCache[j]);
         }
+        /* Người đã gửi tin trong phòng hiện tại cũng là thành viên để tag —
+           kể cả khi họ chưa nối Muse vào app (vd Diễm Quỳnh trên preview,
+           nơi muse_links chưa có tên cô ấy nhưng lịch sử phòng có tin của cô ấy). */
+        for (var k = 0; k < chatMsgsCache.length; k++) {
+          var sn = chatMsgsCache[k].sender_name;
+          if (sn && names.indexOf(sn) < 0) names.push(sn);
+        }
         return names;
       }
       function chatRenderMentions(text) {
@@ -10185,11 +10194,17 @@ input[type="radio"]{ accent-color:var(--teal); }
         if (!input) return;
         var mq = chatMentionQuery();
         if (!mq) return;
-        var pos = input.selectionStart || 0;
+        /* Thay đúng đoạn "@<từ đang gõ>" bằng "@Tên " — không dựa vào
+           selectionStart (bấm chuột vào gợi ý có thể làm mất vị trí con trỏ),
+           và chỉ thêm khoảng trắng khi sau đó chưa có sẵn khoảng trắng. */
         var v = input.value || "";
-        input.value = v.slice(0, mq.at) + "@" + name + " " + v.slice(pos);
+        var end = mq.at + 1 + mq.q.length;
+        var after = v.slice(end);
+        var sep = (after === "" || after.charAt(0) === " " || after.charAt(0) === "\n") ? "" : " ";
+        var inserted = "@" + name + sep;
+        input.value = v.slice(0, mq.at) + inserted + after;
         input.focus();
-        var np = mq.at + name.length + 2;
+        var np = mq.at + inserted.length;
         try { input.setSelectionRange(np, np); } catch (e) {}
         chatHideMention();
       }

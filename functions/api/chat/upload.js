@@ -35,7 +35,15 @@ export async function onRequestPost(context) {
   }
   const file = form.get('file');
   if (!file || typeof file === 'string' || !file.name) {
-    return err('Thiếu file tải lên.', 400);
+    // Chẩn đoán tạm (01/12): QA báo tải file lỗi đúng câu này dù client đã
+    // chọn file — ghi lại nội dung form thật nhận được để tìm nguyên nhân.
+    const dbg = [];
+    try {
+      for (const [k, v] of form.entries()) {
+        dbg.push(k + ':' + typeof v + ':' + (v && v.name ? 'file:' + v.name + ':' + v.size : String(v).slice(0, 40)));
+      }
+    } catch (e) { dbg.push('iter-err:' + e.message); }
+    return err('Thiếu file tải lên. [debug ct=' + (context.request.headers.get('Content-Type') || '') + ' keys=' + dbg.join(' | ') + ']', 400);
   }
   const room = String(form.get('room') || '').trim();
   if (!parseRoom(room)) return err('Phòng không hợp lệ.', 400);
