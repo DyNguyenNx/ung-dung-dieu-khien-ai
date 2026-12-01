@@ -2208,9 +2208,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
    đẹp, rê chuột tới không mất. Đặt -26px (chỉ chồng 2px lên viền padding,
    không che chữ): chồng 2px này giữ đường rê chuột luôn nằm trong vùng
    hover của tin nhắn nên icon không biến mất giữa đường (lỗi -34px cũ:
-   nút nằm hẳn ngoài .msg, rê sang là mất hover). */
-.msg-reply-btn{ position:absolute; top:50%; right:-26px; transform:translateY(-50%); width:28px; height:28px; border-radius:50%; border:0; background:var(--card); color:var(--muted); box-shadow:0 1px 4px rgba(10,40,70,.18); cursor:pointer; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; padding:0; z-index:2; }
-.msg-reply-btn svg{ width:15px; height:15px; }
+   nút nằm hẳn ngoài .msg, rê sang là mất hover).
+   SỬA 01/12 (anh chê icon xấu 19:38): icon cũ là mũi tên góc vuông Feather,
+   nút nền tròn trắng có bóng — nhìn nặng, không đẹp như icon trả lời trên
+   side chat. Đổi sang icon ↩ cong mềm, nét mảnh (stroke 1.7, 18px), nút
+   TRẦN không nền không bóng như icon trên side chat, rê chuột mới đổi teal. */
+.msg-reply-btn{ position:absolute; top:50%; right:-26px; transform:translateY(-50%); width:28px; height:28px; border-radius:50%; border:0; background:transparent; color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; padding:0; z-index:2; }
+.msg-reply-btn svg{ width:18px; height:18px; }
 .msg:hover .msg-reply-btn{ opacity:1; pointer-events:auto; }
 .msg-reply-btn:hover{ color:var(--teal); }
 .msg.mine .msg-reply-btn{ right:auto; left:-26px; }
@@ -10169,7 +10173,7 @@ input[type="radio"]{ accent-color:var(--teal); }
             ((grouped || mine) ? "" : '<div class="mname">' + esc(m.sender_name) + "</div>") +
             '<div class="bubble">' +
             (m.reply_to ? chatReplyQuoteHtml(m) : "") +
-            '<button type="button" class="msg-reply-btn" data-reply-id="' + esc(m.id) + '" aria-label="Trả lời tin nhắn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button>' +
+            '<button type="button" class="msg-reply-btn" data-reply-id="' + esc(m.id) + '" aria-label="Trả lời tin nhắn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 3.5 12 9 17"/><path d="M3.5 12H13a7 7 0 0 1 7 7v1"/></svg></button>' +
             (m.attachment ? chatAttachHtml(m.attachment) : "") +
             (m.body ? '<div class="mtext">' + chatRenderMentions(m.body).replace(/\n/g, "<br>") + "</div>" : "") +
             "</div>" +
