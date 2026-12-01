@@ -134,8 +134,8 @@ function formatBriefWork(task, owner) {
     '—',
     'Brief đầy đủ lấy qua: GET /api/luna/pending (kèm secret).',
     'Trả kết quả: POST /api/luna/delivery {task_id, kind, text, link?}.',
-    'kind "posted" = Luna đã tự đăng lên web/page thật (kèm link bài đã đăng).',
-    'kind "content" = Luna trả nội dung hoàn chỉnh để nhân viên tự đăng.',
+    'kind "posted" = Mỹ Linh đã tự đăng lên web/page thật (kèm link bài đã đăng).',
+    'kind "content" = Mỹ Linh trả nội dung hoàn chỉnh để nhân viên tự đăng.',
   ].filter(Boolean);
   return cut(rows.join('\n'), MAX_BRIEF_CHARS);
 }
@@ -227,8 +227,8 @@ export async function notifyDelivery(env, task, version, kind) {
 export async function notifyRevision(env, task, note, byName) {
   const feature = task.feature || 'designweb';
   const hint = (feature === 'web' || feature === 'page')
-    ? 'Luna lấy brief + kết quả cũ qua GET /api/luna/pending (kèm secret) rồi trả kết quả mới qua POST /api/luna/delivery {kind, text}.'
-    : 'Luna lấy brief + bản cũ qua GET /api/luna/pending (kèm secret) rồi trả bản mới qua POST /api/luna/delivery.';
+    ? 'Mỹ Linh lấy brief + kết quả cũ qua GET /api/luna/pending (kèm secret) rồi trả kết quả mới qua POST /api/luna/delivery {kind, text}.'
+    : 'Mỹ Linh lấy brief + bản cũ qua GET /api/luna/pending (kèm secret) rồi trả bản mới qua POST /api/luna/delivery.';
   const text = `✏️ Yêu cầu chỉnh sửa cho nhiệm vụ “${task.title}” (mã: ${task.id}).\n${byName ? 'Người gửi: ' + byName + '\n' : ''}Nội dung: ${cut(note, 800)}\n${hint}`;
   return sendTelegramMessage(env, text);
 }

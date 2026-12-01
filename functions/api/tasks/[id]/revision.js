@@ -50,6 +50,6 @@ export async function onRequestPost(context) {
   // Thông báo cho anh Dy (best-effort — Luna lấy ghi chú qua /api/luna/pending).
   await notifyRevision(context.env, { id: row.id, title: row.title, feature: row.feature }, note, user.name || '').catch(() => {});
   return json({ ok: true, task_id: row.id, status: revStatus, message: revStatus === 'waiting'
-    ? 'Đã gửi yêu cầu chỉnh sửa cho Thư Ký Mỹ Linh — AI đang bận nên việc xếp hàng chờ, Luna làm khi tới lượt.'
+    ? 'Đã gửi yêu cầu chỉnh sửa cho Thư Ký Mỹ Linh — AI đang bận nên việc xếp hàng chờ, Mỹ Linh làm khi tới lượt.'
     : 'Đã gửi yêu cầu chỉnh sửa cho Thư Ký Mỹ Linh — chờ kết quả mới.' });
 }

@@ -5,7 +5,7 @@
 // passed = cả 5 mục true.
 // - !passed và rounds < 3 → status='waiting' (trả lại làm lại).
 // - !passed và rounds >= 3 → {ok, rounds, passed:false,
-//   rewrite_original_prompt:true} — Luna viết lại prompt gốc, không giao
+//   rewrite_original_prompt:true} — Mỹ Linh viết lại prompt gốc, không giao
 //   lại mãi. Status giữ nguyên 'review' để frontend hiện trạng thái chờ
 //   viết lại prompt.
 // - passed → giữ status='review' (duyệt qua endpoint approve hiện có).
@@ -35,7 +35,7 @@ export async function onRequestPost(context) {
   const prevScores = parseReviewScores(row);
   const prevPassed = prevScores ? SCORE_KEYS.every((k) => prevScores[k] === true) : false;
   if (prevRounds >= MAX_REVIEW_ROUNDS && !prevPassed) {
-    return err('Đã hết 3 vòng sửa — Luna viết lại prompt gốc rồi mới chấm lại.', 400);
+    return err('Đã hết 3 vòng sửa — Mỹ Linh viết lại prompt gốc rồi mới chấm lại.', 400);
   }
   const scores = {};
   for (const k of SCORE_KEYS) scores[k] = scoresIn[k] === true;
@@ -50,7 +50,7 @@ export async function onRequestPost(context) {
   const out = { ok: true, task_id: context.params.id, rounds, passed };
   if (!passed && rounds >= MAX_REVIEW_ROUNDS) {
     out.rewrite_original_prompt = true;
-    out.message = 'Đã trả lại đủ 3 vòng — Luna viết lại prompt gốc, không giao lại mãi.';
+    out.message = 'Đã trả lại đủ 3 vòng — Mỹ Linh viết lại prompt gốc, không giao lại mãi.';
   } else if (!passed) {
     out.message = `Chưa đạt — trả lại làm lại (vòng ${rounds}/3).`;
   } else {

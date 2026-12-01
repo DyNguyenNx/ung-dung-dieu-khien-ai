@@ -48,7 +48,7 @@ export async function onRequestGet(context) {
     || (siteLabel && w.address === siteLabel));
   if (!site) return err('Không tìm thấy website này trong danh sách đã lưu của nhân viên.', 404);
   if (!site.admin_pass_enc) {
-    return err('Website này chưa lưu mật khẩu admin — Luna trả nội dung để nhân viên tự đăng.', 404);
+    return err('Website này chưa lưu mật khẩu admin — Mỹ Linh trả nội dung để nhân viên tự đăng.', 404);
   }
   let adminPass;
   try {

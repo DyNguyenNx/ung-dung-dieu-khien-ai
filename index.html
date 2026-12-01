@@ -2947,7 +2947,7 @@ input[type="radio"]{ accent-color:var(--teal); }
                   <div class="field full">
                     <label for="vb-prompt">Prompt <span class="req">*</span></label>
                     <textarea id="vb-prompt" rows="4" placeholder="vd: Video giới thiệu phần mềm Piano 30 giây, dọc 720×1280, không nhạc, motion graphics theo kịch bản — Cô Ngọc Minh hướng dẫn từng bước, giọng đọc ấm, chữ lớn rõ ràng, không lỗi chính tả."></textarea>
-                    <p class="hint" style="margin:6px 0 0;">1 video chỉ có 1 prompt hiện hành. Luna sửa prompt thì bản mới thay thế bản cũ (bản cũ chỉ giữ trong lịch sử để đối chiếu).</p>
+                    <p class="hint" style="margin:6px 0 0;">1 video chỉ có 1 prompt hiện hành. Mỹ Linh sửa prompt thì bản mới thay thế bản cũ (bản cũ chỉ giữ trong lịch sử để đối chiếu).</p>
                   </div>
 
                   <div class="vb-sec"><span class="vb-num">3</span><h4>Ảnh tham chiếu 360°</h4></div>
@@ -3674,7 +3674,7 @@ input[type="radio"]{ accent-color:var(--teal); }
             <div class="card">
               <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Cài đặt “tự nhận việc”</h2>
               <p class="hint">Đây là <b>cài đặt của riêng nhân viên</b>, làm 1 lần trong Muse của mình / trong app. Nhân viên bật thì Muse của mình tự nhận việc theo đúng loại đã chọn; <b>tắt bất cứ lúc nào</b>.</p>
-              <p class="hint"><b>Luna và anh không bật/tắt thay nhân viên</b> — cài đặt này nằm trong Muse của nhân viên, chỉ chính nhân viên đó đổi được.</p>
+              <p class="hint"><b>Mỹ Linh và anh không bật/tắt thay nhân viên</b> — cài đặt này nằm trong Muse của nhân viên, chỉ chính nhân viên đó đổi được.</p>
               <div class="field">
                 <label class="vb-switch"><input id="aj-enabled" type="checkbox" /> <span><b>Tự nhận việc</b> — Muse của tôi tự nhận nhiệm vụ mới khi có việc đúng loại đã chọn</span></label>
               </div>
@@ -3768,7 +3768,7 @@ input[type="radio"]{ accent-color:var(--teal); }
                 <button type="button" data-f="" class="on">Tất cả</button>
                 <button type="button" data-f="running">Đang chạy</button>
                 <button type="button" data-f="waiting">Hàng chờ</button>
-                <button type="button" data-f="luna">Chờ Luna</button>
+                <button type="button" data-f="luna">Chờ Mỹ Linh</button>
                 <button type="button" data-f="review">Chờ duyệt</button>
                 <button type="button" data-f="completed">Hoàn thành</button>
                 <button type="button" data-f="error">Lỗi</button>
@@ -3788,18 +3788,18 @@ input[type="radio"]{ accent-color:var(--teal); }
           
           <!-- ======== MÀN HÌNH: HỘP THƯ / CHAT CHUNG (6) — V20 CLAY 30/11 ========
                Nguồn dữ liệu: GET /api/tasks (nhiệm vụ qua cầu nối Luna) — không có
-               endpoint tin nhắn riêng; 'review' = Luna đã trả kết quả (chưa đọc),
-               'luna' = đã gửi brief, đang chờ Luna làm. -->
+               endpoint tin nhắn riêng; 'review' = Mỹ Linh đã trả kết quả (chưa đọc),
+               'luna' = đã gửi brief, đang chờ Mỹ Linh làm. -->
           <section class="screen" data-screen="inbox" aria-label="Hộp thư">
             <div class="card">
               <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Hộp thư — Thư Ký Mỹ Linh</h2>
-              <p class="hint">Tin Luna gửi cho Muse nhân viên và kết quả Luna trả về — bấm vào thẻ để xem chi tiết nhiệm vụ.</p>
+              <p class="hint">Tin Mỹ Linh gửi cho Muse nhân viên và kết quả Mỹ Linh trả về — bấm vào thẻ để xem chi tiết nhiệm vụ.</p>
               <div id="inboxLoading" hidden><div class="sk" style="height:96px; margin-bottom:12px;"></div><div class="sk" style="height:96px;"></div></div>
               <div class="msg-list" id="inboxList"></div>
               <div class="empty" id="inboxEmpty" hidden>
                 <div class="empty-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
                 <h3>Chưa có tin nhắn nào.</h3>
-                <p>Luna sẽ gửi prompt vào đây.</p>
+                <p>Mỹ Linh sẽ gửi prompt vào đây.</p>
               </div>
               <p class="hint" id="inboxError" hidden></p>
             </div>
@@ -3825,7 +3825,7 @@ input[type="radio"]{ accent-color:var(--teal); }
               <p class="hint" id="td-meta"></p>
               <div id="td-result"></div>
               <h3>Prompt hiện hành duy nhất</h3>
-              <p class="hint">1 video chỉ có 1 prompt hiện hành — đây là prompt AI đang làm theo. Luna sửa prompt thì bản mới thay thế bản này (bản cũ chỉ giữ trong lịch sử).</p>
+              <p class="hint">1 video chỉ có 1 prompt hiện hành — đây là prompt AI đang làm theo. Mỹ Linh sửa prompt thì bản mới thay thế bản này (bản cũ chỉ giữ trong lịch sử).</p>
               <div class="td-prompt" id="td-prompt">—</div>
               <h3>Nhiệm vụ con theo cảnh (video dài)</h3>
               <p class="hint">Mỗi cảnh 1 prompt riêng, có trạng thái và nút “Sửa cảnh”. Sửa xong giao lại <b>chỉ cảnh đó</b> — không tạo nhiệm vụ mới, không trừ thêm lượt.</p>
@@ -3850,8 +3850,8 @@ input[type="radio"]{ accent-color:var(--teal); }
                 </div>
                 <p class="hint">Lưu gọi PATCH /api/tasks/[id]/scenes/[sceneId] — không tạo nhiệm vụ mới, không trừ thêm lượt.</p>
               </div>
-              <h3>Bảng chấm — Luna kiểm tra</h3>
-              <p class="hint">Đủ 5/5 mới bàn giao. Mục nào chưa đạt thì trả lại kèm ghi chú đúng mục đó + bằng chứng lỗi. Tối đa 3 vòng sửa — hết 3 vòng Luna viết lại prompt gốc.</p>
+              <h3>Bảng chấm — Mỹ Linh kiểm tra</h3>
+              <p class="hint">Đủ 5/5 mới bàn giao. Mục nào chưa đạt thì trả lại kèm ghi chú đúng mục đó + bằng chứng lỗi. Tối đa 3 vòng sửa — hết 3 vòng Mỹ Linh viết lại prompt gốc.</p>
               <div id="td-review"></div>
               <div class="field"><label for="td-evidence">Bằng chứng lỗi (link / ảnh chụp màn hình)</label><input id="td-evidence" type="text" placeholder="vd: link ảnh chụp màn hình lỗi" /></div>
               <div class="field"><label for="td-note">Ghi chú trả lại</label><textarea id="td-note" rows="3" placeholder="vd: Cảnh 2 nhân vật đổi kiểu tóc so với cảnh 1 — xem ảnh đính kèm."></textarea></div>
@@ -4045,10 +4045,10 @@ input[type="radio"]{ accent-color:var(--teal); }
           title: "Hộp thư",
           sub: "Tin nhắn của Thư Ký Mỹ Linh cho đội",
           stats: '<div class="d-label">HỘP THƯ</div>' +
-                 '<div class="d-big">Tin Luna gửi và kết quả Luna trả về</div>' +
-                 '<div class="d-nums"><div><b>—</b><span>Chưa đọc</span></div><div><b>—</b><span>Đang chờ Luna</span></div><div><b>—</b><span>Đã trả kết quả</span></div></div>',
+                 '<div class="d-big">Tin Mỹ Linh gửi và kết quả Mỹ Linh trả về</div>' +
+                 '<div class="d-nums"><div><b>—</b><span>Chưa đọc</span></div><div><b>—</b><span>Đang chờ Mỹ Linh</span></div><div><b>—</b><span>Đã trả kết quả</span></div></div>',
           detail: '<div class="d-label"><span class="live-dot"></span>HỘP THƯ CHUNG</div>' +
-                  '<div class="d-big">Luna gửi prompt cho Muse nhân viên tại đây</div>' +
+                  '<div class="d-big">Mỹ Linh gửi prompt cho Muse nhân viên tại đây</div>' +
                   '<div class="d-sub">Bấm vào thẻ để xem chi tiết nhiệm vụ.</div>'
         },
       };
@@ -5232,7 +5232,7 @@ input[type="radio"]{ accent-color:var(--teal); }
         var at = ps.appTasks || {};
         var featNames = { kenh: "Xây dựng kênh", truyen: "Viết content", anh: "Thiết kế hình ảnh" };
         var bf = at.byFeature || {};
-        var featHtml = '<thead><tr><th>Tính năng</th><th>Tổng</th><th>Xong</th><th>Đang chạy</th><th>Chờ Luna</th><th>Chờ duyệt</th><th>Lỗi</th></tr></thead><tbody>';
+        var featHtml = '<thead><tr><th>Tính năng</th><th>Tổng</th><th>Xong</th><th>Đang chạy</th><th>Chờ Mỹ Linh</th><th>Chờ duyệt</th><th>Lỗi</th></tr></thead><tbody>';
         Object.keys(featNames).forEach(function (k) {
           var f = bf[k];
           if (!f) return;
@@ -5245,7 +5245,7 @@ input[type="radio"]{ accent-color:var(--teal); }
         var projNames = {};
         (ps.projects || []).forEach(function (p) { projNames[p.slug] = p.name; });
         projNames.unassigned = "Chưa gắn dự án";
-        var projHtml = '<thead><tr><th>Dự án</th><th>Tổng</th><th>Xong</th><th>Đang chạy</th><th>Chờ Luna</th><th>Chờ duyệt</th><th>Lỗi</th></tr></thead><tbody>';
+        var projHtml = '<thead><tr><th>Dự án</th><th>Tổng</th><th>Xong</th><th>Đang chạy</th><th>Chờ Mỹ Linh</th><th>Chờ duyệt</th><th>Lỗi</th></tr></thead><tbody>';
         Object.keys(projNames).forEach(function (slug) {
           var b = bp[slug];
           if (!b || !b.total) return;
@@ -6079,8 +6079,8 @@ input[type="radio"]{ accent-color:var(--teal); }
             }
             if (SCREENS.inbox) {
               SCREENS.inbox.stats = '<div class="d-label">HỘP THƯ</div>' +
-                '<div class="d-big">' + unreadN + ' tin chưa đọc — ' + lunaN + ' đang chờ Luna</div>' +
-                '<div class="d-nums"><div><b>' + unreadN + '</b><span>Chưa đọc</span></div><div><b>' + lunaN + '</b><span>Đang chờ Luna</span></div><div><b>' + myDoneN + '</b><span>Đã trả kết quả</span></div></div>';
+                '<div class="d-big">' + unreadN + ' tin chưa đọc — ' + lunaN + ' đang chờ Mỹ Linh</div>' +
+                '<div class="d-nums"><div><b>' + unreadN + '</b><span>Chưa đọc</span></div><div><b>' + lunaN + '</b><span>Đang chờ Mỹ Linh</span></div><div><b>' + myDoneN + '</b><span>Đã trả kết quả</span></div></div>';
             }
             var rows = document.querySelectorAll('[data-screen="dashboard"] .prog-row');
             FEATURE_KEYS.forEach(function (key, i) {
@@ -6675,7 +6675,7 @@ input[type="radio"]{ accent-color:var(--teal); }
                (không thêm cho running/error/luna/review/waiting/scheduled). */
             side += '<div class="t-actions"><button type="button" class="btn-del-task" data-del-task title="Xoá nhiệm vụ này" aria-label="Xoá nhiệm vụ">' + SVG_DEL_RT + '<span>Xoá nhiệm vụ</span></button></div>';
           } else if (task.status === "luna") {
-            /* Yêu cầu 28 + 30: đã gửi brief, đang chờ Luna làm — không thanh tiến độ
+            /* Yêu cầu 28 + 30: đã gửi brief, đang chờ Mỹ Linh làm — không thanh tiến độ
                giả, không nút tải. Gửi lỗi thì hiện nút gửi lại brief. */
             side += '<div class="t-note">Đã gửi brief — Thư Ký Mỹ Linh ' + (task.feature === "designweb" ? "đang vẽ…" : "đang làm…") + '</div>';
             /* Yêu cầu 43: tiến độ thật Luna đẩy về (POST /api/luna/progress) —
@@ -7550,9 +7550,9 @@ input[type="radio"]{ accent-color:var(--teal); }
         window.SCREENS.projects = { title: "Quản lý dự án", sub: "Kho hồ sơ nhân vật, kho cảnh/B-roll và kho dữ liệu lưu theo từng dự án", stats: '<div class="d-label">DỰ ÁN</div><div class="d-big">Kho theo từng dự án</div><div class="d-sub">Bấm vào dự án để mở trang riêng của dự án đó.</div>', detail: '<div class="d-label"><span class="live-dot"></span>DỰ ÁN</div><div class="d-big">Chưa chọn dự án</div><div class="d-sub">Mở một dự án để xem hồ sơ nhân vật, kho cảnh và kho dữ liệu của nó.</div>' };
         window.SCREENS["project-detail"] = { title: "Chi tiết dự án", sub: "Toàn bộ thông tin của dự án — hồ sơ nhân vật, kho cảnh/B-roll, kho dữ liệu", stats: '<div class="d-label">CHI TIẾT DỰ ÁN</div><div class="d-big">Kho của riêng dự án này</div><div class="d-sub">Nhiệm vụ thuộc dự án nào chỉ gắn được tài sản của dự án đó.</div>', detail: '<div class="d-label"><span class="live-dot"></span>CHI TIẾT DỰ ÁN</div><div class="d-big">Tab Tổng quan · Hồ sơ · Kho cảnh · Kho dữ liệu</div><div class="d-sub">Bấm “Quay lại danh sách” để về Quản lý dự án.</div>' };
         window.SCREENS.skills = { title: "Bộ skill mẫu", sub: "Skill mẫu theo loại video — tham khảo GitHub, viết lại theo 6 tiêu chí", stats: '<div class="d-label">SKILL MẪU</div><div class="d-big">Thứ tự: (a) lịch sử → (c) Piano 30 giây → (b) sản phẩm</div><div class="d-sub">Chọn skill để nạp khung kịch bản vào form dựng video.</div>', detail: '<div class="d-label"><span class="live-dot"></span>SKILL MẪU</div><div class="d-big">Không copy nguyên si từ GitHub</div><div class="d-sub">Skill viết lại theo 6 tiêu chí video của anh Dy.</div>' };
-        window.SCREENS.autojob = { title: "Cài đặt tự nhận việc", sub: "Cài đặt của riêng nhân viên — Luna và anh không bật/tắt thay", stats: '<div class="d-label">TỰ NHẬN VIỆC</div><div class="d-big">Nhân viên tự bật trong Muse của mình</div><div class="d-sub">Tắt bất cứ lúc nào.</div>', detail: '<div class="d-label"><span class="live-dot"></span>TỰ NHẬN VIỆC</div><div class="d-big">Chỉ nhận đúng loại việc đã chọn</div><div class="d-sub">Ví dụ: chỉ nhận việc làm video.</div>' };
+        window.SCREENS.autojob = { title: "Cài đặt tự nhận việc", sub: "Cài đặt của riêng nhân viên — Mỹ Linh và anh không bật/tắt thay", stats: '<div class="d-label">TỰ NHẬN VIỆC</div><div class="d-big">Nhân viên tự bật trong Muse của mình</div><div class="d-sub">Tắt bất cứ lúc nào.</div>', detail: '<div class="d-label"><span class="live-dot"></span>TỰ NHẬN VIỆC</div><div class="d-big">Chỉ nhận đúng loại việc đã chọn</div><div class="d-sub">Ví dụ: chỉ nhận việc làm video.</div>' };
         window.SCREENS["admin-room"] = { title: "Phòng riêng của Admin", sub: "Mật khẩu web khách, key API, GSC/Canva — chỉ Admin mở bằng mã PIN", stats: '<div class="d-label">PHÒNG RIÊNG</div><div class="d-big">Khu vực nhạy cảm — mã PIN</div><div class="d-sub">Khu vực chung không thấy những thứ này.</div>', detail: '<div class="d-label"><span class="live-dot"></span>PHÒNG RIÊNG</div><div class="d-big">Thu hồi link khi link bị lộ</div><div class="d-sub">Thu hồi xong link cũ hết hiệu lực ngay.</div>' };
-        window.SCREENS["task-detail"] = { title: "Chi tiết nhiệm vụ", sub: "Prompt hiện hành duy nhất, nhiệm vụ con theo cảnh, bảng chấm 5 mục", stats: '<div class="d-label">CHI TIẾT NHIỆM VỤ</div><div class="d-big">1 video — 1 prompt hiện hành</div><div class="d-sub">Sửa cảnh giao lại chỉ cảnh đó, không trừ thêm lượt.</div>', detail: '<div class="d-label"><span class="live-dot"></span>KIỂM TRA</div><div class="d-big">Bảng chấm 5 mục — đủ 5/5 mới bàn giao</div><div class="d-sub">Tối đa 3 vòng sửa; hết 3 vòng Luna viết lại prompt gốc.</div>' };
+        window.SCREENS["task-detail"] = { title: "Chi tiết nhiệm vụ", sub: "Prompt hiện hành duy nhất, nhiệm vụ con theo cảnh, bảng chấm 5 mục", stats: '<div class="d-label">CHI TIẾT NHIỆM VỤ</div><div class="d-big">1 video — 1 prompt hiện hành</div><div class="d-sub">Sửa cảnh giao lại chỉ cảnh đó, không trừ thêm lượt.</div>', detail: '<div class="d-label"><span class="live-dot"></span>KIỂM TRA</div><div class="d-big">Bảng chấm 5 mục — đủ 5/5 mới bàn giao</div><div class="d-sub">Tối đa 3 vòng sửa; hết 3 vòng Mỹ Linh viết lại prompt gốc.</div>' };
       }
 
       /* ================= 1. VÀO VĂN PHÒNG BẰNG LINK ================= */
@@ -7816,7 +7816,7 @@ input[type="radio"]{ accent-color:var(--teal); }
         for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) types.push(boxes[i].value);
         lsSet(AJ_KEY, { enabled: !!($("aj-enabled") && $("aj-enabled").checked), types: types });
         loadAutojob();
-        toast("Đã lưu cài đặt tự nhận việc — chỉ bạn đổi được, Luna và anh không bật/tắt thay.");
+        toast("Đã lưu cài đặt tự nhận việc — chỉ bạn đổi được, Mỹ Linh và anh không bật/tắt thay.");
       });
       loadAutojob();
 
@@ -7855,7 +7855,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           return;
         }
         body.innerHTML =
-          '<p class="hint">Muse của bạn đã nối vào app — Luna giao việc cho Muse của bạn được.</p>' +
+          '<p class="hint">Muse của bạn đã nối vào app — Mỹ Linh giao việc cho Muse của bạn được.</p>' +
           '<div class="mc-rows">' +
           '<div class="mc-row"><div><div class="mc-name">Mã kết nối</div><div class="mc-code-txt">' + esc(state.code || "") + '</div></div></div>' +
           '<div class="mc-row"><div><div class="mc-name">Kết nối lúc</div><div class="mc-code-txt">' + esc(fmtDateTime(state.connected_at)) + '</div></div></div>' +
@@ -8900,7 +8900,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           if (!longMode) {
             scBox.innerHTML = '<p class="hint">Video ngắn — không chia cảnh. Hàng mốc thời gian bên dưới là ô nhập được.</p>';
           } else if (!tdScenes.length) {
-            scBox.innerHTML = '<p class="hint">Video dài nhưng chưa có cảnh nào trên server — kiểm tra lại sau khi Luna chia cảnh.</p>';
+            scBox.innerHTML = '<p class="hint">Video dài nhưng chưa có cảnh nào trên server — kiểm tra lại sau khi Mỹ Linh chia cảnh.</p>';
           } else {
             scBox.innerHTML = tdScenes.map(function (s, i) {
               return '<div class="vb-sc-row"><div class="vb-sc-body">' +
@@ -8941,7 +8941,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           return '<tr><td>' + esc(it.label) + '</td><td><select data-rv="' + it.k + '" aria-label="' + esc(it.label) + '"><option value="pass">Đạt</option><option value="fail">Chưa đạt</option></select></td></tr>';
         }).join("");
         box.innerHTML = '<table class="review-table"><thead><tr><th>Mục chấm</th><th>Kết quả</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-          '<p class="rounds-note' + (tdRounds >= 3 ? " over" : "") + '" id="td-rounds">Vòng sửa: ' + tdRounds + ' / 3' + (tdRounds >= 3 ? ' — đã hết 3 vòng: Luna viết lại prompt gốc, không giao lại mãi và không báo anh.' : '') + '</p>';
+          '<p class="rounds-note' + (tdRounds >= 3 ? " over" : "") + '" id="td-rounds">Vòng sửa: ' + tdRounds + ' / 3' + (tdRounds >= 3 ? ' — đã hết 3 vòng: Mỹ Linh viết lại prompt gốc, không giao lại mãi và không báo anh.' : '') + '</p>';
         var btn = $("td-review-submit");
         if (btn) btn.disabled = tdRounds >= 3;
       }
@@ -9057,7 +9057,7 @@ input[type="radio"]{ accent-color:var(--teal); }
       var tdReviewSubmit = $("td-review-submit");
       if (tdReviewSubmit) tdReviewSubmit.addEventListener("click", function () {
         if (!tdTask) return;
-        if (tdRounds >= 3) { toast("Đã hết 3 vòng sửa — Luna viết lại prompt gốc."); return; }
+        if (tdRounds >= 3) { toast("Đã hết 3 vòng sửa — Mỹ Linh viết lại prompt gốc."); return; }
         var scores = {};
         var passCount = 0;
         REVIEW_ITEMS.forEach(function (it) {
@@ -9074,7 +9074,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           if (msg) msg.textContent = res && res.passed
             ? "Đủ 5/5 — bàn giao được cho anh."
             : (res && res.rewrite_original_prompt
-              ? "Đã hết 3 vòng sửa — Luna viết lại prompt gốc, không giao lại mãi và không báo anh."
+              ? "Đã hết 3 vòng sửa — Mỹ Linh viết lại prompt gốc, không giao lại mãi và không báo anh."
               : "Đã trả lại kèm ghi chú — vòng sửa " + tdRounds + "/3. Video lỗi quay về bước sửa prompt hoặc làm lại, không tạo việc mới.");
           toast(passCount === 5 ? "Đủ 5/5 — bàn giao được." : "Đã gửi kết quả kiểm tra (" + passCount + "/5 đạt).");
           if (window.AppBackend && window.AppBackend.afterTaskChange) window.AppBackend.afterTaskChange();
@@ -9519,7 +9519,7 @@ input[type="radio"]{ accent-color:var(--teal); }
         if (t.status === "review") {
           var rt = (t.result_text || (p && p.result_text) || "").toString();
           if (rt) return rt.length > 140 ? rt.slice(0, 140) + "…" : rt;
-          return "Luna đã trả kết quả — chờ anh duyệt.";
+          return "Mỹ Linh đã trả kết quả — chờ anh duyệt.";
         }
         return "Đã gửi brief — Thư Ký Mỹ Linh đang làm…";
       }
@@ -9553,8 +9553,8 @@ input[type="radio"]{ accent-color:var(--teal); }
            mở hộp thư / gửi tin / đánh dấu đã đọc, không chờ nhịp dashboard. */
         if (window.SCREENS && window.SCREENS.inbox) {
           window.SCREENS.inbox.stats = '<div class="d-label">HỘP THƯ</div>' +
-            '<div class="d-big">' + myUnread + ' tin chưa đọc — ' + myWait + ' đang chờ Luna</div>' +
-            '<div class="d-nums"><div><b>' + myUnread + '</b><span>Chưa đọc</span></div><div><b>' + myWait + '</b><span>Đang chờ Luna</span></div><div><b>' + myDone + '</b><span>Đã trả kết quả</span></div></div>';
+            '<div class="d-big">' + myUnread + ' tin chưa đọc — ' + myWait + ' đang chờ Mỹ Linh</div>' +
+            '<div class="d-nums"><div><b>' + myUnread + '</b><span>Chưa đọc</span></div><div><b>' + myWait + '</b><span>Đang chờ Mỹ Linh</span></div><div><b>' + myDone + '</b><span>Đã trả kết quả</span></div></div>';
           var ds = document.getElementById("dockStats");
           var inboxSec = document.querySelector('.screen[data-screen="inbox"]');
           if (ds && inboxSec && inboxSec.classList.contains("active")) ds.innerHTML = window.SCREENS.inbox.stats;

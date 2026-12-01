@@ -73,7 +73,7 @@ export async function onRequestPost(context) {
   const text = typeof body.text === 'string' ? body.text : '';
   const link = String(body.link || '').trim();
   if (kind !== 'posted' && kind !== 'content') {
-    return err('kind phải là "posted" (Luna đã tự đăng) hoặc "content" (trả nội dung để nhân viên tự đăng).', 400);
+    return err('kind phải là "posted" (Mỹ Linh đã tự đăng) hoặc "content" (trả nội dung để nhân viên tự đăng).', 400);
   }
   if (!text.trim()) return err('Thiếu nội dung kết quả (text).', 400);
   const size = new TextEncoder().encode(text).length;
