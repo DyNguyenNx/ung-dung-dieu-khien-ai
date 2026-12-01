@@ -2293,7 +2293,7 @@ input[type="radio"]{ accent-color:var(--teal); }
            features/cham-soc-web ......... màn hình Chăm sóc web
            features/cham-soc-page ........ màn hình Chăm sóc page
            features/xay-dung-kenh ........ màn hình Xây dựng kênh
-           features/viet-truyen .......... màn hình Viết truyện
+           features/viet-truyen .......... màn hình Viết content
            features/thiet-ke-hinh-anh .... màn hình Thiết kế hình ảnh
            features/design-web ........... màn hình Design Web + bảng xem demo
            features/quan-ly-tai-khoan .... màn hình Quản lý tài khoản (chỉ Admin)
@@ -2712,7 +2712,7 @@ input[type="radio"]{ accent-color:var(--teal); }
                   <span class="p-val">—</span>
                 </button>
                 <button class="prog-row" type="button" data-go="truyen">
-                  <span class="p-name"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="m16 8-14 14"/><path d="M17.5 15H9"/></svg>Viết truyện</span>
+                  <span class="p-name"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="m16 8-14 14"/><path d="M17.5 15H9"/></svg>Viết content</span>
                   <span class="bar"><i class="amber" style="width:0%"></i></span>
                   <span class="p-val">—</span>
                 </button>
@@ -2745,7 +2745,6 @@ input[type="radio"]{ accent-color:var(--teal); }
                   <select id="psKind" aria-label="Chọn loại">
                     <option value="article">Bài viết</option>
                     <option value="page">Bài đăng Page</option>
-                    <option value="web">Chăm sóc web</option>
                   </select>
                 </label>
               </div>
@@ -2902,12 +2901,12 @@ input[type="radio"]{ accent-color:var(--teal); }
             <text class="mcp-lbl" x="408" y="468" text-anchor="middle" font-size="15" font-weight="700" fill="#E6E6F5">Xây dựng kênh</text>
             <text class="mcp-lbl" x="408" y="488" text-anchor="middle" font-size="12.5" fill="#9A9AC8"><tspan id="mcpAgentSub-kenh">—</tspan> đang chạy</text>
           </g>
-          <g class="mcp-node mcp-agent" data-feature="truyen" role="button" tabindex="0" aria-label="Viết truyện — 0 đang chạy. Bấm để mở màn hình">
+          <g class="mcp-node mcp-agent" data-feature="truyen" role="button" tabindex="0" aria-label="Viết content — 0 đang chạy. Bấm để mở màn hình">
             <circle class="mcp-glowc" cx="408" cy="526" r="37" fill="#A78BFA" opacity="0.16" />
             <circle class="mcp-selring" cx="408" cy="526" r="41" fill="none" stroke="#A78BFA" stroke-width="1.6" stroke-dasharray="4 5" />
             <circle cx="408" cy="526" r="30" fill="#141432" stroke="#A78BFA" stroke-width="2.4" />
             <text x="408" y="535" text-anchor="middle" font-size="25" font-weight="800" fill="#F4F4FA" data-count="0" id="mcpAgentCount-truyen">—</text>
-            <text class="mcp-lbl" x="408" y="580" text-anchor="middle" font-size="15" font-weight="700" fill="#E6E6F5">Viết truyện</text>
+            <text class="mcp-lbl" x="408" y="580" text-anchor="middle" font-size="15" font-weight="700" fill="#E6E6F5">Viết content</text>
             <text class="mcp-lbl" x="408" y="600" text-anchor="middle" font-size="12.5" fill="#9A9AC8"><tspan id="mcpAgentSub-truyen">—</tspan> đang chạy</text>
           </g>
           <g class="mcp-node mcp-agent" data-feature="anh" role="button" tabindex="0" aria-label="Thiết kế hình ảnh — 0 đang chạy. Bấm để mở màn hình">
@@ -3068,14 +3067,7 @@ input[type="radio"]{ accent-color:var(--teal); }
               <span class="ai-picker-label"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>AI phụ trách — Xây dựng kênh</span>
               <span class="ai-picker-note" data-ai-note hidden>Giao cho Thư Ký Mỹ Linh làm</span>
               <select data-ai-select aria-label="Chọn AI phụ trách Xây dựng kênh">
-                <option>Gemini</option>
-                <option selected>Wan 3.0</option>
-                <option>fal.ai</option>
-                <option>JSON2Video</option>
-                <option>ElevenLabs</option>
-                <option>Vbee</option>
-                <option>Groq</option>
-                <option>Thư Ký Mỹ Linh</option>
+                <option>Đang tải danh sách AI…</option>
               </select>
             </div>
             <div class="card assign-card">
@@ -3398,20 +3390,13 @@ input[type="radio"]{ accent-color:var(--teal); }
           </section>
 
           <!-- ======== MÀN HÌNH: VIẾT TRUYỆN ======== -->
-          <!-- ===== [features/viet-truyen — Viết truyện] ===== -->
-          <section class="screen" data-screen="truyen" aria-label="Viết truyện">
+          <!-- ===== [features/viet-truyen — Viết content] ===== -->
+          <section class="screen" data-screen="truyen" aria-label="Viết content">
             <div class="ai-picker">
-              <span class="ai-picker-label"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>AI phụ trách — Viết truyện</span>
+              <span class="ai-picker-label"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>AI phụ trách — Viết content</span>
               <span class="ai-picker-note" data-ai-note hidden>Giao cho Thư Ký Mỹ Linh làm</span>
-              <select data-ai-select aria-label="Chọn AI phụ trách Viết truyện">
-                <option>Gemini</option>
-                <option>Wan 3.0</option>
-                <option>fal.ai</option>
-                <option>JSON2Video</option>
-                <option>ElevenLabs</option>
-                <option>Vbee</option>
-                <option>Groq</option>
-                <option>Thư Ký Mỹ Linh</option>
+              <select data-ai-select aria-label="Chọn AI phụ trách Viết content">
+                <option>Đang tải danh sách AI…</option>
               </select>
             </div>
             <div class="card assign-card">
@@ -3423,6 +3408,9 @@ input[type="radio"]{ accent-color:var(--teal); }
                   <select id="truyen-loai" name="loaiViec" data-story-mode>
                     <option value="continue" selected>Viết tiếp truyện đã có</option>
                     <option value="new">Truyện mới</option>
+                    <option value="post">Bài đăng kênh</option>
+                    <option value="caption">Caption</option>
+                    <option value="script">Kịch bản video</option>
                   </select>
                 </div>
 
@@ -3494,6 +3482,22 @@ input[type="radio"]{ accent-color:var(--teal); }
                   </div>
                 </div>
 
+                <!-- Nhánh 3: Viết content cho kênh (bài đăng / caption / kịch bản) -->
+                <div class="branch-fields" data-branch="content" hidden>
+                  <div class="field full">
+                    <label for="truyen-content-topic">Chủ đề</label>
+                    <input id="truyen-content-topic" name="contentTopic" type="text" placeholder="Ví dụ: 3 sai lầm khiến video không lên xu hướng" />
+                  </div>
+                  <div class="field full">
+                    <label for="truyen-content-points">Ý chính cần nói</label>
+                    <textarea id="truyen-content-points" name="contentPoints" placeholder="Liệt kê các ý chính, số liệu hoặc ví dụ cần nhắc tới…"></textarea>
+                  </div>
+                  <div class="field full">
+                    <label for="truyen-content-note">Ghi chú</label>
+                    <textarea id="truyen-content-note" name="contentNote" placeholder="Tông giọng, độ dài mong muốn, hashtag cần gắn…"></textarea>
+                  </div>
+                </div>
+
                 <div class="form-foot">
                   <button class="btn-run" type="submit"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Giao việc</button>
                 </div>
@@ -3546,7 +3550,7 @@ input[type="radio"]{ accent-color:var(--teal); }
                   <span class="ai-logo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.7 5.7 1.9-5.7 1.9L12 18.2l-1.9-5.7L4.4 10.6l5.7-1.9z"/></svg></span>
                   <div>
                     <div class="ai-name">Gemini <span class="status-dot">Đang hoạt động</span></div>
-                    <div class="ai-role">AI chính — lên dàn ý và viết chương mới mỗi ngày</div>
+                    <div class="ai-role">AI chính — viết bài đăng, caption, kịch bản video và chương truyện cho kênh</div>
                   </div>
                 </div>
                 <div class="ai-backup">
@@ -3564,23 +3568,23 @@ input[type="radio"]{ accent-color:var(--teal); }
 
               <div class="card">
                 <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10"/><path d="M18 6h2"/><path d="M4 12h4"/><path d="M12 12h8"/><path d="M4 18h13"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="19" cy="18" r="2"/></svg>Luồng xử lý — 4 bước</h2>
-                <p class="hint">Từ dàn ý tới file audio hoàn chỉnh cho kênh truyện.</p>
+                <p class="hint">Từ ý tưởng tới bài đăng, caption hoặc kịch bản sẵn sàng đăng lên kênh.</p>
                 <div class="steps" style="--n:4">
                   <div class="step done">
                     <span class="s-dot"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-                    <div><div class="s-name">Dàn ý &amp; nhân vật</div><div class="s-by">Gemini giữ mạch truyện liền</div></div>
+                    <div><div class="s-name">Chủ đề &amp; ý chính</div><div class="s-by">Gemini giữ đúng ý chính của kênh</div></div>
                   </div>
                   <div class="step now">
                     <span class="s-dot">2</span>
-                    <div><div class="s-name">Viết chương mới</div><div class="s-by">Gemini viết theo dàn ý đã duyệt</div></div>
+                    <div><div class="s-name">Viết bản nháp</div><div class="s-by">Gemini viết theo ý chính đã chốt</div></div>
                   </div>
                   <div class="step todo">
                     <span class="s-dot">3</span>
-                    <div><div class="s-name">Rà soát &amp; sửa</div><div class="s-by">Kiểm tra logic, tên nhân vật, từ lặp</div></div>
+                    <div><div class="s-name">Rà soát &amp; sửa</div><div class="s-by">Kiểm tra số liệu, câu chữ, hashtag</div></div>
                   </div>
                   <div class="step todo">
                     <span class="s-dot">4</span>
-                    <div><div class="s-name">Lồng tiếng audio</div><div class="s-by">Vbee / ElevenLabs đọc thành audio</div></div>
+                    <div><div class="s-name">Đăng lên kênh</div><div class="s-by">Bài đăng, caption hoặc kịch bản sẵn sàng đăng</div></div>
                   </div>
                 </div>
               </div>
@@ -3594,13 +3598,7 @@ input[type="radio"]{ accent-color:var(--teal); }
               <span class="ai-picker-label"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>AI phụ trách — Thiết kế hình ảnh</span>
               <span class="ai-picker-note" data-ai-note hidden>Giao cho Thư Ký Mỹ Linh làm</span>
               <select data-ai-select aria-label="Chọn AI phụ trách Thiết kế hình ảnh">
-                <option selected>Pollinations</option>
-                <option>Gemini</option>
-                <option>Leonardo</option>
-                <option>LightVisual</option>
-                <option>Grok</option>
-                <option>fal.ai</option>
-                <option>Thư Ký Mỹ Linh</option>
+                <option>Đang tải danh sách AI…</option>
               </select>
             </div>
             <div class="card assign-card">
@@ -3926,11 +3924,8 @@ input[type="radio"]{ accent-color:var(--teal); }
               <div class="field">
                 <label>Loại việc được tự nhận</label>
                 <label class="vb-check"><input type="checkbox" class="aj-type" value="kenh" checked /> Dựng video (Xây dựng kênh)</label>
-                <label class="vb-check"><input type="checkbox" class="aj-type" value="web" /> Chăm sóc web</label>
-                <label class="vb-check"><input type="checkbox" class="aj-type" value="page" /> Chăm sóc page</label>
-                <label class="vb-check"><input type="checkbox" class="aj-type" value="truyen" /> Viết truyện</label>
+                <label class="vb-check"><input type="checkbox" class="aj-type" value="truyen" /> Viết content</label>
                 <label class="vb-check"><input type="checkbox" class="aj-type" value="anh" /> Thiết kế hình ảnh</label>
-                <label class="vb-check"><input type="checkbox" class="aj-type" value="designweb" /> Design Web</label>
               </div>
               <div class="form-foot">
                 <button class="btn-run" type="button" id="aj-save">Lưu cài đặt</button>
@@ -3977,6 +3972,34 @@ input[type="radio"]{ accent-color:var(--teal); }
               </div>
               <div class="mc-rows" id="museCodesList" style="margin-top:12px;"><p class="hint">Đang tải danh sách mã…</p></div>
             </div>
+            <!-- ======== [refocus 01/12] QUẢN LÝ AI ======== -->
+            <div class="card" id="ai-options-card" hidden style="margin-top:16px;">
+              <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>Quản lý AI — chỉ Admin thấy</h2>
+              <p class="hint">Các AI xuất hiện trong bộ chọn “AI phụ trách” ở màn Dựng video, Viết content và Thiết kế hình ảnh. Thêm hoặc xoá AI tại đây — xoá AI đang được chọn thì màn đó tự về AI mặc định. Muse của nhân viên tự hiện theo kết nối, không thêm/xoá tay ở đây.</p>
+              <div class="field">
+                <label for="aiOptName">Tên AI hiển thị</label>
+                <input id="aiOptName" type="text" placeholder="vd: Kling 2.0" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="aiOptKind">Loại</label>
+                <select id="aiOptKind">
+                  <option value="auto">AI tự động</option>
+                  <option value="luna">Thư Ký Mỹ Linh</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Màn áp dụng</label>
+                <label class="vb-check"><input type="checkbox" class="ai-opt-screen" value="all" checked /> Tất cả màn</label>
+                <label class="vb-check"><input type="checkbox" class="ai-opt-screen" value="kenh" /> Dựng video</label>
+                <label class="vb-check"><input type="checkbox" class="ai-opt-screen" value="truyen" /> Viết content</label>
+                <label class="vb-check"><input type="checkbox" class="ai-opt-screen" value="anh" /> Thiết kế hình ảnh</label>
+              </div>
+              <div class="form-foot">
+                <button class="btn-run" type="button" id="aiOptCreateBtn">Thêm AI</button>
+                <span class="hint" id="aiOptCreateMsg"></span>
+              </div>
+              <div class="mc-rows" id="aiOptionsList" style="margin-top:12px;"><p class="hint">Đang tải danh sách AI…</p></div>
+            </div>
           </section>
 
           <!-- ======== MÀN HÌNH: DANH SÁCH NHIỆM VỤ (3) — V20 CLAY 30/11 ======== -->
@@ -3999,7 +4022,7 @@ input[type="radio"]{ accent-color:var(--teal); }
                 <div class="empty-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg></div>
                 <h3>Chưa có nhiệm vụ nào.</h3>
                 <p>Nhiệm vụ mới giao sẽ hiện ở đây.</p>
-                <button class="btn-run" type="button" data-go="create">Tạo nhiệm vụ đầu tiên</button>
+                <button class="btn-run" type="button" data-go="kenh">Dựng video đầu tiên</button>
               </div>
               <p class="hint" id="tasksError" hidden></p>
             </div>
@@ -4209,26 +4232,6 @@ input[type="radio"]{ accent-color:var(--teal); }
                   '<div class="d-big">Chưa có nhiệm vụ đang chạy</div>' +
                   '<div class="d-sub">Giao việc mới ở form từng tính năng để bắt đầu.</div>'
         },
-        web: {
-          title: "Chăm sóc web",
-          sub: "SEO, nội dung và sức khỏe website",
-          stats: '<div class="d-label">THỐNG KÊ WEB</div>' +
-                 '<div class="d-big">0/0 nhiệm vụ hoàn thành — đạt 0%</div>' +
-                 '<div class="d-nums"><div><b>0</b><span>Tổng nhiệm vụ</span></div><div><b>0</b><span>Đã xong</span></div><div><b>0</b><span>Lỗi cần xử lý</span></div></div>',
-          detail: '<div class="d-label"><span class="live-dot"></span>NHIỆM VỤ ĐANG CHẠY</div>' +
-                  '<div class="d-big">Chưa có nhiệm vụ đang chạy</div>' +
-                  '<div class="d-sub">Giao việc mới ở form bên trên để bắt đầu.</div>'
-        },
-        page: {
-          title: "Chăm sóc page",
-          sub: "Nội dung và tương tác trên các fanpage",
-          stats: '<div class="d-label">THỐNG KÊ PAGE</div>' +
-                 '<div class="d-big">0/0 nhiệm vụ hoàn thành — đạt 0%</div>' +
-                 '<div class="d-nums"><div><b>0</b><span>Tổng nhiệm vụ</span></div><div><b>0</b><span>Đã xong</span></div><div><b>0</b><span>Lỗi cần xử lý</span></div></div>',
-          detail: '<div class="d-label"><span class="live-dot"></span>NHIỆM VỤ ĐANG CHẠY</div>' +
-                  '<div class="d-big">Chưa có nhiệm vụ đang chạy</div>' +
-                  '<div class="d-sub">Giao việc mới ở form bên trên để bắt đầu.</div>'
-        },
         kenh: {
           title: "Dựng video",
           sub: "Sản xuất video cho YouTube, TikTok và Fanpage — bảng brief 6 mục",
@@ -4240,9 +4243,9 @@ input[type="radio"]{ accent-color:var(--teal); }
                   '<div class="d-sub">Giao việc mới ở form bên trên để bắt đầu.</div>'
         },
         truyen: {
-          title: "Viết truyện",
-          sub: "Sáng tác và lồng tiếng truyện audio",
-          stats: '<div class="d-label">THỐNG KÊ TRUYỆN</div>' +
+          title: "Viết content",
+          sub: "Bài đăng kênh, caption, kịch bản video và truyện audio",
+          stats: '<div class="d-label">THỐNG KÊ CONTENT</div>' +
                  '<div class="d-big">0/0 nhiệm vụ hoàn thành — đạt 0%</div>' +
                  '<div class="d-nums"><div><b>0</b><span>Tổng nhiệm vụ</span></div><div><b>0</b><span>Đã xong</span></div><div><b>0</b><span>Lỗi cần xử lý</span></div></div>',
           detail: '<div class="d-label"><span class="live-dot"></span>NHIỆM VỤ ĐANG CHẠY</div>' +
@@ -4259,16 +4262,6 @@ input[type="radio"]{ accent-color:var(--teal); }
                   '<div class="d-big">Chưa có nhiệm vụ đang chạy</div>' +
                   '<div class="d-sub">Giao việc mới ở form bên trên để bắt đầu.</div>'
         },
-        designweb: {
-          title: "Design Web",
-          sub: "Thiết kế giao diện trang chủ website cho khách hàng",
-          stats: '<div class="d-label">THỐNG KÊ DESIGN WEB</div>' +
-                 '<div class="d-big">0/0 nhiệm vụ hoàn thành — đạt 0%</div>' +
-                 '<div class="d-nums"><div><b>0</b><span>Tổng nhiệm vụ</span></div><div><b>0</b><span>Đã xong</span></div><div><b>0</b><span>Lỗi cần xử lý</span></div></div>',
-          detail: '<div class="d-label"><span class="live-dot"></span>NHIỆM VỤ ĐANG CHẠY</div>' +
-                  '<div class="d-big">Chưa có nhiệm vụ đang chạy</div>' +
-                  '<div class="d-sub">Giao việc mới ở form bên trên để bắt đầu.</div>'
-        },
         accounts: {
           title: "Quản lý tài khoản",
           sub: "Quản lý thành viên — chỉ Admin thấy mục này",
@@ -4276,7 +4269,7 @@ input[type="radio"]{ accent-color:var(--teal); }
                  '<div class="d-big">0 thành viên — 0 tài khoản đang chờ duyệt</div>' +
                  '<div class="d-nums"><div><b>0</b><span>Thành viên</span></div><div><b>0</b><span>Chờ duyệt</span></div><div><b>0</b><span>Bị khoá</span></div></div>',
           detail: '<div class="d-label"><span class="live-dot"></span>GIỚI HẠN NỔI BẬT</div>' +
-                  '<div class="d-big">Design Web: 1 lượt / tuần / nhân viên</div>' +
+                  '<div class="d-big">Dựng video: 10 lượt / tuần / nhân viên</div>' +
                   '<div class="d-sub">Vượt giới hạn thì phải mua thêm lượt trong app</div>' +
                   '<div class="bar"><i style="width:100%"></i></div>'
         },
@@ -4289,16 +4282,6 @@ input[type="radio"]{ accent-color:var(--teal); }
           detail: '<div class="d-label"><span class="live-dot"></span>DANH SÁCH NHIỆM VỤ</div>' +
                   '<div class="d-big">Lọc theo trạng thái ở đầu màn hình</div>' +
                   '<div class="d-sub">Bấm “Chi tiết nhiệm vụ” trên thẻ để xem đầy đủ.</div>'
-        },
-        create: {
-          title: "Tạo nhiệm vụ",
-          sub: "Chọn tính năng, đặt tên việc rồi giao",
-          stats: '<div class="d-label">TẠO NHIỆM VỤ MỚI</div>' +
-                 '<div class="d-big">Điền form bên dưới để giao việc</div>' +
-                 '<div class="d-nums"><div><b>6</b><span>Tính năng</span></div><div><b>1</b><span>Lượt / tuần / tính năng</span></div><div><b>10</b><span>Video / tuần / nhân viên</span></div></div>',
-          detail: '<div class="d-label"><span class="live-dot"></span>GHI CHÚ</div>' +
-                  '<div class="d-big">Muốn điền đủ chi tiết? Mở form đầy đủ từng tính năng ở cuối màn.</div>' +
-                  '<div class="d-sub">Video dựng qua bảng brief 6 mục ở màn Dựng video.</div>'
         },
         inbox: {
           title: "Hộp thư",
@@ -4512,19 +4495,19 @@ input[type="radio"]{ accent-color:var(--teal); }
 
       /* ===== Tuỳ chọn AI phụ trách cho từng tính năng ===== */
       var FEATURE_AI = {
-        web: { main: "Thư Ký Mỹ Linh", role: "viết và tối ưu nội dung SEO cho website" },
-        page: { main: "Thư Ký Mỹ Linh", role: "lên nội dung tuần và soạn bài đăng fanpage" },
         kenh: { main: "Wan 3.0", role: "tạo cảnh video từ kịch bản cho các kênh" },
-        truyen: { main: "Gemini", role: "lên dàn ý và viết chương mới mỗi ngày" },
-        anh: { main: "Pollinations", role: "tạo và chỉnh sửa hình ảnh theo yêu cầu" },
-        designweb: { main: "Thư Ký Mỹ Linh", role: "thiết kế giao diện trang chủ website cho khách hàng theo chuẩn chống slop (Hallmark / Taste / Impeccable)" }
+        truyen: { main: "Gemini", role: "viết bài đăng, caption, kịch bản video và chương truyện cho kênh" },
+        anh: { main: "Pollinations", role: "tạo và chỉnh sửa hình ảnh theo yêu cầu" }
       };
-      function setAI(key, value) {
+      function setAI(key, value, quiet) {
         var cfg = FEATURE_AI[key];
         var scr = document.querySelector('.screen[data-screen="' + key + '"]');
         if (!cfg || !scr) return;
-        var direct = value.indexOf("Mỹ Linh") !== -1;
-        var display = direct ? "Thư Ký Mỹ Linh" : value;
+        var isMuse = value.indexOf("Muse của ") === 0;
+        var museStaff = isMuse ? value.slice(10) : "";
+        var isLuna = value.indexOf("Mỹ Linh") !== -1;
+        var direct = isLuna || isMuse;
+        var display = isLuna ? "Thư Ký Mỹ Linh" : value;
         var old = cfg.main;
         var nameEl = scr.querySelector(".ai-name");
         if (nameEl) {
@@ -4534,7 +4517,9 @@ input[type="radio"]{ accent-color:var(--teal); }
         }
         var roleEl = scr.querySelector(".ai-role");
         if (roleEl) {
-          roleEl.textContent = direct
+          roleEl.textContent = isMuse
+            ? "Giao trực tiếp cho Muse của " + museStaff + " làm — " + cfg.role + ", không qua AI tự động."
+            : direct
             ? "Giao trực tiếp cho Thư Ký Mỹ Linh làm — " + cfg.role + ", không qua AI tự động."
             : "AI chính — " + cfg.role;
         }
@@ -4555,16 +4540,22 @@ input[type="radio"]{ accent-color:var(--teal); }
           }
         }
         cfg.main = display;
+        cfg.museStaff = museStaff;
         /* Yêu cầu 30: đồng bộ lựa chọn AI vào APP_CONFIG — onAssign ghi d.ai từ
-           APP_CONFIG.features[key].aiPrimary. Trước đây setAI chỉ đổi
-           FEATURE_AI.main nên web/page chọn "Thư Ký Mỹ Linh" vẫn gửi
-           ai="Gemini API" và server không đưa nhiệm vụ qua cầu nối Luna. */
+           APP_CONFIG.features[key].aiPrimary. */
         if (window.APP_CONFIG && window.APP_CONFIG.features[key]) {
           window.APP_CONFIG.features[key].aiPrimary = display;
+          window.APP_CONFIG.features[key].museStaff = museStaff;
         }
         var note = scr.querySelector("[data-ai-note]");
-        if (note) note.hidden = !direct;
-        showToast(direct
+        if (note) {
+          note.hidden = !direct;
+          if (isMuse) note.textContent = "Giao cho Muse của " + museStaff + " làm";
+          else if (isLuna) note.textContent = "Giao cho Thư Ký Mỹ Linh làm";
+        }
+        if (!quiet) showToast(isMuse
+          ? "Đã giao cho Muse của " + museStaff + " làm."
+          : direct
           ? "Đã giao trực tiếp cho Thư Ký Mỹ Linh làm."
           : "Đã đổi AI phụ trách sang " + display + ".");
       }
@@ -4576,8 +4567,72 @@ input[type="radio"]{ accent-color:var(--teal); }
         });
       }
 
+      /* ===== Bộ chọn AI đọc từ danh sách quản lý (tái cấu trúc 01/12/2026) =====
+         GET /api/ai-options trả các AI Admin thêm trong Phòng riêng + GET
+         /api/muse/linked trả nhân viên đã nối Muse. Chưa áp migration 012
+         hoặc API lỗi thì dùng danh sách dự phòng bên dưới để app vẫn chạy. */
+      var AI_DEFAULTS = { kenh: "Wan 3.0", truyen: "Gemini", anh: "Pollinations" };
+      var AI_MANAGED_FALLBACK = [
+        { name: "Gemini", kind: "auto", screens: "all" },
+        { name: "Wan 3.0", kind: "auto", screens: "all" },
+        { name: "fal.ai", kind: "auto", screens: "all" },
+        { name: "JSON2Video", kind: "auto", screens: "all" },
+        { name: "ElevenLabs", kind: "auto", screens: "all" },
+        { name: "Vbee", kind: "auto", screens: "all" },
+        { name: "Groq", kind: "auto", screens: "all" },
+        { name: "Pollinations", kind: "auto", screens: "anh" },
+        { name: "Leonardo", kind: "auto", screens: "anh" },
+        { name: "LightVisual", kind: "auto", screens: "anh" },
+        { name: "Grok", kind: "auto", screens: "anh" },
+        { name: "Thư Ký Mỹ Linh", kind: "luna", screens: "all" }
+      ];
+      function aiOptionApplies(opt, key) {
+        var str = String(opt.screens || "all");
+        if (str === "all") return true;
+        return str.split(",").map(function (x) { return x.trim(); }).indexOf(key) !== -1;
+      }
+      function buildAiSelect(key, managed, linkedStaff) {
+        var scr = document.querySelector('.screen[data-screen="' + key + '"]');
+        if (!scr) return;
+        var sel = scr.querySelector("[data-ai-select]");
+        if (!sel) return;
+        var cfg = FEATURE_AI[key];
+        var cur = cfg ? cfg.main : "";
+        var html = "";
+        (managed || []).forEach(function (o) {
+          if (!aiOptionApplies(o, key)) return;
+          html += '<option value="' + escHtml(o.name) + '">' + escHtml(o.name) + "</option>";
+        });
+        (linkedStaff || []).forEach(function (name) {
+          html += '<option value="Muse của ' + escHtml(name) + '">Muse của ' + escHtml(name) + "</option>";
+        });
+        sel.innerHTML = html;
+        var want = cur;
+        var found = false;
+        for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === want) { found = true; break; } }
+        if (!found) want = AI_DEFAULTS[key] || "";
+        var hasDefault = false;
+        for (var j = 0; j < sel.options.length; j++) { if (sel.options[j].value === want) { hasDefault = true; break; } }
+        if (!hasDefault && sel.options.length) want = sel.options[0].value;
+        sel.value = want;
+        setAI(key, want, true);
+      }
+      function loadAiOptions() {
+        var keys = ["kenh", "truyen", "anh"];
+        Promise.all([
+          fetch("/api/ai-options").then(function (r) { return r.json(); }).catch(function () { return null; }),
+          fetch("/api/muse/linked").then(function (r) { return r.json(); }).catch(function () { return null; })
+        ]).then(function (results) {
+          var managed = (results[0] && results[0].ok && Array.isArray(results[0].options) && results[0].options.length)
+            ? results[0].options : AI_MANAGED_FALLBACK;
+          var linked = (results[1] && results[1].ok && Array.isArray(results[1].staff)) ? results[1].staff : [];
+          keys.forEach(function (k) { buildAiSelect(k, managed, linked); });
+        });
+      }
+      loadAiOptions();
+
       /* ===== Lịch & Kế hoạch theo từng dự án (dữ liệu mẫu) ===== */
-      var PLANS = { web: {}, page: {}, kenh: {}, truyen: {}, anh: {}, designweb: {} };
+      var PLANS = { kenh: {}, truyen: {}, anh: {} };
 
       var PLAN_CAL = '<svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>';
       function escHtml(str) {
@@ -4665,7 +4720,7 @@ input[type="radio"]{ accent-color:var(--teal); }
         });
       }
 
-      /* ===== Viết truyện: form 2 nhánh + đồng bộ xuống Lịch & nhiệm vụ ===== */
+      /* ===== Viết content: form 2 nhánh + đồng bộ xuống Lịch & nhiệm vụ ===== */
       function updateStorySummary() {
         var scr = document.querySelector('.screen[data-screen="truyen"]');
         if (!scr) return;
@@ -4688,12 +4743,14 @@ input[type="radio"]{ accent-color:var(--teal); }
         if (!scr) return;
         var modeSel = scr.querySelector("[data-story-mode]");
         var mode = modeSel ? modeSel.value : "continue";
-        var isContinue = mode !== "new";
+        var isContent = mode === "post" || mode === "caption" || mode === "script";
+        var isContinue = !isContent && mode !== "new";
         var branches = scr.querySelectorAll("[data-branch]");
         for (var bi = 0; bi < branches.length; bi++) {
-          var want = isContinue ? "continue" : "new";
+          var want = isContent ? "content" : isContinue ? "continue" : "new";
           branches[bi].hidden = branches[bi].getAttribute("data-branch") !== want;
         }
+        if (isContent) return; // Content kênh không đồng bộ xuống Lịch & kế hoạch truyện.
         var storyName, chapterNum, chapterLabel;
         if (isContinue) {
           var sel = scr.querySelector("[data-story-select]");
@@ -5415,7 +5472,7 @@ input[type="radio"]{ accent-color:var(--teal); }
       }
       function renderPsAppTables(ps) {
         var at = ps.appTasks || {};
-        var featNames = { web: "Chăm sóc web", page: "Chăm sóc page", kenh: "Xây dựng kênh", truyen: "Viết truyện", anh: "Thiết kế hình ảnh", designweb: "Design Web" };
+        var featNames = { kenh: "Xây dựng kênh", truyen: "Viết content", anh: "Thiết kế hình ảnh" };
         var bf = at.byFeature || {};
         var featHtml = '<thead><tr><th>Tính năng</th><th>Tổng</th><th>Xong</th><th>Đang chạy</th><th>Chờ Luna</th><th>Chờ duyệt</th><th>Lỗi</th></tr></thead><tbody>';
         Object.keys(featNames).forEach(function (k) {
@@ -5460,7 +5517,7 @@ input[type="radio"]{ accent-color:var(--teal); }
            ĐANG TẠO = running + luna; TÁI VỀ = review.
            Content = nhiệm vụ Đang tạo có viết bài (tiêu đề "Viết bài
            SEO..." hoặc payload có dòng "Chủ đề:", hoặc tính năng
-           Viết truyện); Tạo ảnh = nhiệm vụ Đang tạo còn lại.
+           Viết content); Tạo ảnh = nhiệm vụ Đang tạo còn lại.
          Chấm LED (giữ đúng demo, anh chốt 17/11): tia MUSE → ĐANG TẠO
          (Muse ra lệnh thì mới Đang tạo); 2 đoạn nối vòng con mỗi đoạn
          1 chấm, 0,5 giây/đoạn; dây LỖI chỉ có LED khi Lỗi > 0; dây
@@ -5482,8 +5539,8 @@ input[type="radio"]{ accent-color:var(--teal); }
       /* Khối này nằm ở script block 1 (top-level) nên KHÔNG thấy các biến trong
          IIFE AppBackend (FEATURE_KEYS / FEATURE_NAMES / fmtTime) — dùng bản sao
          cục bộ, và gọi AppBackend qua window.AppBackend (chẩn đoán QA32 16/11). */
-      var SIG_FEATURE_KEYS = ["web", "page", "kenh", "truyen", "anh", "designweb"];
-      var SIG_FEATURE_NAMES = { web: "Chăm sóc web", page: "Chăm sóc page", kenh: "Xây dựng kênh", truyen: "Viết truyện", anh: "Thiết kế hình ảnh", designweb: "Design Web" };
+      var SIG_FEATURE_KEYS = ["kenh", "truyen", "anh"];
+      var SIG_FEATURE_NAMES = { kenh: "Xây dựng kênh", truyen: "Viết content", anh: "Thiết kế hình ảnh" };
       /* Yêu cầu 46: tiêu đề hiển thị của nhiệm vụ. Nhiệm vụ cũ trong D1 lưu
          tiêu đề chung chung ("Việc chăm sóc web mới", "Bài đăng page mới",
          "Video mới", "<loại ảnh> — dự án mới", "Trang chủ khách hàng mới")
@@ -5491,10 +5548,7 @@ input[type="radio"]{ accent-color:var(--teal); }
          Nhiệm vụ có tiêu đề riêng giữ nguyên. Gắn lên window để cả 3 block
          script dùng chung. */
       var LEGACY_GENERIC_TITLES = {
-        web: ["Việc chăm sóc web mới"],
-        page: ["Bài đăng page mới"],
-        kenh: ["Video mới"],
-        designweb: ["Trang chủ khách hàng mới"]
+        kenh: ["Video mới"]
       };
       window.displayTaskTitle = function (t) {
         if (!t) return "";
@@ -5509,8 +5563,8 @@ input[type="radio"]{ accent-color:var(--teal); }
         if (t.feature === "anh" && / — dự án mới$/.test(title)) return name;
         return title;
       };
-      var MCP_FEATURE_COLORS = { web: "#FB923C", page: "#60A5FA", kenh: "#2DD4BF", truyen: "#A78BFA", anh: "#FBBF24", designweb: "#F472B6" };
-      var MCP_AGENT_WIRE = { web: "w-agent-web", page: "w-agent-page", kenh: "w-agent-kenh", truyen: "w-agent-truyen", anh: "w-agent-anh", designweb: "w-agent-designweb" };
+      var MCP_FEATURE_COLORS = { kenh: "#2DD4BF", truyen: "#A78BFA", anh: "#FBBF24" };
+      var MCP_AGENT_WIRE = { kenh: "w-agent-kenh", truyen: "w-agent-truyen", anh: "w-agent-anh" };
       var MCP_STATUS_FILTER = { queue: "waiting", sent: "luna", error: "error", creating: "running", done: "completed", returned: "review" };
       var MCP_STATUS_NAMES = { queue: "Hàng chờ", sent: "Gửi Muse", error: "Lỗi, dừng", creating: "Đang tạo", done: "Hoàn tất", returned: "Tái về" };
       var MCP_PANEL_LABELS = { running: "đang chạy", luna: "đang gửi Muse", waiting: "hàng chờ", review: "chờ duyệt", completed: "đã xong", error: "lỗi" };
@@ -5582,7 +5636,7 @@ input[type="radio"]{ accent-color:var(--teal); }
         return c;
       }
       /* Nhiệm vụ Đang tạo nào là "viết bài" (vòng con Content) — tiêu đề bài
-         SEO, hoặc payload có dòng "Chủ đề:", hoặc tính năng Viết truyện.
+         SEO, hoặc payload có dòng "Chủ đề:", hoặc tính năng Viết content.
          Nhiệm vụ Đang tạo còn lại vào vòng con Tạo ảnh. Tổng 2 vòng con
          luôn bằng ĐANG TẠO (quy ước suy từ dữ liệu demo 14:16 17/11:
          1 bài SEO + 3 việc chăm sóc web chung). */
@@ -6027,7 +6081,7 @@ input[type="radio"]{ accent-color:var(--teal); }
         }
         updateDashStats();
         if (typeof closeDash === "function") closeDash();
-        var planKeys = ["web", "page", "kenh", "truyen", "anh", "designweb"];
+        var planKeys = ["kenh", "truyen", "anh"];
         for (var pk = 0; pk < planKeys.length; pk++) renderPlan(planKeys[pk]);
         if (staff && currentScreen === "accounts") {
           go("dashboard");
@@ -6062,25 +6116,21 @@ input[type="radio"]{ accent-color:var(--teal); }
       /* Mặc định: mỗi tài khoản được miễn phí 1 lượt/tuần cho MỖI tính năng.
          Muốn dùng nhiều hơn thì phải mua thêm lượt — Admin setup tăng riêng cho từng người theo số tiền đã nạp. */
       var MEMBERS = {}; // Du lieu that tu API /api/admin/users (xem AppBackend.loadAdminUsers).
-      var SETUP_FIELDS = ["web", "page", "kenh", "truyen", "anh", "designweb"];
+      var SETUP_FIELDS = ["kenh", "truyen", "anh"];
       var SETUP_FEATURES = [
-        { k: "web", short: "Web" },
-        { k: "page", short: "Page" },
         { k: "kenh", short: "Kênh" },
-        { k: "truyen", short: "Truyện" },
-        { k: "anh", short: "Ảnh" },
-        { k: "designweb", short: "Design Web" }
+        { k: "truyen", short: "Content" },
+        { k: "anh", short: "Ảnh" }
       ];
-      var USAGE_NAMES = { web: "Chăm sóc web", page: "Chăm sóc page", kenh: "Xây dựng kênh", truyen: "Viết truyện", anh: "Thiết kế hình ảnh", designweb: "Design Web" };
+      var USAGE_NAMES = { kenh: "Xây dựng kênh", truyen: "Viết content", anh: "Thiết kế hình ảnh" };
       function refreshRemain(row, m) {
         if (!row || !m) return;
         /* Cột "Lượt dùng" chỉ còn 1 icon: số trên icon là số lượt còn lại ít nhất
-           trong 6 tính năng (ưu tiên Design Web khi bằng nhau); bấm icon mở popup
-           bảng thống kê đầy đủ. */
+           trong 3 tính năng xây kênh; bấm icon mở popup bảng thống kê đầy đủ. */
         var hot = null;
         SETUP_FEATURES.forEach(function (f) {
           var rem = Math.max(0, (m.limits[f.k] || 0) - (m.used[f.k] || 0));
-          if (!hot || rem < hot.rem || (rem === hot.rem && f.k === "designweb")) {
+          if (!hot || rem < hot.rem) {
             hot = { k: f.k, name: f.short, rem: rem };
           }
         });
@@ -6212,8 +6262,8 @@ input[type="radio"]{ accent-color:var(--teal); }
          - Nhan vien chi thay viec cua minh (server loc); Admin thay tat ca. */
       window.AppState = { me: null, quota: null, tasks: [] };
       window.AppBackend = (function () {
-        var FEATURE_KEYS = ["web", "page", "kenh", "truyen", "anh", "designweb"];
-        var FEATURE_NAMES = { web: "Chăm sóc web", page: "Chăm sóc page", kenh: "Xây dựng kênh", truyen: "Viết truyện", anh: "Thiết kế hình ảnh", designweb: "Design Web" };
+        var FEATURE_KEYS = ["kenh", "truyen", "anh"];
+        var FEATURE_NAMES = { kenh: "Xây dựng kênh", truyen: "Viết content", anh: "Thiết kế hình ảnh" };
         var FEED_ICON = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>';
         var SVG_SETUP = '<svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l-.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>';
         var SVG_LOCK = '<svg class="ic sm ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><svg class="ic sm ic-unlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>';
@@ -6575,7 +6625,6 @@ input[type="radio"]{ accent-color:var(--teal); }
           refreshQuota();
           /* M5 (30/11): /api/websites yêu cầu đăng nhập — khách link gọi sẽ 401
              mà không nhận được website nào; bỏ qua cho sạch console. */
-          if (!(AppState.me && AppState.me.role === "link")) loadWebsites();
           /* Yêu cầu 36: lấy trạng thái kết nối Canva TRƯỚC khi vẽ danh sách
              nhiệm vụ để thẻ ảnh đã hoàn thành hiện đúng nút (Chỉnh tiếp /
              Kết nối Canva / dòng nhờ admin). refreshCanvaStatus tự gọi lại
@@ -6599,45 +6648,6 @@ input[type="radio"]{ accent-color:var(--teal); }
           }).catch(function () {});
         }
         function afterTaskChange() { refreshQuota(); refreshDashboard(); }
-
-        /* ---------- Website khách đã lưu (Yêu cầu 38) ---------- */
-        // Lúc mở app: GET /api/websites rồi thêm option vào select dự án
-        // Chăm sóc web (bỏ trùng theo label). Select Chăm sóc page KHÔNG thêm —
-        // page không có tài khoản admin trong bảng websites (form page không có
-        // 3 ô Link admin / ID / Pass), thêm vào đó sẽ sai luồng đăng bài.
-        function loadWebsites() {
-          return api("/api/websites").then(function (res) {
-            var list = (res && res.websites) || [];
-            if (!list.length) return;
-            var sel = document.getElementById("web-site");
-            if (!sel) return;
-            var planSel = document.querySelector('.screen[data-screen="web"] [data-plan-select]');
-            list.forEach(function (w) {
-              var label = w.address ? (w.name + " — " + w.address) : w.name;
-              var exists = false;
-              for (var i = 0; i < sel.options.length; i++) {
-                if (sel.options[i].textContent === label || sel.options[i].textContent === w.name) exists = true;
-              }
-              if (!exists) {
-                var opt = document.createElement("option");
-                opt.textContent = label;
-                var addOpt = sel.querySelector('option[value="__new"]');
-                if (addOpt) sel.insertBefore(opt, addOpt); else sel.appendChild(opt);
-              }
-              if (planSel) {
-                var pExists = false;
-                for (var j = 0; j < planSel.options.length; j++) {
-                  if (planSel.options[j].textContent === label || planSel.options[j].textContent === w.name) pExists = true;
-                }
-                if (!pExists) {
-                  var po = document.createElement("option");
-                  po.textContent = label;
-                  planSel.appendChild(po);
-                }
-              }
-            });
-          }).catch(function () { /* Chưa đăng nhập / lỗi mạng thì thôi — select mẫu vẫn dùng được. */ });
-        }
 
         /* ---------- Nhiem vu ---------- */
         function loadTasks() {
@@ -6744,7 +6754,7 @@ input[type="radio"]{ accent-color:var(--teal); }
             SCREENS.dashboard.detail = detailHtml;
             STAFF_DOCK_STATS = SCREENS.dashboard.stats;
             STAFF_DOCK_DETAIL = detailHtml;
-            var DOCK_SHORT = { web: "WEB", page: "PAGE", kenh: "KÊNH", truyen: "TRUYỆN", anh: "THIẾT KẾ", designweb: "DESIGN WEB" };
+            var DOCK_SHORT = { kenh: "KÊNH", truyen: "CONTENT", anh: "THIẾT KẾ" };
             FEATURE_KEYS.forEach(function (key) {
               var bf = d.byFeature[key];
               if (!bf || !SCREENS[key]) return;
@@ -7087,12 +7097,9 @@ input[type="radio"]{ accent-color:var(--teal); }
       window.APP_CONFIG = {
         app: { name: "Ứng Dụng Điều Khiển AI", commander: "THƯ KÝ MỸ LINH — CHỈ HUY", version: "v2" },
         features: {
-          web:       { configId: "cham-soc-web",      name: "Chăm sóc web",      aiPrimary: "Thư Ký Mỹ Linh",  aiBackup: "Google Search Console API" },
-          page:      { configId: "cham-soc-page",     name: "Chăm sóc page",     aiPrimary: "Thư Ký Mỹ Linh",  aiBackup: "Meta Graph API" },
           kenh:      { configId: "xay-dung-kenh",     name: "Xây dựng kênh",     aiPrimary: "Wan 3.0",         aiBackup: "fal.ai (Kling 3.0)" },
-          truyen:    { configId: "viet-truyen",       name: "Viết truyện",       aiPrimary: "Gemini API",      aiBackup: "ElevenLabs / Vbee" },
-          anh:       { configId: "thiet-ke-hinh-anh", name: "Thiết kế hình ảnh", aiPrimary: "Pollinations",     aiBackup: "LightVisual / Grok" },
-          designweb: { configId: "design-web",        name: "Design Web",        aiPrimary: "Thư Ký Mỹ Linh",  aiBackup: "Leonardo / Gemini" }
+          truyen:    { configId: "viet-truyen",       name: "Viết content",      aiPrimary: "Gemini API",      aiBackup: "ElevenLabs / Vbee" },
+          anh:       { configId: "thiet-ke-hinh-anh", name: "Thiết kế hình ảnh", aiPrimary: "Pollinations",     aiBackup: "LightVisual / Grok" }
         }
       };
 
@@ -7743,7 +7750,16 @@ input[type="radio"]{ accent-color:var(--teal); }
             line("Phong cách", selText("kenh-style")); line("Thời lượng", selText("kenh-length"));
           } else if (key === "truyen") {
             var mode = selText("truyen-loai");
-            if (mode && mode.indexOf("mới") !== -1 && val("truyen-ten-moi")) {
+            var modeVal = (document.getElementById("truyen-loai") || {}).value || "";
+            if (modeVal === "post" || modeVal === "caption" || modeVal === "script") {
+              var kindLabel = modeVal === "post" ? "Bài đăng kênh" : modeVal === "caption" ? "Caption" : "Kịch bản video";
+              var topic = val("truyen-content-topic");
+              d.title = (modeVal === "post" ? "Viết bài đăng: " : modeVal === "caption" ? "Viết caption: " : "Viết kịch bản video: ") + (topic || featName);
+              d.meta = kindLabel;
+              d.contentKind = modeVal;
+              line("Loại content", kindLabel); line("Chủ đề", topic);
+              line("Ý chính cần nói", val("truyen-content-points")); line("Ghi chú", val("truyen-content-note"));
+            } else if (mode && mode.indexOf("mới") !== -1 && val("truyen-ten-moi")) {
               d.title = "Truyện mới: " + val("truyen-ten-moi");
               var g = selText("truyen-genre"); if (g === "Khác (tự nhập)") g = val("truyen-genre-custom") || g;
               d.meta = [g, val("truyen-so-chuong-du-kien") ? "Dự kiến " + val("truyen-so-chuong-du-kien") + " chương" : ""].filter(Boolean).join(" · ");
@@ -7778,42 +7794,6 @@ input[type="radio"]{ accent-color:var(--teal); }
             line("Dự án", selText("anh-project")); line("Loại hình ảnh", type); line("Tên / tiêu đề ảnh", d.img.name);
             line("Kích thước", (w && h) ? w + " × " + h + " px" : ""); line("Phong cách", d.img.style);
             line("Số lượng", d.img.count); line("Mô tả chi tiết", d.img.desc);
-          } else if (key === "designweb") {
-            var cust = selText("design-project");
-            if (cust === "+ Thêm mới...") cust = "";
-            cust = cust || val("np-name-design");
-            /* Yêu cầu 46 (sửa thêm khi QA bằng mắt 17/11): option dự án đã mang
-               sẵn tiền tố loại trang ("Trang chủ ZA Project", "Landing page Dư Dư
-               Beauty Spa") nên dùng nguyên văn làm tiêu đề — code cũ ghép thêm
-               "Trang chủ " thành "Trang chủ Trang chủ ZA Project". */
-            d.title = cust || featName;
-            var secs = [];
-            var secEls = document.querySelectorAll("#designSections .sec-name");
-            for (var i = 0; i < secEls.length; i++) secs.push(secEls[i].textContent.trim());
-            var logo = "";
-            var radios = document.querySelectorAll('[data-screen="designweb"] input[type="radio"]:checked');
-            if (radios.length) { var sp = radios[0].closest("label") ? radios[0].closest("label").querySelector("span") : null; logo = sp ? sp.textContent.trim() : ""; }
-            var mats = [];
-            ["design-mat-photo", "design-mat-nums", "design-mat-quote"].forEach(function (id) { var el = document.getElementById(id); if (el && el.checked) mats.push(el.value); });
-            /* Yêu cầu 28: số ảnh thật của khách + ảnh tham khảo đã đính kèm (file gốc
-               gửi riêng qua FormData trong onAssign; đây chỉ là metadata để hiển thị). */
-            var matPhotoInput = document.getElementById("design-mat-photos");
-            var matPhotoItems = (matPhotoInput && matPhotoInput._refItems) || [];
-            var refInput = document.getElementById("design-ref");
-            var refItems = (refInput && refInput._refItems) || [];
-            d.web = { customer: cust, field: val("design-linhvuc"), color: val("design-color"), font: val("design-font"), ref: val("design-ref-link"), sections: secs, logoPos: logo, note: val("design-note"),
-              audience: val("design-audience"), action: selText("design-action"), materials: mats,
-              clientPhotos: matPhotoItems.length, clientPhotoNames: matPhotoItems.map(function (it) { return it.name; }),
-              refPhotos: refItems.length };
-            d.meta = [d.web.field, d.web.color ? "Màu: " + d.web.color : "", secs.length ? secs.length + " mục" : ""].filter(Boolean).join(" · ");
-            line("Khách hàng / dự án", cust); line("Lĩnh vực", d.web.field); line("Màu chủ đạo", d.web.color);
-            line("Font chữ", d.web.font); line("Website tham khảo", d.web.ref);
-            line("Đối tượng xem web", d.web.audience); line("Hành động chính", d.web.action);
-            line("Chất liệu thật đã có", mats.join(", "));
-            line("Ảnh thật của khách", matPhotoItems.length ? matPhotoItems.length + " ảnh: " + d.web.clientPhotoNames.join(", ") : (mats.indexOf("Ảnh thật") >= 0 ? "Đã tick nhưng chưa đính kèm ảnh" : "Không có — dùng ảnh Google hoặc AI"));
-            line("Ảnh mẫu / tài liệu tham khảo", refItems.length ? refItems.length + " ảnh" : "");
-            line("Các mục cần có", secs.join(", ")); line("Vị trí logo", logo); line("Ghi chú", d.web.note);
-          }
           return d;
         }
 
@@ -8066,29 +8046,21 @@ input[type="radio"]{ accent-color:var(--teal); }
           var d = collect(key);
           if (!d) return; // collect() đã báo lỗi cụ thể.
           d.ai = feat.aiPrimary;
+          /* [refocus 01/12] Chọn Muse của nhân viên: nhiệm vụ mang tên người
+             nhận là nhân viên đó để Muse của họ hỏi app là thấy việc. */
+          var aiSel = scr ? scr.querySelector("[data-ai-select]") : null;
+          var aiVal = aiSel ? aiSel.value : "";
+          var museStaff = aiVal.indexOf("Muse của ") === 0 ? aiVal.slice(10) : "";
+          var postBody = { feature: key, title: d.title, payload: d };
+          if (museStaff) postBody.assignee_name = museStaff;
           var btn = form.querySelector(".btn-run");
           if (btn) btn.disabled = true;
-          /* Yêu cầu 28: Design Web gửi multipart kèm ảnh (file gốc từ initRef),
-             server tạo nhiệm vụ trạng thái 'luna' và gửi brief sang Telegram. */
-          var isDesignWeb = key === "designweb";
+          /* [refocus 01/12] Design Web đã bỏ — chỉ còn Thiết kế hình ảnh gửi
+             multipart kèm ảnh mẫu (file gốc từ initRef). */
           var isAnh = key === "anh";
-          var matItems = [];
           var refItems = [];
           var submitPromise;
-          if (isDesignWeb) {
-            var matInput = document.getElementById("design-mat-photos");
-            matItems = (matInput && matInput._refItems) || [];
-            var refInput = document.getElementById("design-ref");
-            refItems = (refInput && refInput._refItems) || [];
-            var bad = validatePhotoFiles(matItems, MAX_PHOTOS_CLIENT, "ảnh thật của khách")
-              || validatePhotoFiles(refItems, MAX_PHOTOS_REF, "ảnh mẫu / tài liệu tham khảo");
-            if (bad) { toast(bad); if (btn) btn.disabled = false; return; }
-            var fd = new FormData();
-            fd.append("payload", JSON.stringify({ feature: key, title: d.title, payload: d }));
-            matItems.forEach(function (it) { if (it.file) fd.append("clientPhotos", it.file); });
-            refItems.forEach(function (it) { if (it.file) fd.append("refPhotos", it.file); });
-            submitPromise = apiForm("/api/tasks", fd);
-          } else if (isAnh) {
+          if (isAnh) {
             /* Yêu cầu 33: Thiết kế hình ảnh gửi multipart kèm ảnh mẫu (file gốc
                từ initRef) — server gọi Gemini thật, không chạy mô phỏng. */
             var anhRefInput = document.getElementById("anh-ref");
@@ -8096,11 +8068,11 @@ input[type="radio"]{ accent-color:var(--teal); }
             var badAnh = validatePhotoFiles(refItems, MAX_PHOTOS_REF, "ảnh mẫu");
             if (badAnh) { toast(badAnh); if (btn) btn.disabled = false; return; }
             var fdAnh = new FormData();
-            fdAnh.append("payload", JSON.stringify({ feature: key, title: d.title, payload: d }));
+            fdAnh.append("payload", JSON.stringify(postBody));
             refItems.forEach(function (it) { if (it.file) fdAnh.append("refPhotos", it.file); });
             submitPromise = apiForm("/api/tasks", fdAnh);
           } else {
-            submitPromise = api("/api/tasks", { method: "POST", body: { feature: key, title: d.title, payload: d } });
+            submitPromise = api("/api/tasks", { method: "POST", body: postBody });
           }
           submitPromise
             .then(function (res) {
@@ -8115,19 +8087,8 @@ input[type="radio"]{ accent-color:var(--teal); }
               if (task.status === "luna") {
                 /* Yêu cầu 28 + 30: nhiệm vụ qua cầu nối Luna — không chạy thanh tiến độ
                    giả, chờ Thư Ký Mỹ Linh làm thật rồi trả kết quả về app. */
-                var luna = task.luna || (task.payload && task.payload.luna) || {};
-                if (isDesignWeb && luna.notified === false) {
-                  /* Giữ lại ảnh đã đính kèm để bấm "Gửi lại brief" thử lại trong phiên này. */
-                  li._pendingPhotos = {
-                    client: matItems.map(function (it) { return it.file; }).filter(Boolean),
-                    ref: refItems.map(function (it) { return it.file; }).filter(Boolean)
-                  };
-                  toast("Đã tạo nhiệm vụ nhưng chưa gửi được brief sang Telegram — bấm “Gửi lại brief” trên thẻ nhiệm vụ để thử lại.");
-                } else {
-                  toast("Đã gửi brief cho Thư Ký Mỹ Linh: " + d.title + (isDesignWeb ? " — chờ bản vẽ." : " — chờ kết quả."));
-                  if (form.reset) form.reset();
-                  if (isDesignWeb) clearRefInputs(form);
-                }
+                toast("Đã gửi brief cho Thư Ký Mỹ Linh: " + d.title + " — chờ kết quả.");
+                if (form.reset) form.reset();
               } else if (key === "anh") {
                 /* Yêu cầu 35: Pollinations chạy thật ở server — không chạy mô
                    phỏng, tiến độ thật về qua poller (5 giây/nhịp). Thiếu key
@@ -8140,7 +8101,8 @@ input[type="radio"]{ accent-color:var(--teal); }
                 } else if (task.status === "waiting") {
                   /* Yêu cầu 45 (sửa luật 17/11/2026): việc ảnh vào Hàng chờ —
                      job Pollinations ở server cũng chờ tới lượt mới tạo ảnh. */
-                  toast("Đã xếp hàng chờ — " + feat.name + " đang bận, việc sẽ tự chạy khi tới lượt.");
+                  if (museStaff) toast("Đã giao cho Muse của " + museStaff + " — Muse sẽ nhận việc khi hỏi app.");
+                  else toast("Đã xếp hàng chờ — " + feat.name + " đang bận, việc sẽ tự chạy khi tới lượt.");
                 } else if (task.status === "error") {
                   var gErr = (task.payload && task.payload.pollinations && task.payload.pollinations.error) || (task.payload && task.payload.gemini && task.payload.gemini.error) || "Chưa tạo được ảnh — xem lý do trên thẻ nhiệm vụ.";
                   toast(gErr);
@@ -8151,9 +8113,10 @@ input[type="radio"]{ accent-color:var(--teal); }
               } else if (task.status === "waiting") {
                 /* Yêu cầu 45 (sửa luật 17/11/2026): nhiệm vụ vào Hàng chờ thì
                    KHÔNG chạy mô phỏng — mô phỏng chỉ chạy khi được đẩy lên
-                   Đang tạo (xem resume ở signalTick). Chạy ngay lúc này sẽ
+                   Đang tạo (xem resume ở pollTasks). Chạy ngay lúc này sẽ
                    hoàn tất thẳng, phá luật xếp hàng. */
-                toast("Đã xếp hàng chờ — " + feat.name + " đang bận, việc sẽ tự chạy khi tới lượt.");
+                if (museStaff) toast("Đã giao cho Muse của " + museStaff + " — Muse sẽ nhận việc khi hỏi app.");
+                else toast("Đã xếp hàng chờ — " + feat.name + " đang bận, việc sẽ tự chạy khi tới lượt.");
                 var qW = task.quota;
                 if (qW && quotaCache && quotaCache[key]) { quotaCache[key].used = qW.used; quotaCache[key].remaining = qW.remaining; }
                 if (form.reset) form.reset();
@@ -9322,6 +9285,11 @@ input[type="radio"]{ accent-color:var(--teal); }
           var prompt = ($("vb-prompt").value || "").trim();
           var duration = parseInt(($("vb-duration").value || ""), 10);
           var assignee = ($("vb-assignee").value || "").trim() || displayName();
+          /* [refocus 01/12] Màn Dựng video chọn Muse của nhân viên: giao cho
+             Muse đó làm, bất kể ô Người nhận đang ghi tên nào. */
+          var kenhSel = document.querySelector('.screen[data-screen="kenh"] [data-ai-select]');
+          var kenhAi = kenhSel ? kenhSel.value : "";
+          if (kenhAi.indexOf("Muse của ") === 0) assignee = kenhAi.slice(10);
           var projectId = $("vb-project").value || "";
           if (!prompt) return fail("Thiếu prompt — nhập prompt hiện hành của video (mục 2).");
           if (!duration || duration < 1) return fail("Nhập thời lượng video (giây) — mục 5.");
@@ -9724,6 +9692,10 @@ input[type="radio"]{ accent-color:var(--teal); }
         var codesCard = $("muse-codes-card");
         if (codesCard) codesCard.hidden = false;
         loadMuseCodes();
+        /* [refocus 01/12] Quản lý AI mở cùng lúc — cũng sau mã PIN. */
+        var aiCard = $("ai-options-card");
+        if (aiCard) aiCard.hidden = false;
+        loadAiOptionsAdmin();
         var box = $("admin-vault");
         if (box) box.innerHTML = '<p class="hint">Đang tải kho…</p>';
         if (!api) {
@@ -9880,6 +9852,91 @@ input[type="radio"]{ accent-color:var(--teal); }
             loadMuseCodes();
           }).catch(function (err) { toast("Không thu hồi được mã: " + (err.message || "lỗi mạng")); rv.disabled = false; rv.textContent = oldRvText; });
         }
+      });
+
+      /* ================= 7c. QUẢN LÝ AI (Admin, 01/12/2026) =================
+         Danh sách AI trong bộ chọn ở 3 màn còn lại — chỉ Admin sau mã PIN.
+         Muse của nhân viên tự hiện theo kết nối, không thêm/xoá tay ở đây. */
+      function aiOptKindLabel(kind) {
+        if (kind === "luna") return "Thư Ký Mỹ Linh";
+        if (kind === "muse") return "Muse nhân viên";
+        return "AI tự động";
+      }
+      function aiOptScreensLabel(screens) {
+        if (!screens || screens === "all") return "Tất cả màn";
+        var names = { kenh: "Dựng video", truyen: "Viết content", anh: "Thiết kế hình ảnh" };
+        return String(screens).split(",").map(function (x) { return names[x.trim()] || x.trim(); }).join(", ");
+      }
+      function renderAiOptions(list, linkedStaff) {
+        var box = $("aiOptionsList");
+        if (!box) return;
+        var rows = [];
+        (list || []).forEach(function (o) {
+          rows.push('<div class="mc-row"><div><div class="mc-name">' + esc(o.name || "") + '</div>' +
+            '<div class="mc-code-txt">' + aiOptKindLabel(o.kind) + ' · ' + aiOptScreensLabel(o.screens) + '</div></div>' +
+            '<div class="mc-actions"><button class="btn-ghost btn-sm" type="button" data-ai-del="' + esc(o.id || "") + '" data-ai-name="' + esc(o.name || "") + '">Xoá</button></div></div>');
+        });
+        (linkedStaff || []).forEach(function (name) {
+          rows.push('<div class="mc-row"><div><div class="mc-name">Muse của ' + esc(name) + '</div>' +
+            '<div class="mc-code-txt">Muse nhân viên · tự hiện theo kết nối</div></div>' +
+            '<div class="mc-actions"><span class="tag done">Đã kết nối</span></div></div>');
+        });
+        box.innerHTML = rows.length ? rows.join("") : '<p class="hint">Chưa có AI nào.</p>';
+      }
+      function loadAiOptionsAdmin() {
+        var box = $("aiOptionsList");
+        if (!box) return;
+        if (!api) { box.innerHTML = '<p class="hint">API chưa trả về (backend chưa chạy) — chưa xem được danh sách AI.</p>'; return; }
+        Promise.all([
+          apiGet("/api/admin/ai-options").catch(function (e) { return { ok: false, error: e.message }; }),
+          apiGet("/api/muse/linked").catch(function () { return { ok: false, staff: [] }; })
+        ]).then(function (r) {
+          renderAiOptions(r[0] && r[0].options, r[1] && r[1].staff);
+        }).catch(function (e) {
+          box.innerHTML = '<p class="hint">Không tải được danh sách AI: ' + esc(e.message || "API chưa trả về.") + '</p>';
+        });
+      }
+      var aiOptCreateBtn = $("aiOptCreateBtn");
+      if (aiOptCreateBtn) aiOptCreateBtn.addEventListener("click", function () {
+        var nameInput = $("aiOptName");
+        var msg = $("aiOptCreateMsg");
+        var name = nameInput ? nameInput.value.trim() : "";
+        var kind = ($("aiOptKind") || {}).value || "auto";
+        var screens = [];
+        var allBox = null;
+        document.querySelectorAll(".ai-opt-screen").forEach(function (cb) {
+          if (cb.value === "all") { allBox = cb; return; }
+          if (cb.checked) screens.push(cb.value);
+        });
+        if (!name) { if (msg) msg.textContent = "Nhập tên AI hiển thị."; if (nameInput) nameInput.focus(); return; }
+        if (allBox && allBox.checked) screens = ["all"];
+        if (!screens.length) { if (msg) msg.textContent = "Chọn ít nhất một màn áp dụng."; return; }
+        if (!api) { if (msg) msg.textContent = "API chưa trả về — chưa thêm được AI."; return; }
+        aiOptCreateBtn.disabled = true;
+        if (msg) msg.textContent = "Đang thêm AI…";
+        apiCall("/api/admin/ai-options", "POST", { name: name, kind: kind, screens: screens.join(",") }).then(function () {
+          if (msg) msg.textContent = "Đã thêm AI “" + name + "”.";
+          if (nameInput) nameInput.value = "";
+          loadAiOptionsAdmin();
+          if (window.loadAiOptions) window.loadAiOptions();
+        }).catch(function (e) {
+          if (msg) msg.textContent = "Không thêm được AI: " + (e.message || "lỗi mạng");
+        }).then(function () { aiOptCreateBtn.disabled = false; });
+      });
+      document.addEventListener("click", function (e) {
+        var del = e.target && e.target.closest ? e.target.closest("[data-ai-del]") : null;
+        if (!del) return;
+        var id = del.getAttribute("data-ai-del");
+        var nm = del.getAttribute("data-ai-name") || "";
+        if (!window.confirm || !window.confirm("Xoá AI “" + nm + "” khỏi danh sách? Màn đang chọn AI này sẽ tự về AI mặc định.")) return;
+        if (!api) { toast("API chưa trả về — chưa xoá được AI."); return; }
+        if (del.disabled) return;
+        del.disabled = true;
+        apiCall("/api/admin/ai-options/" + encodeURIComponent(id), "DELETE", null).then(function () {
+          toast("Đã xoá AI “" + nm + "”.");
+          loadAiOptionsAdmin();
+          if (window.loadAiOptions) window.loadAiOptions();
+        }).catch(function (err) { toast("Không xoá được AI: " + (err.message || "lỗi mạng")); del.disabled = false; });
       });
 
       /* ================= ĐIỀU HƯỚNG: tải lười dữ liệu từng màn ================= */
