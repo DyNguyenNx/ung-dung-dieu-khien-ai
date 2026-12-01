@@ -1700,6 +1700,7 @@
   --border-soft:#DCE6EC; --bg-soft:#E2EBF0; --bg-brief:#FFFFFF;
   --amber-fill:#F5A623; --hover-lav:rgba(15,181,163,.14);
   --teal:#0FB5A3; --teal-d:#0A9A89; --teal-soft:#D8F3EF; --clay-edge:#087F72;
+  --bubble-mine:#c9e4ff;
   --glass:rgba(255,255,255,.55); --glass-line:rgba(255,255,255,.60);
   --track:#E2EBF0;
   --violet:#7C6FF0; --violet-soft:rgba(124,111,240,.16); --violet-ink:#574EC2;
@@ -2199,7 +2200,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .msg .bubble-wrap{ min-width:0; }
 .msg .mname{ font-size:12.5px; font-weight:600; color:var(--muted); margin:0 2px 4px; }
 .msg .bubble{ background:#fff; border:0; border-radius:14px; box-shadow:0 1px 2px rgba(10,40,70,.10); padding:8px 12px; font-size:14.5px; line-height:1.55; color:var(--ink); overflow-wrap:anywhere; position:relative; }
-.msg.mine .bubble{ background:var(--teal-soft); }
+.msg.mine .bubble{ background:var(--bubble-mine); }
 /* Nút trả lời từng tin (01/12, anh chốt — như nút trả lời trên side chat):
    nổi ở mép bong bóng, chỉ hiện khi rê chuột (desktop), luôn hiện trên cảm ứng. */
 .msg-reply-btn{ position:absolute; top:50%; right:-34px; transform:translateY(-50%); width:28px; height:28px; border-radius:50%; border:0; background:var(--card); color:var(--muted); box-shadow:0 1px 4px rgba(10,40,70,.18); cursor:pointer; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; padding:0; }
@@ -9991,13 +9992,13 @@ input[type="radio"]{ accent-color:var(--teal); }
           var m = chatMsgsCache[i];
           var prev = chatMsgsCache[i - 1];
           var grouped = prev && prev.sender_name === m.sender_name && (m.created_at - prev.created_at) < 5 * 60 * 1000;
-          var mine = m.sender_name === me;
+          var mine = m.sender_name === me || (window.mcIsAdminName && window.mcIsAdminName(me) && window.mcIsAdminName(m.sender_name));
           var next = chatMsgsCache[i + 1];
           var lastInGroup = !next || next.sender_name !== m.sender_name || (next.created_at - m.created_at) >= 5 * 60 * 1000;
           html += '<div class="msg' + (mine ? " mine" : "") + (grouped ? " grouped" : "") + '" data-msg-id="' + esc(m.id) + '">' +
-            (grouped ? '<span class="chat-avatar-spacer"></span>' : chatAvatarHtml(m.sender_kind, m.sender_name)) +
+            (mine ? "" : (grouped ? '<span class="chat-avatar-spacer"></span>' : chatAvatarHtml(m.sender_kind, m.sender_name))) +
             '<div class="bubble-wrap">' +
-            (grouped ? "" : '<div class="mname">' + esc(m.sender_name) + "</div>") +
+            ((grouped || mine) ? "" : '<div class="mname">' + esc(m.sender_name) + "</div>") +
             '<div class="bubble">' +
             (m.reply_to ? chatReplyQuoteHtml(m) : "") +
             '<button type="button" class="msg-reply-btn" data-reply-id="' + esc(m.id) + '" aria-label="Trả lời tin nhắn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button>' +
