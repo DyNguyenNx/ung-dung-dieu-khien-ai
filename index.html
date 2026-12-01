@@ -5912,7 +5912,10 @@ input[type="radio"]{ accent-color:var(--teal); }
           /* Yêu cầu 43: poll nhiệm vụ chạy mọi màn (chỉ dừng khi tab ẩn) để
              % Luna đẩy về hiện cả trên màn tính năng — không chỉ Dashboard. */
           startTaskPolling();
-          if (AppState.me && AppState.me.role === "admin") loadAdminUsers();
+          /* (01/12) Chỉ tải danh sách tài khoản cho admin đăng nhập thật —
+             khách link (kể cả tên admin) không vào được màn Quản lý tài khoản
+             nên gọi API này chỉ nhận 403 vô ích. */
+          if (AppState.me && AppState.me.role === "admin" && (AppState.me.id || "").indexOf("link:") !== 0) loadAdminUsers();
         }
         function refreshQuota() {
           return api("/api/quota").then(function (res) {
@@ -6715,7 +6718,16 @@ input[type="radio"]{ accent-color:var(--teal); }
             approveBtn.disabled = true;
             api("/api/tasks/" + task.id + "/approve", { method: "POST", body: {} })
               .then(function () { toast("Đã duyệt — nhân viên đã thấy được " + (task.feature === "designweb" ? "file thiết kế." : "kết quả.")); refreshTaskItem(li, task.id); })
-              .catch(function (e) { toast(e.message || "Không duyệt được."); approveBtn.disabled = false; });
+              .catch(function (e) {
+                /* (01/12) Lỗi 401/403 ở đây thường là chưa có quyền admin —
+                   khách link cần nhập mã PIN phòng riêng trước (server chấp
+                   nhận cookie PIN thay session admin). */
+                if (e.status === 401 || e.status === 403) {
+                  toast("Cần nhập mã PIN phòng riêng trước rồi bấm Duyệt lại.");
+                  if (window.go) window.go("admin-room");
+                } else { toast(e.message || "Không duyệt được."); }
+                approveBtn.disabled = false;
+              });
           });
           var resendBtn = li.querySelector("[data-resend-brief]");
           if (resendBtn) resendBtn.addEventListener("click", function () {
@@ -7525,13 +7537,17 @@ input[type="radio"]{ accent-color:var(--teal); }
         if (linkEntry) linkEntry.hidden = true;
         hideAuthWrap();
         if (!window.AppState) window.AppState = { me: null, quota: null, tasks: [] };
-        window.AppState.me = { id: "link:" + name, name: name, role: "link" };
+        /* (01/12) Tên admin vào bằng link thì nhận role admin luôn để nút
+           Duyệt (và các nút chỉ admin) hiện — trước đây mọi khách link đều
+           là role "link" nên anh không duyệt được nhiệm vụ nào. Quyền thật
+           phía server vẫn kiểm bằng session admin hoặc cookie PIN. */
+        window.AppState.me = { id: "link:" + name, name: name, role: mcIsAdminName(name) ? "admin" : "link" };
         var chip = $("userChip");
         if (chip) {
           chip.hidden = false;
           var av = $("userChipAvatar"); if (av) av.textContent = initials(name);
           var nm = $("userChipName"); if (nm) nm.textContent = name;
-          var rl = $("userChipRole"); if (rl) rl.textContent = "Vào bằng link";
+          var rl = $("userChipRole"); if (rl) rl.textContent = mcIsAdminName(name) ? "Admin" : "Vào bằng link";
           var lo = $("logoutBtn"); if (lo) lo.style.display = "none";
         }
         var railAv = $("railAvatar");

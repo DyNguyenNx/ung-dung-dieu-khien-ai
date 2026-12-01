@@ -111,9 +111,17 @@ export async function requireAuth(env, request) {
 }
 export async function requireAdmin(env, request) {
   const { user, response } = await requireAuth(env, request);
-  if (response) return { user: null, response };
-  if (user.role !== 'admin') return { user: null, response: err('Chỉ Admin mới dùng được chức năng này.', 403) };
-  return { user, response: null };
+  if (!response && user.role === 'admin') return { user, response: null };
+  // (01/12) Admin vào bằng link không có session: mã PIN phòng riêng cũng
+  // chứng minh quyền admin — PIN vốn đã mở Phòng riêng/kho/AI/mã Muse, cùng
+  // mức tin cậy với tài khoản admin. Trả user tổng hợp để các nơi dùng
+  // user.id (chống tự sửa/xóa tài khoản, state OAuth Canva) vẫn chạy nhất quán.
+  const pin = await requirePin(env, request);
+  if (pin.ok) return { user: { id: 'pin-admin', name: 'Admin (PIN)', role: 'admin', status: 'active' }, response: null };
+  // Session có vấn đề (khóa/chờ duyệt/từ chối) thì giữ nguyên lỗi đó.
+  if (response && parseCookies(request).session) return { user: null, response };
+  if (user) return { user: null, response: err('Chỉ Admin mới dùng được chức năng này.', 403) };
+  return { user: null, response: pin.response };
 }
 
 // ---------- Link mode (Word v3, 25/11/2026): văn phòng chung mở bằng link ----------
