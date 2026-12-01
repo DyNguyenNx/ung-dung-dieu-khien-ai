@@ -2202,12 +2202,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .msg .bubble{ background:#fff; border:0; border-radius:14px; box-shadow:0 1px 2px rgba(10,40,70,.10); padding:8px 12px; font-size:14.5px; line-height:1.55; color:var(--ink); overflow-wrap:anywhere; position:relative; }
 .msg.mine .bubble{ background:var(--bubble-mine); }
 /* Nút trả lời từng tin (01/12, anh chốt — như nút trả lời trên side chat):
-   nổi ở mép bong bóng, chỉ hiện khi rê chuột (desktop), luôn hiện trên cảm ứng. */
-.msg-reply-btn{ position:absolute; top:50%; right:-34px; transform:translateY(-50%); width:28px; height:28px; border-radius:50%; border:0; background:var(--card); color:var(--muted); box-shadow:0 1px 4px rgba(10,40,70,.18); cursor:pointer; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; padding:0; }
+   nổi ở mép bong bóng, chỉ hiện khi rê chuột (desktop), luôn hiện trên cảm ứng.
+   SỬA 01/12: nút PHẢI chồng lên mép bong bóng (right/left -14px, nửa nút
+   nằm trong bong bóng) — trước đây để -34px, nút nằm hẳn ngoài .msg nên
+   rê chuột từ bong bóng sang nút là mất :hover, nút biến mất trước khi
+   bấm được (anh báo 19:25). */
+.msg-reply-btn{ position:absolute; top:50%; right:-14px; transform:translateY(-50%); width:28px; height:28px; border-radius:50%; border:0; background:var(--card); color:var(--muted); box-shadow:0 1px 4px rgba(10,40,70,.18); cursor:pointer; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; padding:0; z-index:2; }
 .msg-reply-btn svg{ width:15px; height:15px; }
 .msg:hover .msg-reply-btn{ opacity:1; pointer-events:auto; }
 .msg-reply-btn:hover{ color:var(--teal); }
-.msg.mine .msg-reply-btn{ right:auto; left:-34px; }
+.msg.mine .msg-reply-btn{ right:auto; left:-14px; }
 @media (hover:none){ .msg-reply-btn{ opacity:1; pointer-events:auto; } }
 /* Khối trích dẫn trong bong bóng của tin trả lời — bấm để nhảy về tin gốc. */
 .msg-quote{ border-left:3px solid var(--teal); background:rgba(15,181,163,.09); border-radius:8px; padding:6px 10px; margin-bottom:6px; cursor:pointer; }
