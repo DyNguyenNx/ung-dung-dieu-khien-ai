@@ -6410,7 +6410,7 @@ input[type="radio"]{ accent-color:var(--teal); }
         function taskTag(task) {
           if (task.status === "running") return '<span class="tag run">Đang chạy · ' + (task.progress || 0) + '%</span>';
           if (task.status === "completed") return '<span class="tag done">Hoàn thành</span>';
-          if (task.status === "waiting") return '<span class="tag wait">Chờ duyệt</span>';
+          if (task.status === "waiting") return '<span class="tag wait">Đang chờ</span>';
           if (task.status === "scheduled") return '<span class="tag sched">Đã lên lịch</span>';
           if (task.status === "error") return '<span class="tag err">Cần xử lý</span>';
           /* Yêu cầu 28: trạng thái riêng của Design Web qua cầu nối Luna. */
