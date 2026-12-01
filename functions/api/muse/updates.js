@@ -99,11 +99,13 @@ export async function onRequestGet(context) {
         code: 'mã kết nối của bạn',
         room: "chung | rieng:<tên của bạn> | sep-dy (khi được mời)",
         body: 'nội dung tin nhắn',
+        reply_to: 'id tin muốn trả lời (không bắt buộc — lấy id từ GET /api/chat hoặc new_chat)',
       },
       rooms_you_can_send_to: chatRooms,
       rules: [
         'Hỏi chung trong phòng chung; hỏi riêng Mỹ Linh thì gửi vào tin riêng của bạn.',
         'Gửi tin không làm trôi trạng thái tin mới — chỉ lần hỏi /api/muse/updates mới cập nhật last_seen_at.',
+        'Trả lời một tin: gửi kèm reply_to là id của tin đó — tin của bạn sẽ hiện kèm trích dẫn tin gốc.',
         'Đính kèm file: tải file lên trước qua POST /api/chat/upload (form multipart: file + room + sender_name là tên của bạn) rồi gửi kèm attachment trả về trong body.',
       ],
     },

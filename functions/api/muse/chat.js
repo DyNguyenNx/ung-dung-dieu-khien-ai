@@ -8,7 +8,7 @@
 // - Tin của chính Muse đó không hiện lại trong new_chat của /api/muse/updates.
 import { json, err, uuid } from '../../_lib/auth.js';
 import { findLinkByCode } from '../../_lib/muse-links.js';
-import { parseRoom, canSendToRoom, chatMessageRow, validAttachment, MAX_CHAT_BODY } from '../../_lib/chat-rooms.js';
+import { parseRoom, canSendToRoom, fetchChatMessage, checkReplyTo, validAttachment, MAX_CHAT_BODY } from '../../_lib/chat-rooms.js';
 
 export async function onRequestPost(context) {
   let body;
@@ -30,11 +30,15 @@ export async function onRequestPost(context) {
   const sender = { kind: 'muse', name: row.staff_name };
   const perm = await canSendToRoom(context.env, room, sender);
   if (!perm.ok) return err(perm.error, 403);
+  // Trả lời một tin (migration 014): reply_to phải là tin đã có trong
+  // cùng phòng.
+  const reply = await checkReplyTo(context.env, room, body.reply_to);
+  if (reply.error) return err(reply.error, 400);
   const now = Date.now();
   const id = uuid();
   await context.env.DB.prepare(
-    'INSERT INTO chat_messages (id, room, sender_kind, sender_name, body, attachment, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
-  ).bind(id, room, 'muse', row.staff_name, text, attachment ? JSON.stringify(attachment) : null, now).run();
-  const saved = await context.env.DB.prepare('SELECT * FROM chat_messages WHERE id = ?').bind(id).first();
-  return json({ ok: true, message: chatMessageRow(saved) }, 201);
+    'INSERT INTO chat_messages (id, room, sender_kind, sender_name, body, attachment, reply_to, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+  ).bind(id, room, 'muse', row.staff_name, text, attachment ? JSON.stringify(attachment) : null, reply.id, now).run();
+  const saved = await fetchChatMessage(context.env, id);
+  return json({ ok: true, message: saved }, 201);
 }

@@ -13,6 +13,7 @@
 import { json, err, uuid, lunaSecretOk, optionalAuth, requireAdmin } from '../../_lib/auth.js';
 import {
   parseRoom, isAdminName, canSendToRoom, canViewRoom, chatMessageRow,
+  fetchChatMessage, checkReplyTo, CHAT_MESSAGE_SELECT,
   validAttachment, MAX_CHAT_BODY,
 } from '../../_lib/chat-rooms.js';
 
@@ -98,7 +99,7 @@ export async function onRequestGet(context) {
     return err('Bạn chưa được vào phòng này.', 403);
   }
   const { results } = await context.env.DB.prepare(
-    'SELECT * FROM chat_messages WHERE room = ? AND created_at > ? ORDER BY created_at ASC LIMIT ?',
+    CHAT_MESSAGE_SELECT + ' WHERE m.room = ? AND m.created_at > ? ORDER BY m.created_at ASC LIMIT ?',
   ).bind(room, since, limit).all();
   return json({ ok: true, room, messages: (results || []).map(chatMessageRow) });
 }
@@ -139,11 +140,15 @@ export async function onRequestPost(context) {
   if (text.length > MAX_CHAT_BODY) return err(`Tin nhắn dài quá ${MAX_CHAT_BODY} ký tự.`, 400);
   const perm = await canSendToRoom(context.env, room, sender);
   if (!perm.ok) return err(perm.error, 403);
+  // Trả lời một tin (migration 014): reply_to phải là tin đã có trong
+  // cùng phòng, nếu không thì báo lỗi chứ không lưu id lạ.
+  const reply = await checkReplyTo(context.env, room, body.reply_to);
+  if (reply.error) return err(reply.error, 400);
   const now = createdAt;
   const id = uuid();
   await context.env.DB.prepare(
-    'INSERT INTO chat_messages (id, room, sender_kind, sender_name, body, attachment, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
-  ).bind(id, room, sender.kind, sender.name, text, attachment ? JSON.stringify(attachment) : null, now).run();
-  const row = await context.env.DB.prepare('SELECT * FROM chat_messages WHERE id = ?').bind(id).first();
-  return json({ ok: true, message: chatMessageRow(row) }, 201);
+    'INSERT INTO chat_messages (id, room, sender_kind, sender_name, body, attachment, reply_to, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+  ).bind(id, room, sender.kind, sender.name, text, attachment ? JSON.stringify(attachment) : null, reply.id, now).run();
+  const row = await fetchChatMessage(context.env, id);
+  return json({ ok: true, message: row }, 201);
 }

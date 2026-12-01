@@ -136,6 +136,29 @@ export function chatMessageRow(row) {
   } catch {
     attachment = null;
   }
+  // Tin được trả lời (reply_to, migration 014): câu SELECT kèm sẵn
+  // reply_sender / reply_body / reply_attachment qua subselect — client
+  // hiện khối trích dẫn mà không cần tải thêm.
+  let replyExcerpt = null;
+  let replyKind = null;
+  if (row.reply_to) {
+    const rb = String(row.reply_body || '').trim();
+    if (rb) {
+      replyExcerpt = rb.replace(/\s+/g, ' ').slice(0, 120);
+      replyKind = 'text';
+    } else if (row.reply_attachment) {
+      try {
+        const ra = JSON.parse(row.reply_attachment);
+        if (ra && ra.kind) {
+          replyKind = ra.kind;
+          replyExcerpt = ra.kind === 'image' ? 'Ảnh'
+            : ra.kind === 'video' ? 'Video'
+            : ra.kind === 'link' ? 'Link: ' + (ra.name || '')
+            : 'File: ' + (ra.name || '');
+        }
+      } catch { replyExcerpt = null; }
+    }
+  }
   return {
     id: row.id,
     room: row.room,
@@ -144,7 +167,38 @@ export function chatMessageRow(row) {
     body: row.body,
     attachment,
     created_at: row.created_at,
+    reply_to: row.reply_to || null,
+    reply_sender: row.reply_sender || null,
+    reply_excerpt: replyExcerpt,
+    reply_kind: replyKind,
   };
+}
+
+// Câu SELECT tin kèm thông tin tin được trả lời (dùng cho GET phòng và
+// sau khi INSERT để trả về đúng dòng vừa lưu).
+export const CHAT_MESSAGE_SELECT = `SELECT m.*,
+  (SELECT sender_name FROM chat_messages r WHERE r.id = m.reply_to) AS reply_sender,
+  (SELECT body FROM chat_messages r WHERE r.id = m.reply_to) AS reply_body,
+  (SELECT attachment FROM chat_messages r WHERE r.id = m.reply_to) AS reply_attachment
+FROM chat_messages m`;
+
+export async function fetchChatMessage(env, id) {
+  const row = await env.DB.prepare(
+    CHAT_MESSAGE_SELECT + ' WHERE m.id = ?',
+  ).bind(id).first();
+  return chatMessageRow(row);
+}
+
+// Kiểm tra reply_to: phải là id của một tin đã có trong CÙNG phòng.
+// Trả null nếu hợp lệ (hoặc không có reply_to), trả thông báo lỗi nếu không.
+export async function checkReplyTo(env, room, replyTo) {
+  const id = String(replyTo || '').trim().slice(0, 100);
+  if (!id) return { id: null, error: null };
+  const orig = await env.DB.prepare(
+    'SELECT 1 FROM chat_messages WHERE id = ? AND room = ?',
+  ).bind(id, room).first();
+  if (!orig) return { id: null, error: 'Tin nhắn được trả lời không tồn tại trong phòng này.' };
+  return { id, error: null };
 }
 
 export const ATTACH_KINDS = ['image', 'video', 'file', 'link'];
