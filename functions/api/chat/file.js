@@ -8,7 +8,7 @@ export async function onRequestGet(context) {
     return err('Chưa cấu hình kho file (R2).', 503);
   }
   const key = String(new URL(context.request.url).searchParams.get('key') || '');
-  if (!key || !key.startsWith('chat/') || key.includes('..')) {
+  if (!key || (!key.startsWith('chat/') && !key.startsWith('avatars/')) || key.includes('..')) {
     return err('Khóa file không hợp lệ.', 400);
   }
   const obj = await context.env.CHAT_FILES.get(key);

@@ -3805,6 +3805,10 @@ input[type="radio"]{ accent-color:var(--teal); }
               <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Muse của tôi</h2>
               <div id="museLinkBody"><p class="hint">Đang tải trạng thái kết nối…</p></div>
             </div>
+            <div class="card" id="avatarCard" style="margin-bottom:16px;">
+              <h2>Ảnh đại diện của tôi</h2>
+              <div id="avatarCardBody"><p class="hint">Đang tải…</p></div>
+            </div>
             <div class="card">
               <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Cài đặt “tự nhận việc”</h2>
               <p class="hint">Đây là <b>cài đặt của riêng nhân viên</b>, làm 1 lần trong Muse của mình / trong app. Nhân viên bật thì Muse của mình tự nhận việc theo đúng loại đã chọn; <b>tắt bất cứ lúc nào</b>.</p>
@@ -8046,6 +8050,126 @@ input[type="radio"]{ accent-color:var(--teal); }
         });
       }
 
+      /* Ảnh đại diện tự đổi (01/12, anh chốt 17:34): mỗi tài khoản đổi ảnh
+         của chính mình trong màn Cài đặt. Admin (anh) lưu qua mã PIN phòng
+         riêng; nhân viên lưu qua mã kết nối đã lưu trong trình duyệt. */
+      var AV_MAX_BYTES = 5 * 1024 * 1024;
+      var avPendingFile = null;
+      function avWho() {
+        var me = displayName();
+        if (mcIsAdminName(me)) return { who: "admin", name: "Dy" };
+        var saved = mcSaved();
+        if (saved && saved.code) return { who: "muse", name: saved.staff_name || me, code: saved.code };
+        return null;
+      }
+      function avShowCurrent(url, name) {
+        var img = $("av-current"), fb = $("av-fallback");
+        if (url) {
+          if (img) { img.src = url; img.style.display = ""; }
+          if (fb) fb.style.display = "none";
+        } else {
+          if (img) img.style.display = "none";
+          if (fb) { fb.style.display = ""; fb.textContent = String(name || "?").charAt(0) || "?"; }
+        }
+      }
+      function loadAvatarCard() {
+        var body = $("avatarCardBody");
+        if (!body) return;
+        var w = avWho();
+        if (!w) {
+          body.innerHTML = '<p class="hint">Vào app bằng đúng tên tài khoản của bạn để đổi ảnh đại diện.</p>';
+          return;
+        }
+        avPendingFile = null;
+        body.innerHTML =
+          '<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">' +
+            '<img id="av-current" src="" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid #D8F3EF;display:none;" />' +
+            '<div id="av-fallback" style="width:72px;height:72px;border-radius:50%;background:#0FB5A3;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600;">?</div>' +
+            '<div><div id="av-name" style="font-weight:600;"></div>' +
+            '<div class="hint" id="av-status"></div></div>' +
+          '</div>' +
+          '<div class="field"><label>Chọn ảnh mới</label><input id="av-file" type="file" accept="image/*" /></div>' +
+          '<div class="form-foot"><button class="btn-run" type="button" id="av-save">Lưu ảnh đại diện</button> ' +
+          '<button class="btn-run" type="button" id="av-clear" style="background:#fff;color:#1E293B;border:1px solid #CBD5E1;">Gỡ về mặc định</button></div>';
+        $("av-name").textContent = w.name;
+        if (api) {
+          apiGet("/api/chat/members").then(function (res) {
+            var list = (res && res.members) || [], m = null;
+            for (var i = 0; i < list.length; i++) {
+              if (w.who === "admin" && list[i].kind === "admin") m = list[i];
+              if (w.who === "muse" && list[i].kind === "muse" && list[i].name === w.name) m = list[i];
+            }
+            avShowCurrent(m && m.avatar_url, w.name);
+          }).catch(function () { avShowCurrent("", w.name); });
+        }
+        var fileInput = $("av-file");
+        if (fileInput) fileInput.addEventListener("change", function () {
+          var f = fileInput.files && fileInput.files[0];
+          avPendingFile = f || null;
+          if (f) {
+            try { avShowCurrent(URL.createObjectURL(f), w.name); } catch (e) {}
+          }
+        });
+        var saveBtn = $("av-save");
+        if (saveBtn) saveBtn.addEventListener("click", avSave);
+        var clearBtn = $("av-clear");
+        if (clearBtn) clearBtn.addEventListener("click", avClear);
+      }
+      function avSetStatus(msg) { var st = $("av-status"); if (st) st.textContent = msg; }
+      function avAuthHint(w) {
+        return w.who === "admin"
+          ? "Cần nhập mã PIN phòng riêng trước (màn Phòng riêng của Admin) rồi lưu lại."
+          : "Mã kết nối đã hết hiệu lực — kết nối lại rồi thử lại.";
+      }
+      function avSave() {
+        var w = avWho(); if (!w) return;
+        var btn = $("av-save");
+        if (!avPendingFile) { avSetStatus("Chọn ảnh trước đã."); return; }
+        if (avPendingFile.size > AV_MAX_BYTES) { avSetStatus("Ảnh nặng quá 5 MB — chọn ảnh nhẹ hơn."); return; }
+        if (btn) btn.disabled = true;
+        avSetStatus("Đang tải lên…");
+        var fd = new FormData();
+        fd.append("file", avPendingFile);
+        fd.append("who", w.who);
+        if (w.code) fd.append("code", w.code);
+        fetch("/api/avatar/upload", { method: "POST", body: fd }).then(function (res) {
+          return res.json().then(function (d) {
+            if (!res.ok) { var e = new Error((d && d.error) || ("Lỗi tải lên (" + res.status + ")")); e.status = res.status; throw e; }
+            return d.url;
+          });
+        }).then(function (url) {
+          var body = { who: w.who, avatar_url: url };
+          if (w.code) body.code = w.code;
+          return apiCall("/api/avatar/set", "POST", body).then(function () { return url; });
+        }).then(function (url) {
+          avShowCurrent(url, w.name);
+          avPendingFile = null;
+          var f = $("av-file"); if (f) f.value = "";
+          avSetStatus("Đã lưu ảnh đại diện.");
+          if (btn) btn.disabled = false;
+        }).catch(function (e) {
+          avSetStatus((e && e.status === 401) ? avAuthHint(w) : ((e && e.message) || "Lưu chưa được, thử lại nhé."));
+          if (btn) btn.disabled = false;
+        });
+      }
+      function avClear() {
+        var w = avWho(); if (!w) return;
+        var btn = $("av-clear");
+        if (btn) btn.disabled = true;
+        var body = { who: w.who, avatar_url: "" };
+        if (w.code) body.code = w.code;
+        apiCall("/api/avatar/set", "POST", body).then(function () {
+          avPendingFile = null;
+          var f = $("av-file"); if (f) f.value = "";
+          avShowCurrent("", w.name);
+          avSetStatus("Đã gỡ về mặc định.");
+          if (btn) btn.disabled = false;
+        }).catch(function (e) {
+          avSetStatus((e && e.status === 401) ? avAuthHint(w) : ((e && e.message) || "Gỡ chưa được, thử lại nhé."));
+          if (btn) btn.disabled = false;
+        });
+      }
+
       /* ================= DỮ LIỆU MẪU (dùng khi API chưa chạy) ================= */
       var SAMPLE_PROJECTS = [
         { id: "sample-piano", name: "Video Piano Cô Ngọc Minh", description: "Video giới thiệu phần mềm Piano 30 giây — dọc 720×1280, không nhạc, motion graphics theo kịch bản.", status: "active", skill_template: "c", assignee_name: "Cô Ngọc Minh", counts: { characters: 1, scenes: 0, data: 1, tasks: 1 } },
@@ -9523,7 +9647,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           if (key === "dashboard") loadVideoQuotaAll();
           if (key === "admin-room") checkPinStatus();
           if (key === "kenh") { refreshBriefQuota(); if ($("vb-assignee") && !$("vb-assignee").value) $("vb-assignee").value = displayName(); }
-          if (key === "autojob") { loadAutojob(); loadMuseLinkStatus(); }
+          if (key === "autojob") { loadAutojob(); loadMuseLinkStatus(); loadAvatarCard(); }
         };
       }
       /* Khởi tạo lần đầu (sau khi vào bằng link thì loadAll của AppBackend chạy;
