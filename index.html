@@ -1758,14 +1758,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   padding:20px 14px; gap:4px; overflow-y:auto;
 }
 .rail .mark{
-  width:auto; min-height:44px; border-radius:14px; margin:0 0 16px;
+  width:auto; height:auto; min-height:44px; border-radius:14px; margin:0 0 16px;
   background:var(--teal-soft); color:var(--teal-d);
   display:flex; align-items:center; gap:10px; padding:10px 12px;
   font-size:14px; font-weight:800;
 }
 .rail .mark .ic{ width:22px; height:22px; flex:none; }
-.rail .mark img{ height:28px; width:auto; flex:none; }
-.rail .mark .mark-name{ line-height:1.25; }
+.rail .mark img{ height:32px; width:auto; flex:none; }
+.rail .mark .mark-name{ font-size:12px; white-space:nowrap; line-height:1.5; }
 .rail .mark .mark-sub{ display:block; font-size:11px; font-weight:600; color:var(--muted); }
 .rail-btn{
   position:static; width:100%; height:44px; border-radius:14px;
@@ -1820,6 +1820,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   height:44px; border-radius:12px; background:transparent;
   border:0; box-shadow:none;
 }
+/* (01/12) Bỏ viền focus dày ở ô tìm kiếm: luật focus chung (3px teal)
+   ôm quanh ô nhập bên trong, không ôm hết pill, nhìn thô. Chỉ đổi màu
+   viền pill cho biết đang gõ. */
+.search input:focus-visible{ outline:none; }
+.search:focus-within{ border-color:var(--teal); }
 .user-chip{ background:var(--glass); border:1px solid var(--glass-line); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
 .user-chip .uc-avatar{ background:var(--teal-soft); color:var(--teal-d); border-radius:14px; }
 
@@ -2582,7 +2587,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           </div>
           <label class="search">
             <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="searchInput" type="search" placeholder="Tìm nhiệm vụ, bài viết, kênh…" aria-label="Tìm kiếm trong màn hình hiện tại" />
+            <input id="searchInput" type="search" placeholder="Tìm nhiệm vụ…" aria-label="Tìm kiếm trong màn hình hiện tại" />
           </label>
           <div class="user-chip" id="userChip" hidden>
             <span class="uc-avatar" id="userChipAvatar">Dy</span>
@@ -6428,7 +6433,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           if (task.status === "error") return '<span class="tag err">Cần xử lý</span>';
           /* Yêu cầu 28: trạng thái riêng của Design Web qua cầu nối Luna. */
           if (task.status === "luna") return '<span class="tag luna">Chờ Thư Ký Mỹ Linh</span>';
-          if (task.status === "review") return '<span class="tag wait">Chờ anh duyệt</span>';
+          if (task.status === "review") return task.feature === "chat" ? '<span class="tag done">Đã trả lời</span>' : '<span class="tag wait">Chờ anh duyệt</span>';
           return '<span class="tag">' + esc(task.status || "") + '</span>';
         }
         function downloadRowHtml(task, me) {
@@ -6631,9 +6636,16 @@ input[type="radio"]{ accent-color:var(--teal); }
           li.setAttribute("data-owner", task.user_id);
           li.setAttribute("data-task-id", task.id);
           var meta = esc(full.meta || "");
-          var aiName = full.ai || (window.APP_CONFIG.features[task.feature] ? window.APP_CONFIG.features[task.feature].aiPrimary : "");
-          if (meta) meta += " · ";
-          meta += esc(aiName) + " phụ trách";
+          /* (01/12) Tin nhắn Hộp thư: không có AI phụ trách — ghi "Tin nhắn"
+             + tên người gửi, tránh dòng " phụ trách" lơ lửng không tên. */
+          if (task.feature === "chat") {
+            if (meta) meta += " · ";
+            meta += "Tin nhắn" + (full.sender_name ? " · " + esc(full.sender_name) : "");
+          } else {
+            var aiName = full.ai || (window.APP_CONFIG.features[task.feature] ? window.APP_CONFIG.features[task.feature].aiPrimary : "");
+            if (meta) meta += " · ";
+            meta += esc(aiName) + " phụ trách";
+          }
           /* (01/12) Nhiệm vụ cha (video dài) gom các cảnh con: thẻ cha hiện số
              cảnh, cảnh con không hiện riêng trong danh sách (lọc ở các hàm vẽ). */
           var kids = (window.AppState && window.AppState.tasks ? window.AppState.tasks : []).filter(function (x) { return x.parent_task_id === task.id; });
@@ -6642,7 +6654,7 @@ input[type="radio"]{ accent-color:var(--teal); }
             meta += " · " + kids.length + " cảnh" + (kidsDone ? " (" + kidsDone + "/" + kids.length + " xong)" : "");
           }
           var me = window.AppState ? window.AppState.me : null;
-          if (me && me.role === "admin" && task.user_name) {
+          if (me && me.role === "admin" && task.user_name && task.feature !== "chat") {
             meta += ' <span class="owner-tag">Phụ trách: ' + esc(task.user_name) + '</span>';
           }
           var side = taskTag(task);
@@ -6680,18 +6692,38 @@ input[type="radio"]{ accent-color:var(--teal); }
               side += '<div class="t-actions"><button type="button" class="btn-ghost btn-sm" data-resend-brief>Gửi lại brief</button></div>';
             }
           } else if (task.status === "review") {
-            /* Yêu cầu 28 + 30 (mở rộng 01/12 cho Muse nhân viên): ai trả kết quả
-               thì ghi đúng tên đó — Luna hay Muse của Zero — chờ anh duyệt. */
-            var deliveredBy = (task.payload && task.payload.ai) || task.assignee_name || "Thư Ký Mỹ Linh";
-            var resultWord = task.feature === "designweb" ? "bản mới" : "kết quả";
-            if (me && me.role === "admin") {
-              side += '<div class="t-note">' + esc(deliveredBy) + ' đã trả ' + resultWord + ' — bấm Duyệt để trả cho nhân viên.</div>';
-              side += '<div class="t-actions"><button type="button" class="btn-approve" data-approve-task>Duyệt</button></div>';
-              if (task.result_url) side += '<div class="t-actions"><a class="btn-ghost btn-sm" href="' + esc(task.result_url) + '" target="_blank" rel="noopener">Xem kết quả</a></div>';
+            if (task.feature === "chat") {
+              /* (01/12) Tin nhắn Hộp thư: Luna đã trả lời — không có gì để
+                 duyệt, không gọi /api/tasks/:id/approve (server trả 400 vì
+                 chat không qua cầu nối). Chỉ xem/tải nội dung tin nhắn. */
+              side += '<div class="t-note">Thư Ký Mỹ Linh đã trả lời tin nhắn.</div>';
+              side += '<div class="t-actions"><button type="button" class="btn-ghost btn-sm" data-dl="view-result">Xem tin nhắn</button></div>';
               side += downloadRowHtml(task, me);
             } else {
-              side += '<div class="t-note">' + esc(deliveredBy) + ' đã trả ' + resultWord + ' — đang chờ anh duyệt.</div>';
+              /* Yêu cầu 28 + 30 (mở rộng 01/12 cho Muse nhân viên): ai trả kết quả
+                 thì ghi đúng tên đó — Luna hay Muse của Zero — chờ anh duyệt. */
+              var deliveredBy = (task.payload && task.payload.ai) || task.assignee_name || "Thư Ký Mỹ Linh";
+              var resultWord = task.feature === "designweb" ? "bản mới" : "kết quả";
+              if (me && me.role === "admin") {
+                side += '<div class="t-note">' + esc(deliveredBy) + ' đã trả ' + resultWord + ' — bấm Duyệt để trả cho nhân viên.</div>';
+                side += '<div class="t-actions"><button type="button" class="btn-approve" data-approve-task>Duyệt</button></div>';
+                if (task.result_url) side += '<div class="t-actions"><a class="btn-ghost btn-sm" href="' + esc(task.result_url) + '" target="_blank" rel="noopener">Xem kết quả</a></div>';
+                side += downloadRowHtml(task, me);
+              } else {
+                side += '<div class="t-note">' + esc(deliveredBy) + ' đã trả ' + resultWord + ' — đang chờ anh duyệt.</div>';
+              }
             }
+          }
+          /* (01/12) Nhân viên báo cáo nhiệm vụ: người nhận (hoặc admin) thấy
+             nút "Nhận việc" khi đang chờ, "Hoàn thành" khi đang chạy — trước
+             đây thẻ chỉ có "Chi tiết nhiệm vụ", không có chỗ nhận/báo xong. */
+          var staffTask = task.feature === "kenh" || task.feature === "truyen" || task.feature === "anh";
+          var staffMine = me && (me.role === "admin" || (task.assignee_name && task.assignee_name === me.name));
+          if (staffTask && staffMine && task.status === "waiting") {
+            side += '<div class="t-actions"><button type="button" class="btn-run btn-sm" data-accept-task>Nhận việc</button></div>';
+          } else if (staffTask && staffMine && task.status === "running") {
+            side += '<div class="t-actions"><button type="button" class="btn-run btn-sm" data-complete-task>Hoàn thành</button></div>';
+            side += '<div class="staff-complete" hidden><div class="field"><label>Link kết quả</label><input type="text" data-complete-url placeholder="Link video / file kết quả"></div><div class="field"><label>Ghi chú</label><input type="text" data-complete-note placeholder="Ghi chú (không bắt buộc)"></div><div class="t-actions"><button type="button" class="btn-run btn-sm" data-complete-confirm>Xác nhận hoàn thành</button><button type="button" class="btn-ghost btn-sm" data-complete-cancel>Huỷ</button></div></div>';
           }
           li.innerHTML =
             '<div><div class="t-name">' + esc(displayTaskTitle(task)) + '</div><div class="t-meta">' + meta + '</div></div>' +
@@ -6699,8 +6731,9 @@ input[type="radio"]{ accent-color:var(--teal); }
           if (task.status === "completed") wireDownloadButtons(li, task, full);
           if (task.status === "completed" && task.feature === "anh") wireImagePreview(li, task);
           if (task.status === "completed") wireDeleteTaskButton(li, task);
-          if (task.status === "review" && me && me.role === "admin") wireDownloadButtons(li, task, full);
+          if (task.status === "review" && (task.feature === "chat" || (me && me.role === "admin"))) wireDownloadButtons(li, task, full);
           if (task.status === "luna" || task.status === "review") wireLunaButtons(li, task);
+          wireStaffButtons(li, task);
           return li;
         }
 
@@ -6744,6 +6777,48 @@ input[type="radio"]{ accent-color:var(--teal); }
               : api("/api/tasks/" + task.id + "/send-brief", { method: "POST", body: {} });
             p.then(function () { toast("Đã gửi lại brief cho Thư Ký Mỹ Linh."); refreshTaskItem(li, task.id); })
               .catch(function (e) { toast(e.message || "Không gửi lại được brief."); resendBtn.disabled = false; });
+          });
+        }
+        /* (01/12) Nút Nhận việc / Hoàn thành của nhân viên trên thẻ nhiệm vụ.
+           Người nhận (hoặc admin) báo cáo ngay trên thẻ, không phải chờ Muse
+           của mình báo qua API. */
+        function reportStaffProgress(task, status, progress, url, note) {
+          /* Ưu tiên đường /api/muse/progress (đúng luồng Muse, có lăn tiến độ
+             cha khi là video dài) khi nhiệm vụ giao cho Muse và trình duyệt
+             đã lưu mã kết nối của đúng người đó; không có mã thì dùng PATCH
+             chung của văn phòng. */
+          var saved = null;
+          try { saved = (typeof mcSaved === "function") ? mcSaved() : null; } catch (e) { saved = null; }
+          if (task.payload && typeof task.payload.ai === "string" && task.payload.ai.indexOf("Muse của ") === 0 && saved && saved.code && saved.staff_name === task.assignee_name) {
+            return api("/api/muse/progress", { method: "POST", body: { code: saved.code, task_id: task.id, status: status, progress: progress, result_url: url, note: note } });
+          }
+          var body = { status: status, progress: progress };
+          if (url) body.result_url = url;
+          if (note) body.review_note = note;
+          return api("/api/tasks/" + task.id, { method: "PATCH", body: body });
+        }
+        function wireStaffButtons(li, task) {
+          var accBtn = li.querySelector("[data-accept-task]");
+          if (accBtn) accBtn.addEventListener("click", function () {
+            accBtn.disabled = true;
+            reportStaffProgress(task, "running", 0, "", "")
+              .then(function () { toast("Đã nhận việc — bắt đầu làm nhé."); refreshTaskItem(li, task.id); })
+              .catch(function (e) { toast(e.message || "Không nhận được việc."); accBtn.disabled = false; });
+          });
+          var compBtn = li.querySelector("[data-complete-task]");
+          var form = li.querySelector(".staff-complete");
+          if (compBtn && form) compBtn.addEventListener("click", function () { form.hidden = false; compBtn.hidden = true; });
+          var cancelBtn = li.querySelector("[data-complete-cancel]");
+          if (cancelBtn && form && compBtn) cancelBtn.addEventListener("click", function () { form.hidden = true; compBtn.hidden = false; });
+          var confBtn = li.querySelector("[data-complete-confirm]");
+          if (confBtn && form) confBtn.addEventListener("click", function () {
+            var url = ((li.querySelector("[data-complete-url]") || {}).value || "").trim();
+            var note = ((li.querySelector("[data-complete-note]") || {}).value || "").trim();
+            if (!url && !note) { toast("Điền link kết quả hoặc ghi chú rồi xác nhận."); return; }
+            confBtn.disabled = true;
+            reportStaffProgress(task, "completed", 100, url, note)
+              .then(function () { toast("Đã báo cáo hoàn thành."); refreshTaskItem(li, task.id); })
+              .catch(function (e) { toast(e.message || "Không báo cáo được."); confBtn.disabled = false; });
           });
         }
         /* Yêu cầu 34: nút Xoá nhiệm vụ trên thẻ đã Hoàn thành (CHỈ completed).
