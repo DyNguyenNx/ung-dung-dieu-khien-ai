@@ -2213,7 +2213,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
    nút nền tròn trắng có bóng — nhìn nặng, không đẹp như icon trả lời trên
    side chat. Đổi sang icon ↩ cong mềm, nét mảnh (stroke 1.7, 18px), nút
    TRẦN không nền không bóng như icon trên side chat, rê chuột mới đổi teal. */
-.msg-reply-btn{ position:absolute; top:50%; right:-26px; transform:translateY(-50%); width:28px; height:28px; border-radius:50%; border:0; background:transparent; color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; padding:0; z-index:2; }
+.msg-reply-btn{ position:absolute; top:50%; right:-26px; transform:translateY(calc(-50% - 12px)); width:28px; height:28px; border-radius:50%; border:0; background:transparent; color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; padding:0; z-index:2; }
 .msg-reply-btn svg{ width:18px; height:18px; }
 /* Cầu hover vô hình (01/12, sau QA 19:45): nối nút với bong bóng để rê
    chuột CHẬM sang icon cũng không mất hover. Nút chỉ chồng bong bóng 2px,
@@ -2221,26 +2221,38 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
    vài px — rê chậm qua khe đó là mất :hover, icon biến mất trước khi bấm.
    Cầu này (rộng 12px sang trái, cao hơn nút 8px mỗi phía) thuộc về nút nên
    rê lên cầu vẫn tính là rê lên nút, hover không đứt; nó chỉ đè lên vùng
-   padding 12px ở mép phải bong bóng nên không che chữ. */
+   padding 12px ở mép phải bong bóng nên không che chữ.
+   SỬA 01/12 (anh chê bong bóng nhảy khi rê chuột đọc tin): nút trả lời giờ
+   xếp cặp với nút thả cảm xúc ☺ ở cùng 1 mép (↩ trên, ☺ dưới, cách nhau
+   2px, cả cặp căn giữa bong bóng) nên nút ↩ dịch lên 12px so với trước. */
 .msg-reply-btn::before{ content:""; position:absolute; top:-8px; bottom:-8px; left:-12px; right:0; }
 .msg:hover .msg-reply-btn{ opacity:1; pointer-events:auto; }
 .msg-reply-btn:hover{ color:var(--teal); }
 .msg.mine .msg-reply-btn{ right:auto; left:-26px; }
+.msg.mine .msg-reply-btn::before{ left:0; right:-12px; }
 @media (hover:none){ .msg-reply-btn{ opacity:1; pointer-events:auto; } }
 /* Hàng cảm xúc dưới bong bóng (01/12, anh chốt "thả tim/like + thêm icon"):
-   chip đếm theo icon (chip của mình tô đậm), nút ☺ mở bảng chọn — nút ☺
-   nằm TRONG hàng chip dưới bong bóng (không nổi ngoài mép như nút trả lời)
-   nên rê chuột tới luôn được, không gặp lỗi hover-gap như nút ↩ trước đây. */
+   CHỈ còn chip đếm theo icon (chip của mình tô đậm), bấm chip = đổi/gỡ
+   icon đó; hàng chỉ hiện khi đã có chip, nên không làm khung nhảy.
+   Nút ☺ mở bảng chọn thì NỔI Ở MÉP bong bóng, xếp dưới nút trả lời ↩
+   (cùng 1 bên như nút trả lời trên side chat / Zalo): hiện khi rê chuột
+   bằng opacity (không dùng display:none) nên khung chat KHÔNG nhảy —
+   SỬA 01/12 (anh chê 20:55, có video): nút ☺ cũ nằm TRONG hàng chip dưới
+   bong bóng, display:none rồi hiện khi rê chuột nên hàng phình ra 22px,
+   bong bóng nhảy lên nhảy xuống khi đọc tin, rất khó chịu. */
 .msg-reactions{ display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
 .msg-reactions.has-chips{ margin-top:5px; }
 .msg.mine .msg-reactions{ justify-content:flex-end; }
 .msg-react-chip{ display:inline-flex; align-items:center; gap:2px; border:1px solid var(--line); background:#fff; border-radius:999px; padding:1px 7px; font-size:14px; line-height:1.5; cursor:pointer; color:var(--ink); }
 .msg-react-chip span{ font-size:11.5px; font-weight:600; color:var(--muted); }
 .msg-react-chip.mine{ background:#D8F3EF; border-color:#0FB5A3; }
-.msg-react-add{ display:none; width:22px; height:22px; border-radius:50%; border:0; background:transparent; color:var(--muted); font-size:16px; line-height:1; cursor:pointer; align-items:center; justify-content:center; padding:0; }
-.msg:hover .msg-react-add{ display:inline-flex; }
+.msg-react-add{ position:absolute; top:50%; right:-26px; transform:translateY(calc(-50% + 15px)); width:22px; height:22px; border-radius:50%; border:0; background:transparent; color:var(--muted); font-size:16px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; opacity:0; pointer-events:none; z-index:2; }
+.msg-react-add::before{ content:""; position:absolute; top:-8px; bottom:-8px; left:-12px; right:0; }
+.msg:hover .msg-react-add{ opacity:1; pointer-events:auto; }
 .msg-react-add:hover{ color:var(--teal); background:rgba(15,181,163,.12); }
-@media (hover:none){ .msg-react-add{ display:inline-flex; } }
+.msg.mine .msg-react-add{ right:auto; left:-26px; }
+.msg.mine .msg-react-add::before{ left:0; right:-12px; }
+@media (hover:none){ .msg-react-add{ opacity:1; pointer-events:auto; } }
 /* Bảng chọn cảm xúc: 1 khung duy nhất, đặt cố định gần nút ☺ vừa bấm. */
 .chat-react-picker{ position:fixed; z-index:60; display:flex; gap:2px; background:#ffffff; border:1px solid var(--line); border-radius:999px; box-shadow:0 12px 32px rgba(15,23,42,.18); padding:6px 8px; }
 .chat-react-picker[hidden]{ display:none; }
@@ -10182,6 +10194,7 @@ input[type="radio"]{ accent-color:var(--teal); }
             '<div class="bubble">' +
             (m.reply_to ? chatReplyQuoteHtml(m) : "") +
             '<button type="button" class="msg-reply-btn" data-reply-id="' + esc(m.id) + '" aria-label="Trả lời tin nhắn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 3.5 12 9 17"/><path d="M3.5 12H13a7 7 0 0 1 7 7v1"/></svg></button>' +
+            '<button type="button" class="msg-react-add" data-react-open="' + esc(m.id) + '" aria-label="Thả cảm xúc">☺</button>' +
             (m.attachment ? chatAttachHtml(m.attachment) : "") +
             (m.body ? '<div class="mtext">' + chatRenderMentions(m.body).replace(/\n/g, "<br>") + "</div>" : "") +
             "</div>" +
@@ -10247,19 +10260,23 @@ input[type="radio"]{ accent-color:var(--teal); }
       }
       /* ---------- Thả cảm xúc lên tin nhắn (01/12, anh chốt) ----------
          Hàng chip dưới bong bóng: icon + số đếm, chip của mình tô đậm; bấm
-         chip = đổi/gỡ icon đó. Nút ☺ mở bảng chọn 8 icon (chỉ hiện khi rê
-         chuột, luôn hiện trên cảm ứng — cùng kiểu nút trả lời). Bảng chọn là
-         1 khung duy nhất đặt ngoài #chatMsgs nên poll 10s vẽ lại tin không
-         làm mất bảng đang mở. */
+         chip = đổi/gỡ icon đó. Nút ☺ mở bảng chọn 8 icon thì NỔI Ở MÉP
+         bong bóng, xếp dưới nút trả lời ↩ (cùng 1 bên, hiện khi rê chuột
+         bằng opacity nên không làm khung chat nhảy — SỬA 01/12 sau khi anh
+         chê: nút ☺ cũ nằm TRONG hàng chip dưới bong bóng, display:none rồi
+         hiện khi rê chuột nên hàng chip phình ra 22px, bong bóng nhảy lên
+         nhảy xuống khi đọc tin). Bảng chọn là 1 khung duy nhất đặt ngoài
+         #chatMsgs nên poll 10s vẽ lại tin không làm mất bảng đang mở. */
       function chatReactionsHtml(m) {
         var rs = m.reactions || [];
-        var html = '<div class="msg-reactions' + (rs.length ? " has-chips" : "") + '">';
+        if (!rs.length) return "";
+        var html = '<div class="msg-reactions has-chips">';
         for (var i = 0; i < rs.length; i++) {
           var r = rs[i];
           var title = esc((r.reactors || []).join(", "));
           html += '<button type="button" class="msg-react-chip' + (r.mine ? " mine" : "") + '" data-react-chip="' + esc(r.emoji) + '" data-react-msg="' + esc(m.id) + '"' + (title ? ' title="' + title + '"' : "") + '>' + esc(r.emoji) + (r.count > 1 ? ' <span>' + r.count + "</span>" : "") + "</button>";
         }
-        html += '<button type="button" class="msg-react-add" data-react-open="' + esc(m.id) + '" aria-label="Thả cảm xúc">☺</button></div>';
+        html += '</div>';
         return html;
       }
       function chatReact(messageId, emoji) {
