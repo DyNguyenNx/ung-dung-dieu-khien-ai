@@ -6953,7 +6953,7 @@ input[type="radio"]{ accent-color:var(--teal); }
             side += '<div class="t-actions"><button type="button" class="btn-run btn-sm" data-accept-task>Nhận việc</button></div>';
           } else if (staffTask && staffMine && task.status === "running") {
             side += '<div class="t-actions"><button type="button" class="btn-run btn-sm" data-complete-task>Hoàn thành</button></div>';
-            side += '<div class="staff-complete" hidden><div class="field"><label>Link kết quả</label><input type="text" data-complete-url placeholder="Link video / file kết quả"></div><div class="field"><label>Ghi chú</label><input type="text" data-complete-note placeholder="Ghi chú (không bắt buộc)"></div><div class="t-actions"><button type="button" class="btn-run btn-sm" data-complete-confirm>Xác nhận hoàn thành</button><button type="button" class="btn-ghost btn-sm" data-complete-cancel>Huỷ</button></div></div>';
+            side += '<div class="staff-complete" hidden><div class="field"><label>Link kết quả</label><input type="text" data-complete-url placeholder="Link video / file kết quả"></div><div class="field"><label>Gửi file trực tiếp</label><input type="file" data-complete-file><div data-complete-file-status style="font-size:12px;color:var(--muted)"></div></div><div class="field"><label>Ghi chú</label><input type="text" data-complete-note placeholder="Ghi chú (không bắt buộc)"></div><div class="t-actions"><button type="button" class="btn-run btn-sm" data-complete-confirm>Xác nhận hoàn thành</button><button type="button" class="btn-ghost btn-sm" data-complete-cancel>Huỷ</button></div></div>';
           }
           li.innerHTML =
             '<div><div class="t-name">' + esc(displayTaskTitle(task)) + '</div><div class="t-meta">' + meta + '</div></div>' +
@@ -7041,6 +7041,38 @@ input[type="radio"]{ accent-color:var(--teal); }
           var cancelBtn = li.querySelector("[data-complete-cancel]");
           if (cancelBtn && form && compBtn) cancelBtn.addEventListener("click", function () { form.hidden = true; compBtn.hidden = false; });
           var confBtn = li.querySelector("[data-complete-confirm]");
+          /* (01/12, anh chốt) Gửi file kết quả trực tiếp trên thẻ nhiệm vụ:
+             chọn file là tải lên kho của app (/api/chat/upload, cùng đường
+             tải file của khung chat) rồi tự điền link vào ô Link kết quả —
+             không cần gửi qua chat rồi đổi link tay nữa. Trong lúc tải thì
+             khoá nút Xác nhận để khỏi bấm trước khi có link. */
+          var fileInput = li.querySelector("[data-complete-file]");
+          var fileStatus = li.querySelector("[data-complete-file-status]");
+          var urlInput = li.querySelector("[data-complete-url]");
+          if (fileInput && urlInput) fileInput.addEventListener("change", function () {
+            var f = fileInput.files && fileInput.files[0];
+            if (!f) return;
+            var fd = new FormData();
+            fd.append("file", f);
+            fd.append("room", "chung");
+            fd.append("sender_name", task.assignee_name || "");
+            if (confBtn) confBtn.disabled = true;
+            if (fileStatus) fileStatus.textContent = "Đang tải lên…";
+            fetch("/api/chat/upload", { method: "POST", body: fd }).then(function (res) {
+              return res.json().then(function (d) {
+                if (!res.ok) throw new Error((d && d.error) || ("Lỗi tải file (" + res.status + ")"));
+                return d.attachment;
+              });
+            }).then(function (att) {
+              var u = att && att.url ? att.url : "";
+              if (u && u.indexOf("http") !== 0) u = window.location.origin + u;
+              if (u) urlInput.value = u;
+              if (fileStatus) fileStatus.textContent = "Đã tải lên: " + f.name;
+            }).catch(function (e) {
+              if (fileStatus) fileStatus.textContent = "Tải file lỗi: " + (e.message || "thử lại");
+              toast(e.message || "Không tải được file.");
+            }).finally(function () { if (confBtn) confBtn.disabled = false; });
+          });
           if (confBtn && form) confBtn.addEventListener("click", function () {
             var url = ((li.querySelector("[data-complete-url]") || {}).value || "").trim();
             var note = ((li.querySelector("[data-complete-note]") || {}).value || "").trim();
