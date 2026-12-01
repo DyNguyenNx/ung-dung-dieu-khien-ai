@@ -10,6 +10,10 @@
 // kind: 'article' -> feature 'web' (vào vòng Content của MCP);
 //       'design'  -> feature 'anh' (vào vòng Tạo ảnh);
 //       'web'     -> feature 'designweb' (vào vòng Tạo ảnh).
+// TẮT 01/12/2026 (anh Dy chốt: app chỉ còn xây kênh): handleStart từ chối
+// kind 'article' và 'web' — chỉ còn 'design' (Thiết kế hình ảnh) được
+// đẩy qua cầu nối. handleFinish vẫn nhận kết quả của việc đã start trước
+// đó để không kẹt việc đang làm dở.
 // Viết truyện KHÔNG thuộc YC43 (không gắn dự án web nào trong 6 dự án của app).
 // Chỉ đẩy kết quả ĐÃ KIỂM CHỨNG link live: kind 'posted' bắt buộc link
 // (helper kiểm live trước khi gọi); server chỉ kiểm định dạng URL.
@@ -61,6 +65,11 @@ async function handleStart(env, body) {
     return err('project phải là 1 trong: bluemax, binhminh, khanhnghi, inox, tranvu, nhatlinh.', 400);
   }
   if (!MUSE_KINDS[kind]) return err("kind phải là 'article', 'design' hoặc 'web'.", 400);
+  // TẮT 01/12/2026 (anh Dy chốt: app chỉ còn xây kênh): không nhận bài
+  // web/designweb mới qua cầu nối nữa — chỉ còn 'design' (Thiết kế hình ảnh).
+  if (kind === 'article' || kind === 'web') {
+    return err('App chỉ còn phục vụ xây kênh — không nhận bài web/designweb qua cầu nối nữa.', 410);
+  }
   if (!WORK_KEY_RE.test(workKey)) {
     return err('work_key chỉ gồm chữ thường, số và dấu gạch ngang (3–121 ký tự, bắt đầu bằng chữ/số).', 400);
   }
