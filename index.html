@@ -8414,6 +8414,9 @@ input[type="radio"]{ accent-color:var(--teal); }
         if (!vbVal("vb-project")) missing.push("project");
         return missing;
       }
+      /* M1 (QA refocus 01/12): mốc thời gian chặn validator hiện lại hộp lỗi
+         ngay sau khi giao việc thành công — xem vbHideErrorUntil bên dưới. */
+      var vbHideErrorUntil = 0;
       function updateAssignLock() {
         var form = document.querySelector('.screen[data-screen="kenh"] form[data-assign]');
         if (!form) return;
@@ -8449,8 +8452,14 @@ input[type="radio"]{ accent-color:var(--teal); }
         if (btn) btn.disabled = missing.length > 0;
         if (err) {
           if (missing.length) {
-            err.hidden = false;
-            err.textContent = "Còn thiếu: " + missing.map(function (k) { return VB_MISSING_LABELS[k]; }).join(", ") + " — điền đủ mới giao việc được.";
+            /* Vừa giao việc xong (10s đầu): form reset trống nên validator
+               tính là thiếu — nhưng việc đã tạo xong, không hiện lỗi (M1).
+               Nút vẫn khóa đúng (form trống), chỉ ẩn hộp lỗi. */
+            if (Date.now() < vbHideErrorUntil) { err.hidden = true; }
+            else {
+              err.hidden = false;
+              err.textContent = "Còn thiếu: " + missing.map(function (k) { return VB_MISSING_LABELS[k]; }).join(", ") + " — điền đủ mới giao việc được.";
+            }
           } else if (err.textContent.indexOf("Còn thiếu") !== -1 || err.textContent.indexOf("hết lượt") !== -1) {
             err.hidden = true;
           }
@@ -8602,7 +8611,7 @@ input[type="radio"]{ accent-color:var(--teal); }
             project_id: projectId,
             due_at: dueVal ? new Date(dueVal).toISOString() : undefined,
             video: video,
-            payload: { feature: "kenh", title: title, topic: topic, platform: ($("kenh-platform").value || ""), video: video, prompt: prompt }
+            payload: { feature: "kenh", title: title, topic: topic, platform: ($("kenh-platform").value || ""), video: video, prompt: prompt, ai: kenhAi }
           };
           var btn = form.querySelector(".btn-run[type='submit']");
           if (btn) btn.disabled = true;
@@ -8613,6 +8622,10 @@ input[type="radio"]{ accent-color:var(--teal); }
           var submitted = false;
           apiCall("/api/tasks", "POST", body).then(function (res) {
             submitted = true;
+            /* M1: chặn validator hiện lại lỗi trong 10s sau khi giao việc —
+               refreshBriefQuota() gọi updateAssignLock() bất đồng bộ sau bước
+               ẩn, form đã reset trống nên nó tính là thiếu. */
+            vbHideErrorUntil = Date.now() + 10000;
             var task = res.task || {};
             var list = scr.querySelector('ul.tasks[data-tasks="kenh"]');
             if (list && window.AppRuntime && window.AppRuntime.renderTaskItem) {
@@ -9368,6 +9381,9 @@ input[type="radio"]{ accent-color:var(--teal); }
       }
       function inboxSnippet(t) {
         var p = t.payload || {};
+        if (t.status === "waiting") {
+          return "Đã giao cho Muse của " + (t.assignee_name || "") + " — đang chờ Muse nhận việc.";
+        }
         if (t.status === "review") {
           var rt = (t.result_text || (p && p.result_text) || "").toString();
           if (rt) return rt.length > 140 ? rt.slice(0, 140) + "…" : rt;
@@ -9378,10 +9394,6 @@ input[type="radio"]{ accent-color:var(--teal); }
       function renderInbox() {
         var list = $("inboxList"), empty = $("inboxEmpty");
         if (!list) return;
-        var items = tasksCache.filter(function (t) { return t.status === "luna" || t.status === "review"; });
-        list.innerHTML = "";
-        if (!items.length) { if (empty) empty.hidden = false; return; }
-        if (empty) empty.hidden = true;
         /* [ket-noi-muse 30/11] Badge "Mới" chỉ trên thẻ chưa đọc CỦA NGƯỜI
            ĐANG DÙNG (assignee_name khớp tên hiển thị) — không đếm chung. */
         var me = inboxSenderName();
@@ -9392,8 +9404,16 @@ input[type="radio"]{ accent-color:var(--teal); }
             var rp = t.status === "review" && (t.result_text || "");
             return !!rp && !pp.read;
           }
+          /* Việc giao Muse đang chờ nhận: chưa đọc cho tới khi người nhận mở thẻ. */
+          if (t.status === "waiting") return !((t.payload || {}).read);
           return t.status === "review";
         }
+        /* [refocus 01/12 — B4] Việc giao Muse (waiting) cũng vào Hộp thư, nhưng
+           CHỈ của đúng người nhận — nếu không, nhân viên sẽ thấy việc của nhau. */
+        var items = tasksCache.filter(function (t) { return t.status === "luna" || t.status === "review" || (t.status === "waiting" && inboxIsMine(t)); });
+        list.innerHTML = "";
+        if (!items.length) { if (empty) empty.hidden = false; return; }
+        if (empty) empty.hidden = true;
         var myUnread = items.filter(function (t) { return inboxIsMine(t) && inboxIsUnread(t); }).length;
         var myWait = items.filter(function (t) { return inboxIsMine(t) && t.status === "luna"; }).length;
         var myDone = items.filter(function (t) { return inboxIsMine(t) && t.status === "review"; }).length;
@@ -9413,21 +9433,22 @@ input[type="radio"]{ accent-color:var(--teal); }
           /* Trả lời của Luna cho tin nhắn: result_text (giao qua /api/luna/delivery). */
           var reply = (isChat && t.status === "review" && (t.result_text || "")) ? String(t.result_text) : "";
           var read = !!p.read;
-          var unread = !isChat ? t.status === "review" : !!reply && !read;
+          var unread = !isChat ? inboxIsUnread(t) : !!reply && !read;
           var mine = inboxIsMine(t);
           var b = document.createElement("button");
           b.type = "button";
           b.className = "msg-card" + (unread ? "" : " read") + (isChat && !reply ? " mine" : "");
           b.setAttribute("data-filter", taskTitle(t));
-          var chip = unread ? "Chưa đọc" : (isChat && !reply ? "Đã gửi" : "Đã nhận");
-          var chipCls = unread ? "wait" : "done";
+          var chip = t.status === "waiting" ? "Đang chờ" : (unread ? "Chưa đọc" : (isChat && !reply ? "Đã gửi" : "Đã nhận"));
+          var chipCls = (t.status === "waiting" || unread) ? "wait" : "done";
           var bodyHtml;
           if (isChat) {
             bodyHtml = '<span class="msg-name">' + esc(p.sender_name || t.assignee_name || "Khách vào bằng link") + '</span>' +
               '<span class="msg-txt">' + esc(p.message || "") + '</span>' +
               (reply ? '<span class="msg-reply"><span class="msg-name">Thư Ký Mỹ Linh</span><span class="msg-txt">' + esc(reply) + '</span></span>' : '');
           } else {
-            bodyHtml = '<span class="msg-name">Thư Ký Mỹ Linh</span>' +
+            var senderName = t.status === "waiting" ? "Muse của " + (t.assignee_name || "") : "Thư Ký Mỹ Linh";
+            bodyHtml = '<span class="msg-name">' + esc(senderName) + '</span>' +
               '<span class="msg-txt">' + esc(inboxSnippet(t)) + " — “" + esc(taskTitle(t)) + "”</span>";
           }
           b.innerHTML =
@@ -9443,6 +9464,8 @@ input[type="radio"]{ accent-color:var(--teal); }
               if (reply && !read) markInboxRead(t);
               return;
             }
+            /* Việc giao Muse đang chờ: mở thẻ là đã đọc → hết badge "Mới". */
+            if (t.status === "waiting" && !read) markInboxRead(t);
             if (window.openTaskDetail) window.openTaskDetail(t.id);
           });
           list.appendChild(b);
