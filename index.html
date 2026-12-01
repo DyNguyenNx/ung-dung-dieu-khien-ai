@@ -3818,6 +3818,7 @@ input[type="radio"]{ accent-color:var(--teal); }
               </div>
               <h2 id="td-title">Chi tiết nhiệm vụ</h2>
               <p class="hint" id="td-meta"></p>
+              <div id="td-result"></div>
               <h3>Prompt hiện hành duy nhất</h3>
               <p class="hint">1 video chỉ có 1 prompt hiện hành — đây là prompt AI đang làm theo. Luna sửa prompt thì bản mới thay thế bản này (bản cũ chỉ giữ trong lịch sử).</p>
               <div class="td-prompt" id="td-prompt">—</div>
@@ -5291,6 +5292,10 @@ input[type="radio"]{ accent-color:var(--teal); }
                Ngoài Dashboard thì chỉ lấy nhiệm vụ, không lấy dashboard
                (đỡ 1 request/nhịp). */
             if (window.AppBackend.renderFeatureLists) window.AppBackend.renderFeatureLists();
+            /* (01/12) Màn Danh sách nhiệm vụ vẽ từ tasksCache riêng — poll trước
+               đây không chạm tới nên Zero báo tiến độ cũng không hiện cho tới khi
+               mở lại màn. Đồng bộ cache rồi vẽ lại khi đang ở màn đó. */
+            if (currentScreen === "tasks" && window.AppBackend && window.AppBackend.refreshTasksScreen) window.AppBackend.refreshTasksScreen(AppState.tasks);
             /* Yêu cầu 45 (sửa luật 17/11/2026): nhiệm vụ vừa được đẩy từ Hàng
                chờ lên Đang tạo thì chạy mô phỏng ngay trong phiên này — không
                chờ tải lại trang. resumeTask đã bỏ qua nhiệm vụ đang chạy mô
@@ -6660,13 +6665,17 @@ input[type="radio"]{ accent-color:var(--teal); }
               side += '<div class="t-actions"><button type="button" class="btn-ghost btn-sm" data-resend-brief>Gửi lại brief</button></div>';
             }
           } else if (task.status === "review") {
-            /* Yêu cầu 28 + 30: Luna đã trả kết quả, chờ anh duyệt — nhân viên chưa thấy kết quả. */
+            /* Yêu cầu 28 + 30 (mở rộng 01/12 cho Muse nhân viên): ai trả kết quả
+               thì ghi đúng tên đó — Luna hay Muse của Zero — chờ anh duyệt. */
+            var deliveredBy = (task.payload && task.payload.ai) || task.assignee_name || "Thư Ký Mỹ Linh";
+            var resultWord = task.feature === "designweb" ? "bản mới" : "kết quả";
             if (me && me.role === "admin") {
-              side += '<div class="t-note">Thư Ký Mỹ Linh đã trả ' + (task.feature === "designweb" ? "bản mới" : "kết quả") + ' — bấm Duyệt để trả cho nhân viên.</div>';
+              side += '<div class="t-note">' + esc(deliveredBy) + ' đã trả ' + resultWord + ' — bấm Duyệt để trả cho nhân viên.</div>';
               side += '<div class="t-actions"><button type="button" class="btn-approve" data-approve-task>Duyệt</button></div>';
+              if (task.result_url) side += '<div class="t-actions"><a class="btn-ghost btn-sm" href="' + esc(task.result_url) + '" target="_blank" rel="noopener">Xem kết quả</a></div>';
               side += downloadRowHtml(task, me);
             } else {
-              side += '<div class="t-note">Thư Ký Mỹ Linh đã trả ' + (task.feature === "designweb" ? "bản mới" : "kết quả") + ' — đang chờ anh duyệt.</div>';
+              side += '<div class="t-note">' + esc(deliveredBy) + ' đã trả ' + resultWord + ' — đang chờ anh duyệt.</div>';
             }
           }
           li.innerHTML =
@@ -8767,6 +8776,14 @@ input[type="radio"]{ accent-color:var(--teal); }
         var title = $("td-title"); if (title) title.textContent = t.title || "Chi tiết nhiệm vụ";
         var meta = $("td-meta");
         if (meta) meta.textContent = "Người nhận: " + (t.assignee_name || t.user_name || "—") + " · Trạng thái: " + (t.status || "—") + " · Tính năng: " + (t.feature || "—") + (isSample ? " · Dữ liệu mẫu — API chưa trả về" : "");
+        /* (01/12) Kết quả Muse/nhân viên giao: link + ghi chú để anh xem trước khi duyệt. */
+        var rBox = $("td-result");
+        if (rBox) {
+          var rHtml = "";
+          if (t.result_url) rHtml += '<p><a href="' + esc(t.result_url) + '" target="_blank" rel="noopener">Xem kết quả</a></p>';
+          if (t.review_note) rHtml += '<p>' + esc(t.review_note) + '</p>';
+          rBox.innerHTML = rHtml ? '<h3>Kết quả giao</h3>' + rHtml : "";
+        }
         var pr = $("td-prompt"); if (pr) pr.textContent = taskPrompt(t);
         var v = taskVideo(t);
         var longMode = v && v.mode === "long";
@@ -9326,6 +9343,13 @@ input[type="radio"]{ accent-color:var(--teal); }
             list.appendChild(window.AppRuntime.renderTaskItem(t));
           }
         });
+      }
+      if (window.AppBackend) {
+        /* (01/12) Cho nhịp poll 15s gọi vào: đồng bộ cache màn Nhiệm vụ rồi vẽ lại. */
+        window.AppBackend.refreshTasksScreen = function (tasks) {
+          tasksCache = (tasks || []).slice();
+          renderTasks();
+        };
       }
       function loadTasks(force) {
         if (tasksLoading) return;

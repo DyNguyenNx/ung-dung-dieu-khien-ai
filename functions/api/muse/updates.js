@@ -35,7 +35,10 @@ export async function onRequestGet(context) {
   const now = Date.now();
   await context.env.DB.prepare('UPDATE muse_links SET last_seen_at = ? WHERE id = ?')
     .bind(now, row.id).run();
-  const tasks = newTasks || [];
+  const tasks = (newTasks || []).map((t) => ({
+    ...t,
+    detail_url: `/api/tasks/${t.id}`,
+  }));
   const messages = newMessages || [];
   return json({
     ok: true,
@@ -44,5 +47,26 @@ export async function onRequestGet(context) {
     new_tasks: tasks,
     new_messages: messages,
     last_seen_at: new Date(now).toISOString(),
+    // Đường báo tiến độ (01/12): Muse tự báo khi nhận việc / đang làm / xong
+    // — app tự cập nhật trạng thái, không cần ai bấm tay. Lấy brief đầy đủ
+    // (prompt, kịch bản, cảnh) qua GET detail_url của từng nhiệm vụ.
+    report: {
+      method: 'POST',
+      url: '/api/muse/progress',
+      body: {
+        code: 'mã kết nối của bạn',
+        task_id: 'id nhiệm vụ',
+        status: 'running | review',
+        progress: '0-100 (khi running)',
+        result_url: 'link kết quả (khi xong)',
+        note: 'ghi chú (khi xong)',
+      },
+      rules: [
+        'Bắt đầu làm nhiệm vụ nào thì báo ngay status running cho nhiệm vụ đó.',
+        'Video dài: báo theo từng cảnh (nhiệm vụ con) — nhiệm vụ cha tự lăn theo các cảnh, không cần báo riêng cho cha.',
+        'Đang làm thì báo lại progress 0-100 khi có tiến triển.',
+        'Xong thì báo status review kèm result_url hoặc note — nhiệm vụ chuyển sang chờ anh duyệt, không tự thành hoàn thành.',
+      ],
+    },
   });
 }
