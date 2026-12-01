@@ -13,11 +13,11 @@
 import { json, err, uuid, lunaSecretOk, optionalAuth, requireAdmin } from '../../_lib/auth.js';
 import {
   parseRoom, isAdminName, canSendToRoom, canViewRoom, chatMessageRow,
-  fetchChatMessage, checkReplyTo, CHAT_MESSAGE_SELECT,
+  fetchChatMessage, checkReplyTo, CHAT_MESSAGE_SELECT, fetchReactions,
   validAttachment, MAX_CHAT_BODY,
 } from '../../_lib/chat-rooms.js';
 
-async function whoSends(env, request, body) {
+export async function whoSends(env, request, body) {
   if (await lunaSecretOk(env, request)) {
     return { kind: 'luna', name: 'Mỹ Linh' };
   }
@@ -101,7 +101,10 @@ export async function onRequestGet(context) {
   const { results } = await context.env.DB.prepare(
     CHAT_MESSAGE_SELECT + ' WHERE m.room = ? AND m.created_at > ? ORDER BY m.created_at ASC LIMIT ?',
   ).bind(room, since, limit).all();
-  return json({ ok: true, room, messages: (results || []).map(chatMessageRow) });
+  const msgs = (results || []).map(chatMessageRow);
+  const reactions = await fetchReactions(context.env, msgs.map((m) => m.id), meName);
+  for (const m of msgs) m.reactions = reactions[m.id] || [];
+  return json({ ok: true, room, messages: msgs });
 }
 
 export async function onRequestPost(context) {

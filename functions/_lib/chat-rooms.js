@@ -205,6 +205,42 @@ export const ATTACH_KINDS = ['image', 'video', 'file', 'link'];
 export const MAX_CHAT_BODY = 5000;
 export const MAX_UPLOAD_BYTES = 100 * 1024 * 1024; // 100 MB / file (giới hạn request của Functions).
 
+// Thả cảm xúc lên tin nhắn (migration 016, anh chốt 01/12): tim/like +
+// thêm icon. 1 icon / 1 người / 1 tin — bấm icon khác thì đổi, bấm lại
+// icon đã thả thì gỡ.
+export const REACTION_EMOJIS = ['❤️', '👍', '😂', '😮', '😢', '🙏', '🔥', '👏'];
+
+// Gom cảm xúc theo tin: { message_id: [{ emoji, count, mine, reactors }] }.
+// reactors chỉ để hiện tên khi rê chuột (tối đa 5 tên), không trả toàn bộ.
+export async function fetchReactions(env, messageIds, meName) {
+  const ids = (messageIds || []).filter(Boolean);
+  const out = {};
+  if (!ids.length) return out;
+  for (const id of ids) out[id] = [];
+  try {
+    const placeholders = ids.map(() => '?').join(',');
+    const { results } = await env.DB.prepare(
+      `SELECT message_id, emoji, reactor FROM chat_reactions WHERE message_id IN (${placeholders}) ORDER BY created_at ASC`,
+    ).bind(...ids).all();
+    const grouped = {};
+    for (const r of results || []) {
+      const key = r.message_id + '|' + r.emoji;
+      if (!grouped[key]) grouped[key] = { message_id: r.message_id, emoji: r.emoji, count: 0, mine: false, reactors: [] };
+      grouped[key].count += 1;
+      if (meName && r.reactor === meName) grouped[key].mine = true;
+      if (grouped[key].reactors.length < 5) grouped[key].reactors.push(r.reactor);
+    }
+    for (const key of Object.keys(grouped)) {
+      const g = grouped[key];
+      out[g.message_id].push({ emoji: g.emoji, count: g.count, mine: g.mine, reactors: g.reactors });
+    }
+    for (const id of ids) out[id].sort((a, b) => b.count - a.count);
+  } catch {
+    // Bảng chưa có (migration chưa áp) thì trả rỗng, không làm gãy GET tin.
+  }
+  return out;
+}
+
 export function validAttachment(a) {
   if (!a || typeof a !== 'object') return null;
   const kind = String(a.kind || '');

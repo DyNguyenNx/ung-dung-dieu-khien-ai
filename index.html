@@ -2213,6 +2213,25 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .msg-reply-btn:hover{ color:var(--teal); }
 .msg.mine .msg-reply-btn{ right:auto; left:-14px; }
 @media (hover:none){ .msg-reply-btn{ opacity:1; pointer-events:auto; } }
+/* Hàng cảm xúc dưới bong bóng (01/12, anh chốt "thả tim/like + thêm icon"):
+   chip đếm theo icon (chip của mình tô đậm), nút ☺ mở bảng chọn — nút ☺
+   nằm TRONG hàng chip dưới bong bóng (không nổi ngoài mép như nút trả lời)
+   nên rê chuột tới luôn được, không gặp lỗi hover-gap như nút ↩ trước đây. */
+.msg-reactions{ display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+.msg-reactions.has-chips{ margin-top:5px; }
+.msg.mine .msg-reactions{ justify-content:flex-end; }
+.msg-react-chip{ display:inline-flex; align-items:center; gap:2px; border:1px solid var(--line); background:#fff; border-radius:999px; padding:1px 7px; font-size:14px; line-height:1.5; cursor:pointer; color:var(--ink); }
+.msg-react-chip span{ font-size:11.5px; font-weight:600; color:var(--muted); }
+.msg-react-chip.mine{ background:#D8F3EF; border-color:#0FB5A3; }
+.msg-react-add{ display:none; width:22px; height:22px; border-radius:50%; border:0; background:transparent; color:var(--muted); font-size:16px; line-height:1; cursor:pointer; align-items:center; justify-content:center; padding:0; }
+.msg:hover .msg-react-add{ display:inline-flex; }
+.msg-react-add:hover{ color:var(--teal); background:rgba(15,181,163,.12); }
+@media (hover:none){ .msg-react-add{ display:inline-flex; } }
+/* Bảng chọn cảm xúc: 1 khung duy nhất, đặt cố định gần nút ☺ vừa bấm. */
+.chat-react-picker{ position:fixed; z-index:60; display:flex; gap:2px; background:#ffffff; border:1px solid var(--line); border-radius:999px; box-shadow:0 12px 32px rgba(15,23,42,.18); padding:6px 8px; }
+.chat-react-picker[hidden]{ display:none; }
+.crp-emoji{ border:0; background:none; font-size:24px; line-height:1; cursor:pointer; padding:4px; border-radius:50%; }
+.crp-emoji:hover{ background:var(--bg); transform:scale(1.15); }
 /* Khối trích dẫn trong bong bóng của tin trả lời — bấm để nhảy về tin gốc. */
 .msg-quote{ border-left:3px solid var(--teal); background:rgba(15,181,163,.09); border-radius:8px; padding:6px 10px; margin-bottom:6px; cursor:pointer; }
 .msg-quote .mq-name{ font-size:12px; font-weight:700; color:var(--teal); }
@@ -9819,6 +9838,8 @@ input[type="radio"]{ accent-color:var(--teal); }
       var chatStagedFiles = [];
       var chatSending = false;
       var chatReplyTo = null;
+      var chatReactFor = null; // id tin đang mở bảng chọn cảm xúc (01/12)
+      var CHAT_REACT_EMOJIS = ["❤️", "👍", "😂", "😮", "😢", "🙏", "🔥", "👏"];
       var chatArchiveTab = "images";
       var chatArchiveOpen = false;
       var chatInviteOpen = false;
@@ -10150,6 +10171,7 @@ input[type="radio"]{ accent-color:var(--teal); }
             (m.attachment ? chatAttachHtml(m.attachment) : "") +
             (m.body ? '<div class="mtext">' + chatRenderMentions(m.body).replace(/\n/g, "<br>") + "</div>" : "") +
             "</div>" +
+            chatReactionsHtml(m) +
             (lastInGroup ? '<div class="mtime">' + esc(chatFmtTime(m.created_at)) + "</div>" : "") +
             "</div></div>";
         }
@@ -10208,6 +10230,74 @@ input[type="radio"]{ accent-color:var(--teal); }
           '<div class="mq-name">' + esc(m.reply_sender) + '</div>' +
           (ex ? '<div class="mq-text">' + esc(ex) + '</div>' : '') +
           '</div>';
+      }
+      /* ---------- Thả cảm xúc lên tin nhắn (01/12, anh chốt) ----------
+         Hàng chip dưới bong bóng: icon + số đếm, chip của mình tô đậm; bấm
+         chip = đổi/gỡ icon đó. Nút ☺ mở bảng chọn 8 icon (chỉ hiện khi rê
+         chuột, luôn hiện trên cảm ứng — cùng kiểu nút trả lời). Bảng chọn là
+         1 khung duy nhất đặt ngoài #chatMsgs nên poll 10s vẽ lại tin không
+         làm mất bảng đang mở. */
+      function chatReactionsHtml(m) {
+        var rs = m.reactions || [];
+        var html = '<div class="msg-reactions' + (rs.length ? " has-chips" : "") + '">';
+        for (var i = 0; i < rs.length; i++) {
+          var r = rs[i];
+          var title = esc((r.reactors || []).join(", "));
+          html += '<button type="button" class="msg-react-chip' + (r.mine ? " mine" : "") + '" data-react-chip="' + esc(r.emoji) + '" data-react-msg="' + esc(m.id) + '"' + (title ? ' title="' + title + '"' : "") + '>' + esc(r.emoji) + (r.count > 1 ? ' <span>' + r.count + "</span>" : "") + "</button>";
+        }
+        html += '<button type="button" class="msg-react-add" data-react-open="' + esc(m.id) + '" aria-label="Thả cảm xúc">☺</button></div>';
+        return html;
+      }
+      function chatReact(messageId, emoji) {
+        var a = api();
+        if (!a || !messageId) return;
+        a("/api/chat/react", { method: "POST", body: { message_id: messageId, emoji: emoji, sender_name: chatMe() } }).then(function (res) {
+          for (var i = 0; i < chatMsgsCache.length; i++) {
+            if (chatMsgsCache[i].id === messageId) { chatMsgsCache[i].reactions = res.reactions || []; break; }
+          }
+          chatRenderMsgs();
+        }).catch(function (e) {
+          if (window.showToast) window.showToast("Không thả được cảm xúc: " + (e.message || "lỗi mạng"));
+        });
+      }
+      function chatReactPickerEl() {
+        var el = $("chatReactPicker");
+        if (el) return el;
+        el = document.createElement("div");
+        el.id = "chatReactPicker";
+        el.className = "chat-react-picker";
+        el.hidden = true;
+        el.addEventListener("click", function (e) {
+          var pick = e.target && e.target.closest ? e.target.closest("[data-react-pick]") : null;
+          if (pick && chatReactFor) { chatReact(chatReactFor, pick.getAttribute("data-react-pick")); chatCloseReactPicker(); }
+        });
+        var thread = $("chatThreadPanel");
+        if (thread) thread.appendChild(el); else document.body.appendChild(el);
+        return el;
+      }
+      function chatOpenReactPicker(messageId, anchor) {
+        var el = chatReactPickerEl();
+        chatReactFor = messageId;
+        var html = "";
+        for (var i = 0; i < CHAT_REACT_EMOJIS.length; i++) {
+          html += '<button type="button" class="crp-emoji" data-react-pick="' + esc(CHAT_REACT_EMOJIS[i]) + '">' + esc(CHAT_REACT_EMOJIS[i]) + "</button>";
+        }
+        el.innerHTML = html;
+        el.hidden = false;
+        try {
+          var r = anchor.getBoundingClientRect();
+          var pw = 296, ph = 48;
+          var left = Math.max(8, Math.min(window.innerWidth - pw - 8, r.left));
+          var top = r.top - ph - 8;
+          if (top < 8) top = r.bottom + 8;
+          el.style.left = left + "px";
+          el.style.top = top + "px";
+        } catch (e) {}
+      }
+      function chatCloseReactPicker() {
+        chatReactFor = null;
+        var el = $("chatReactPicker");
+        if (el) el.hidden = true;
       }
       function chatSetReplyTo(m) {
         chatReplyTo = { id: m.id, sender_name: m.sender_name, excerpt: chatReplyExcerpt(m) };
@@ -10664,7 +10754,8 @@ input[type="radio"]{ accent-color:var(--teal); }
           chatRenderInvite();
         });
         /* Bấm vào khối trích dẫn trong bong bóng thì nhảy về tin gốc;
-           bấm nút ↩ trên bong bóng thì trả lời tin đó. */
+           bấm nút ↩ trên bong bóng thì trả lời tin đó; bấm chip cảm xúc
+           thì đổi/gỡ icon đó, bấm ☺ thì mở bảng chọn cảm xúc. */
         var msgsBox = $("chatMsgs");
         if (msgsBox) msgsBox.addEventListener("click", function (e) {
           var t = e.target;
@@ -10677,7 +10768,23 @@ input[type="radio"]{ accent-color:var(--teal); }
             for (var i = 0; i < chatMsgsCache.length; i++) {
               if (chatMsgsCache[i].id === mid) { chatSetReplyTo(chatMsgsCache[i]); break; }
             }
+            return;
           }
+          var ro = t.closest("[data-react-open]");
+          if (ro) { chatOpenReactPicker(ro.getAttribute("data-react-open"), ro); return; }
+          var chip = t.closest("[data-react-chip]");
+          if (chip) { chatReact(chip.getAttribute("data-react-msg"), chip.getAttribute("data-react-chip")); return; }
+        });
+        /* Bấm ra ngoài bảng chọn cảm xúc thì đóng bảng; Esc cũng đóng. */
+        document.addEventListener("click", function (e) {
+          var el = $("chatReactPicker");
+          if (!el || el.hidden) return;
+          var t = e.target;
+          if (t && t.closest && (t.closest("#chatReactPicker") || t.closest("[data-react-open]"))) return;
+          chatCloseReactPicker();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") chatCloseReactPicker();
         });
         var archClose = $("chatArchiveClose");
         if (archClose) archClose.addEventListener("click", chatCloseArchive);
