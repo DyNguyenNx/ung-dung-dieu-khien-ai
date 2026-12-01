@@ -7613,7 +7613,7 @@ input[type="radio"]{ accent-color:var(--teal); }
         var n = String(name || "").toLowerCase().replace(/đ/g, "d")
           .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
           .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
-        return ["dy", "duy", "duy nguyen", "nguyen duy", "anh dy", "anh duy"].indexOf(n) !== -1;
+        return ["dy", "duy", "duy nguyen", "nguyen duy", "nguyen dy", "anh dy", "anh duy", "mr dy", "mr duy", "mrdy", "mrduy", "mr duy nguyen", "mr nguyen duy", "mr nguyen dy"].indexOf(n) !== -1;
       }
       function maybeShowMuseConnect(name) {
         if (mcIsAdminName(name)) { enterLinkApp(name); return; }
