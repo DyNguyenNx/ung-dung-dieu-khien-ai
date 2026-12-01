@@ -196,31 +196,6 @@
       .user-chip .uc-id{ display:flex; flex-direction:column; line-height:1.25; min-width:0; }
       .user-chip .uc-name{ font-weight:700; color:var(--ink); font-size:13.5px; max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
       .user-chip .uc-role{ font-size:11px; color:var(--muted); font-weight:600; }
-      .view-banner{
-        display:flex; gap:11px; align-items:center; flex-wrap:wrap;
-        background:var(--card); border:1.5px solid var(--border-soft); border-radius:16px;
-        padding:10px 14px; margin-bottom:16px;
-        font-size:13.5px; line-height:1.55; color:var(--body);
-      }
-      .view-banner .vb-short{ flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-      .view-banner .vb-help{
-        width:32px; height:32px; flex:none; position:relative;
-        border:1.5px solid var(--line); border-radius:50%;
-        background:var(--card); color:var(--navy);
-        font-size:15px; font-weight:800; font-family:inherit;
-        display:grid; place-items:center; cursor:pointer;
-      }
-      .view-banner .vb-help::after{ content:""; position:absolute; inset:-6px; }
-      .view-banner .vb-help:hover{ border-color:var(--accent); }
-      .view-banner .vb-full{ flex-basis:100%; }
-      .view-banner .vb-full[hidden]{ display:none; }
-      .view-banner .vb-ic{
-        width:36px; height:36px; flex:none; border-radius:12px;
-        background:var(--accent-soft); color:var(--navy);
-        display:grid; place-items:center;
-      }
-      .view-banner b{ color:var(--ink); }
-      .view-banner .vb-mode{ color:var(--navy); font-weight:800; }
       .owner-tag{
         display:inline-flex; align-items:center; gap:5px;
         font-size:11.5px; font-weight:700; line-height:1;
@@ -884,10 +859,6 @@
         .auth-card{ padding:26px 20px 22px; border-radius:22px; }
         .view-toggle{ order:4; width:100%; }
         .view-toggle button{ flex:1; text-align:center; padding:9px 8px; }
-        .view-banner{ padding:12px 14px; font-size:13px; }
-        /* Màn 390: tên hiển thị trong chip "Đang xem" phải hiện đủ — cho
-           banner xuống dòng thay vì cắt "…". */
-        .view-banner .vb-short{ white-space:normal; overflow:visible; }
       }
       @media (max-width:1080px){
         .view-toggle button small{ display:none; }
@@ -1992,8 +1963,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .dock-glass .bar > i{ background:var(--teal); }
 
 /* ---------- Banner / thông báo / toast ---------- */
-.view-banner{ background:var(--glass); border:1px solid var(--glass-line); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-radius:20px; }
-.view-banner .vb-mode{ color:var(--teal-d); }
 .notif-panel{ background:var(--glass); border:1px solid var(--glass-line); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-radius:20px; box-shadow:0 8px 20px rgba(30,41,59,.10); }
 .notif-item:hover{ background:var(--teal-soft); }
 .notif-dot{ background:var(--gold); }
@@ -2765,14 +2734,6 @@ input[type="radio"]{ accent-color:var(--teal); }
 
         <!-- Vùng nội dung cuộn -->
         <main class="content" id="content">
-
-          <!-- Banner giải thích quy tắc phân quyền theo chế độ xem -->
-          <div class="view-banner" id="viewBanner">
-            <span class="vb-ic"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-            <div class="vb-short" id="viewBannerShort"><span class="vb-mode">Đang xem: Admin</span> — xem tất cả · Nhân viên chỉ thấy việc của mình</div>
-            <button class="vb-help" type="button" id="viewBannerHelp" aria-label="Giải thích quy tắc phân quyền" aria-expanded="false">?</button>
-            <div class="vb-full" id="viewBannerText" hidden><span class="vb-mode">Đang xem: Admin</span> — Admin thấy <b>tất cả nhiệm vụ của mọi nhân viên</b>, mục “Quản lý tài khoản” và số liệu toàn app. Quy tắc của app: <b>mỗi nhân viên đăng nhập chỉ thấy việc của mình, không thấy việc của người khác — chỉ admin mới thấy tất cả.</b></div>
-          </div>
 
           <!-- ======== MÀN HÌNH: DASHBOARD ======== -->
           <!-- ===== [features/dashboard — Dashboard thống kê] ===== -->
@@ -5529,22 +5490,6 @@ input[type="radio"]{ accent-color:var(--teal); }
           avatar.textContent = me ? initialsOf(me.name) : (staff ? "?" : "Dy");
           avatar.title = staff ? "Tài khoản nhân viên: " + displayName : "Tài khoản của anh Dy";
         }
-        var banner = document.getElementById("viewBannerText");
-        var bannerShort = document.getElementById("viewBannerShort");
-        if (bannerShort) {
-          bannerShort.innerHTML = staff
-            ? '<span class="vb-mode">Đang xem: Nhân viên — ' + escHtml(displayName) + '</span> — chỉ thấy việc của mình'
-            : linkMode
-            ? '<span class="vb-mode">Đang xem: Văn phòng chung — ' + escHtml(displayName) + '</span> — vào bằng link, bảng việc chung cho cả đội · Mật khẩu/key chỉ có trong Phòng riêng (mã PIN)'
-            : '<span class="vb-mode">Đang xem: Admin</span> — xem tất cả · Nhân viên chỉ thấy việc của mình';
-        }
-        if (banner) {
-          banner.innerHTML = staff
-            ? '<span class="vb-mode">Đang xem: Nhân viên — ' + escHtml(displayName) + '</span> — Giao diện này <b>chỉ hiện nhiệm vụ của chính bạn</b>; nhiệm vụ của nhân viên khác đã ẩn, mục <b>Quản lý tài khoản bị ẩn hẳn</b> và số liệu Dashboard chỉ tính phần việc của bạn. Quy tắc của app: <b>mỗi nhân viên đăng nhập chỉ thấy việc của mình, không thấy việc của người khác — chỉ admin mới thấy tất cả.</b>'
-            : linkMode
-            ? '<span class="vb-mode">Đang xem: Văn phòng chung — ' + escHtml(displayName) + '</span> — Ai có link đều vào được văn phòng này, <b>không đăng ký, không đăng nhập</b>; bảng việc là <b>chung cho cả đội</b>, việc gắn theo <b>tên hiển thị</b>. Mật khẩu web khách, key API và kết nối GSC/Canva <b>không nằm ở khu vực chung</b> — chỉ Admin mở được bằng mã PIN ở mục <b>Phòng riêng</b>.'
-            : '<span class="vb-mode">Đang xem: Admin</span> — Admin thấy <b>tất cả nhiệm vụ của mọi nhân viên</b>, mục “Quản lý tài khoản” (duyệt tài khoản, giới hạn lượt dùng, danh sách thành viên) và số liệu toàn app. Quy tắc của app: <b>mỗi nhân viên đăng nhập chỉ thấy việc của mình, không thấy việc của người khác — chỉ admin mới thấy tất cả.</b>';
-        }
         updateDashStats();
         if (typeof closeDash === "function") closeDash();
         var planKeys = ["kenh", "truyen", "anh"];
@@ -5567,15 +5512,6 @@ input[type="radio"]{ accent-color:var(--teal); }
             : "Đã chuyển sang chế độ Admin — thấy tất cả việc của mọi người.");
         }
       }
-      /* M8: nút "?" trên banner phân quyền mở/đóng phần giải thích đầy đủ. */
-      var vbHelp = document.getElementById("viewBannerHelp");
-      if (vbHelp) vbHelp.addEventListener("click", function () {
-        var full = document.getElementById("viewBannerText");
-        if (!full) return;
-        var open = full.hidden;
-        full.hidden = !open;
-        vbHelp.setAttribute("aria-expanded", open ? "true" : "false");
-      });
       // (Da bo: nut chuyen che do xem demo Admin/Nhan vien — quyen lay tu tai khoan dang nhap.)
 
       /* ===== Quản lý tài khoản: setup lượt dùng RIÊNG cho từng thành viên (theo số tiền đã nạp) ===== */
