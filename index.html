@@ -1758,9 +1758,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   padding:20px 14px; gap:4px; overflow-y:auto;
 }
 .rail .mark{
-  width:auto; height:44px; border-radius:14px; margin:0 0 16px;
+  width:auto; min-height:44px; border-radius:14px; margin:0 0 16px;
   background:var(--teal-soft); color:var(--teal-d);
-  display:flex; align-items:center; gap:10px; padding:0 12px;
+  display:flex; align-items:center; gap:10px; padding:10px 12px;
   font-size:14px; font-weight:800;
 }
 .rail .mark .ic{ width:22px; height:22px; flex:none; }
@@ -1817,8 +1817,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .topbar .tb-sub{ font-size:12px; }
 .search{ flex:1; max-width:260px; margin-left:auto; }
 .search input{
-  height:44px; border-radius:12px; background:#fff;
-  border:1px solid var(--glass-line); box-shadow:var(--shadow-sm);
+  height:44px; border-radius:12px; background:transparent;
+  border:0; box-shadow:none;
 }
 .user-chip{ background:var(--glass); border:1px solid var(--glass-line); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
 .user-chip .uc-avatar{ background:var(--teal-soft); color:var(--teal-d); border-radius:14px; }
@@ -4221,7 +4221,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           if (openStat !== key) return;
           dashList.innerHTML = "";
           if (!res.tasks.length) { dashList.innerHTML = '<li class="plan-empty">Không có nhiệm vụ nào.</li>'; return; }
-          res.tasks.forEach(function (t) { dashList.appendChild(window.AppRuntime.renderTaskItem(t)); });
+          res.tasks.filter(function (t) { return !t.parent_task_id; }).forEach(function (t) { dashList.appendChild(window.AppRuntime.renderTaskItem(t)); });
           applyFilter(searchInput.value);
         }).catch(function () {
           if (openStat !== key) return;
@@ -5944,7 +5944,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           FEATURE_KEYS.forEach(function (key) {
             var list = document.querySelector('[data-tasks="' + key + '"]');
             if (!list) return;
-            var items = AppState.tasks.filter(function (t) { return t.feature === key; });
+            var items = AppState.tasks.filter(function (t) { return t.feature === key && !t.parent_task_id; });
             var sig = items.map(function (t) { return t.id + ":" + t.status + ":" + (t.progress || 0); }).join("|");
             if (featListSig[key] === sig) return;
             featListSig[key] = sig;
@@ -6009,7 +6009,7 @@ input[type="radio"]{ accent-color:var(--teal); }
               { num: String(d.done), delta: "Đạt " + pct + "%", note: "Trong tổng " + d.total + " nhiệm vụ của bạn" },
               { num: String(d.errors), delta: "Cần xem", note: "Cần xử lý ngay" }
             ];
-            var firstRunning = (AppState.tasks || []).filter(function (t) { return t.status === "running"; })[0];
+            var firstRunning = (AppState.tasks || []).filter(function (t) { return t.status === "running" && !t.parent_task_id; })[0];
             var detailHtml = firstRunning
               ? '<div class="d-label"><span class="live-dot"></span>NHIỆM VỤ ĐANG CHẠY</div>' +
                 '<div class="d-big">' + escHtml(firstRunning.title) + '</div>' +
@@ -6028,9 +6028,9 @@ input[type="radio"]{ accent-color:var(--teal); }
             FEATURE_KEYS.forEach(function (key) {
               var bf = d.byFeature[key];
               if (!bf || !SCREENS[key]) return;
-              var run = (AppState.tasks || []).filter(function (t) { return t.feature === key && t.status === "running"; })[0];
-              var doneN = (AppState.tasks || []).filter(function (t) { return t.feature === key && t.status === "completed"; }).length;
-              var errN = (AppState.tasks || []).filter(function (t) { return t.feature === key && t.status === "error"; }).length;
+              var run = (AppState.tasks || []).filter(function (t) { return t.feature === key && t.status === "running" && !t.parent_task_id; })[0];
+              var doneN = (AppState.tasks || []).filter(function (t) { return t.feature === key && t.status === "completed" && !t.parent_task_id; }).length;
+              var errN = (AppState.tasks || []).filter(function (t) { return t.feature === key && t.status === "error" && !t.parent_task_id; }).length;
               SCREENS[key].stats = '<div class="d-label">THỐNG KÊ ' + DOCK_SHORT[key] + '</div>' +
                 '<div class="d-big">' + bf.done + '/' + bf.total + ' nhiệm vụ hoàn thành — đạt ' + bf.pct + '%</div>' +
                 '<div class="d-nums"><div><b>' + bf.total + '</b><span>Tổng nhiệm vụ</span></div><div><b>' + doneN + '</b><span>Đã xong</span></div><div><b>' + errN + '</b><span>Lỗi cần xử lý</span></div></div>';
@@ -6049,7 +6049,7 @@ input[type="radio"]{ accent-color:var(--teal); }
             var allT = AppState.tasks || [];
             /* Tin nhắn (feature 'chat') không phải việc: dock Nhiệm vụ chỉ đếm
                việc; dock Hộp thư đếm cả tin nhắn (tin chờ Luna + trả lời chưa đọc). */
-            var workT = allT.filter(function (t) { return t.feature !== "chat"; });
+            var workT = allT.filter(function (t) { return t.feature !== "chat" && !t.parent_task_id; });
             var runN = workT.filter(function (t) { return t.status === "running" || t.status === "luna"; }).length;
             var revN = workT.filter(function (t) { return t.status === "review"; }).length;
             /* [ket-noi-muse 30/11] Dock Hộp thư đếm tin chưa đọc của đúng người
@@ -6057,13 +6057,13 @@ input[type="radio"]{ accent-color:var(--teal); }
                tên thì đếm chung như cũ. */
             var meName = (window.AppState && window.AppState.me && window.AppState.me.name) || "";
             var isMineDock = function (t) { return !meName || (t.assignee_name || "") === meName; };
-            var lunaN = allT.filter(function (t) { return isMineDock(t) && t.status === "luna"; }).length;
+            var lunaN = allT.filter(function (t) { return isMineDock(t) && t.status === "luna" && !t.parent_task_id; }).length;
             var unreadN = allT.filter(function (t) {
-              if (!isMineDock(t)) return false;
+              if (!isMineDock(t) || t.parent_task_id) return false;
               if (t.feature === "chat") { var pp = t.payload || {}; var rp = t.status === "review" && (t.result_text || ""); return !!rp && !pp.read; }
               return t.status === "review";
             }).length;
-            var myDoneN = allT.filter(function (t) { return isMineDock(t) && t.status === "review"; }).length;
+            var myDoneN = allT.filter(function (t) { return isMineDock(t) && t.status === "review" && !t.parent_task_id; }).length;
             if (SCREENS.tasks) {
               SCREENS.tasks.stats = '<div class="d-label">THỐNG KÊ NHIỆM VỤ</div>' +
                 '<div class="d-big">' + d.total + ' nhiệm vụ — ' + runN + ' đang chạy · ' + revN + ' chờ duyệt</div>' +
@@ -6631,6 +6631,13 @@ input[type="radio"]{ accent-color:var(--teal); }
           var aiName = full.ai || (window.APP_CONFIG.features[task.feature] ? window.APP_CONFIG.features[task.feature].aiPrimary : "");
           if (meta) meta += " · ";
           meta += esc(aiName) + " phụ trách";
+          /* (01/12) Nhiệm vụ cha (video dài) gom các cảnh con: thẻ cha hiện số
+             cảnh, cảnh con không hiện riêng trong danh sách (lọc ở các hàm vẽ). */
+          var kids = (window.AppState && window.AppState.tasks ? window.AppState.tasks : []).filter(function (x) { return x.parent_task_id === task.id; });
+          if (kids.length) {
+            var kidsDone = kids.filter(function (x) { return x.status === "completed" || x.status === "review"; }).length;
+            meta += " · " + kids.length + " cảnh" + (kidsDone ? " (" + kidsDone + "/" + kids.length + " xong)" : "");
+          }
           var me = window.AppState ? window.AppState.me : null;
           if (me && me.role === "admin" && task.user_name) {
             meta += ' <span class="owner-tag">Phụ trách: ' + esc(task.user_name) + '</span>';
@@ -9340,7 +9347,7 @@ input[type="radio"]{ accent-color:var(--teal); }
         var list = $("tasksList"), empty = $("tasksEmpty"), count = $("tasksCount");
         if (!list) return;
         /* Tin nhắn (feature 'chat') không phải việc — chỉ hiện trong Hộp thư, không hiện trong danh sách Nhiệm vụ. */
-        var shown = tasksCache.filter(function (t) { return t.feature !== "chat" && matchFilter(t); });
+        var shown = tasksCache.filter(function (t) { return t.feature !== "chat" && !t.parent_task_id && matchFilter(t); });
         list.innerHTML = "";
         if (count) count.textContent = shown.length ? String(shown.length) : "";
         if (!shown.length) {
@@ -9444,7 +9451,7 @@ input[type="radio"]{ accent-color:var(--teal); }
         }
         /* [refocus 01/12 — B4] Việc giao Muse (waiting) cũng vào Hộp thư, nhưng
            CHỈ của đúng người nhận — nếu không, nhân viên sẽ thấy việc của nhau. */
-        var items = tasksCache.filter(function (t) { return t.status === "luna" || t.status === "review" || (t.status === "waiting" && inboxIsMine(t)); });
+        var items = tasksCache.filter(function (t) { return !t.parent_task_id && (t.status === "luna" || t.status === "review" || (t.status === "waiting" && inboxIsMine(t))); });
         list.innerHTML = "";
         if (!items.length) { if (empty) empty.hidden = false; return; }
         if (empty) empty.hidden = true;

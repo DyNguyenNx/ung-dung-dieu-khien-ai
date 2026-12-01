@@ -15,7 +15,7 @@ export async function onRequestGet(context) {
   // [refocus 01/12] Chỉ đếm việc xây kênh — nhiệm vụ cũ web/page/designweb
   // và tin nhắn hộp thư (feature 'chat') KHÔNG đếm vào bất kỳ số Dashboard
   // nào, với mọi vai trò.
-  const scope = isAdmin || !user ? "AND t.feature IN ('kenh','truyen','anh')" : "AND t.user_id = ? AND t.feature IN ('kenh','truyen','anh')";
+  const scope = isAdmin || !user ? "AND t.feature IN ('kenh','truyen','anh') AND t.parent_task_id IS NULL" : "AND t.user_id = ? AND t.feature IN ('kenh','truyen','anh') AND t.parent_task_id IS NULL";
   const args = isAdmin || !user ? [] : [user.id];
   const count = async (sql, a = []) => (await db.prepare(sql).bind(...a).first()).n;
   const today = await count(
@@ -95,7 +95,7 @@ export async function onRequestGet(context) {
     for (const f of FEATURE_KEYS) {
       byFeatureDetail[f] = { total: 0, done: 0, running: 0, luna: 0, review: 0, error: 0 };
     }
-    const allQ = await db.prepare("SELECT feature, status, title, payload FROM tasks WHERE feature IN ('kenh','truyen','anh')").all();
+    const allQ = await db.prepare("SELECT feature, status, title, payload FROM tasks WHERE feature IN ('kenh','truyen','anh') AND parent_task_id IS NULL").all();
     for (const t of (allQ.results || [])) {
       // byStatus đã tính có phạm vi ở trên (Yêu cầu 32) — dùng chung cho admin.
       const fd = byFeatureDetail[t.feature];
