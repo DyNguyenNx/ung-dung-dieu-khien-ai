@@ -2215,6 +2215,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
    TRẦN không nền không bóng như icon trên side chat, rê chuột mới đổi teal. */
 .msg-reply-btn{ position:absolute; top:50%; right:-26px; transform:translateY(-50%); width:28px; height:28px; border-radius:50%; border:0; background:transparent; color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; padding:0; z-index:2; }
 .msg-reply-btn svg{ width:18px; height:18px; }
+/* Cầu hover vô hình (01/12, sau QA 19:45): nối nút với bong bóng để rê
+   chuột CHẬM sang icon cũng không mất hover. Nút chỉ chồng bong bóng 2px,
+   nhưng mép bong bóng bo tròn 14px nên ở mép trên/dưới của nút có khe hở
+   vài px — rê chậm qua khe đó là mất :hover, icon biến mất trước khi bấm.
+   Cầu này (rộng 12px sang trái, cao hơn nút 8px mỗi phía) thuộc về nút nên
+   rê lên cầu vẫn tính là rê lên nút, hover không đứt; nó chỉ đè lên vùng
+   padding 12px ở mép phải bong bóng nên không che chữ. */
+.msg-reply-btn::before{ content:""; position:absolute; top:-8px; bottom:-8px; left:-12px; right:0; }
 .msg:hover .msg-reply-btn{ opacity:1; pointer-events:auto; }
 .msg-reply-btn:hover{ color:var(--teal); }
 .msg.mine .msg-reply-btn{ right:auto; left:-26px; }
