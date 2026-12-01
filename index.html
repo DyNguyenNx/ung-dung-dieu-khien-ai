@@ -2203,15 +2203,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .msg.mine .bubble{ background:var(--bubble-mine); }
 /* Nút trả lời từng tin (01/12, anh chốt — như nút trả lời trên side chat):
    nổi ở mép bong bóng, chỉ hiện khi rê chuột (desktop), luôn hiện trên cảm ứng.
-   SỬA 01/12: nút PHẢI chồng lên mép bong bóng (right/left -14px, nửa nút
-   nằm trong bong bóng) — trước đây để -34px, nút nằm hẳn ngoài .msg nên
-   rê chuột từ bong bóng sang nút là mất :hover, nút biến mất trước khi
-   bấm được (anh báo 19:25). */
-.msg-reply-btn{ position:absolute; top:50%; right:-14px; transform:translateY(-50%); width:28px; height:28px; border-radius:50%; border:0; background:var(--card); color:var(--muted); box-shadow:0 1px 4px rgba(10,40,70,.18); cursor:pointer; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; padding:0; z-index:2; }
+   SỬA 01/12 (anh chốt 19:33): nút phải NẰM NGOÀI bong bóng, KHÔNG che tin
+   nhắn — như nút trả lời trong khung chat của anh với em: hiện ngoài mép,
+   đẹp, rê chuột tới không mất. Đặt -26px (chỉ chồng 2px lên viền padding,
+   không che chữ): chồng 2px này giữ đường rê chuột luôn nằm trong vùng
+   hover của tin nhắn nên icon không biến mất giữa đường (lỗi -34px cũ:
+   nút nằm hẳn ngoài .msg, rê sang là mất hover). */
+.msg-reply-btn{ position:absolute; top:50%; right:-26px; transform:translateY(-50%); width:28px; height:28px; border-radius:50%; border:0; background:var(--card); color:var(--muted); box-shadow:0 1px 4px rgba(10,40,70,.18); cursor:pointer; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; padding:0; z-index:2; }
 .msg-reply-btn svg{ width:15px; height:15px; }
 .msg:hover .msg-reply-btn{ opacity:1; pointer-events:auto; }
 .msg-reply-btn:hover{ color:var(--teal); }
-.msg.mine .msg-reply-btn{ right:auto; left:-14px; }
+.msg.mine .msg-reply-btn{ right:auto; left:-26px; }
 @media (hover:none){ .msg-reply-btn{ opacity:1; pointer-events:auto; } }
 /* Hàng cảm xúc dưới bong bóng (01/12, anh chốt "thả tim/like + thêm icon"):
    chip đếm theo icon (chip của mình tô đậm), nút ☺ mở bảng chọn — nút ☺
