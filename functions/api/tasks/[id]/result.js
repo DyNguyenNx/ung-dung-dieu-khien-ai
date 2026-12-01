@@ -5,22 +5,30 @@
 //   'content' (nội dung để nhân viên tự đăng). Chỉ Admin hoặc chủ nhiệm vụ mới xem được.
 // Thiết kế hình ảnh (Yêu cầu 35, đổi provider Gemini -> Pollinations): trả đúng bytes ảnh Pollinations đã tạo
 // (Content-Type theo mime đã lưu trong cột result_image), 404 khi chưa có ảnh.
-import { json, err, requireAuth, parseVersionsFull, forbidStaffPage } from '../../../_lib/auth.js';
+import { json, err, requireAuth, optionalAuth, parseVersionsFull, forbidStaffPage } from '../../../_lib/auth.js';
 
 export async function onRequestGet(context) {
-  const { user, response } = await requireAuth(context.env, context.request);
-  if (response) return response;
+  // (01/12) Tin nhắn Hộp thư: kết quả chính là nội dung tin Luna đã trả.
+  // Văn phòng chung mở bằng link nên người xem thường không có session —
+  // cho phép khách link xem tin nhắn; các tính năng khác giữ nguyên luật
+  // "cần đăng nhập + Admin hoặc chủ nhiệm vụ".
+  const { user: linkUser } = await optionalAuth(context.env, context.request);
   const row = await context.env.DB.prepare(
     'SELECT t.* FROM tasks t WHERE t.id = ?',
   ).bind(context.params.id).first();
   if (!row) return err('Không tìm thấy nhiệm vụ.', 404);
   // Yêu cầu 38 (bổ sung): Chăm sóc page CHỈ Admin — chặn cả chủ nhiệm vụ là nhân viên.
-  const pg = forbidStaffPage(user, row.feature);
+  const pg = forbidStaffPage(linkUser, row.feature);
   if (pg) return pg;
-  if (user.role !== 'admin' && row.user_id !== user.id) {
-    return err('Không có quyền xem nhiệm vụ này.', 403);
+  if (row.feature !== 'chat') {
+    const auth = await requireAuth(context.env, context.request);
+    if (auth.response) return auth.response;
+    const user = auth.user;
+    if (user.role !== 'admin' && row.user_id !== user.id) {
+      return err('Không có quyền xem nhiệm vụ này.', 403);
+    }
   }
-  if (row.feature !== 'designweb' && row.feature !== 'web' && row.feature !== 'page' && row.feature !== 'anh') {
+  if (row.feature !== 'designweb' && row.feature !== 'web' && row.feature !== 'page' && row.feature !== 'anh' && row.feature !== 'chat') {
     return err('Nhiệm vụ này không qua cầu nối Thư Ký Mỹ Linh.', 400);
   }
   const versions = parseVersionsFull(row);
