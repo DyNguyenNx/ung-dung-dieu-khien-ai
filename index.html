@@ -2153,6 +2153,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
    rộng, không tràn, không bóp mất nội dung. Mobile (≤760px): hiện danh sách
    trước, bấm vào mới mở khung chat, có nút quay lại. */
 .chat-wrap{ display:flex; height:calc(100dvh - 160px); min-height:540px; background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; position:relative; }
+/* Hộp thư full màn hình (01/12, anh chốt "cho khung chat to xuống hết màn
+   hình, phần dư thừa bỏ đi"): màn inbox thành cột flex cao 100% của
+   #content (+40px lấn vào padding dưới của #content để chạm đáy màn hình),
+   khung chat flex:1 lấp đầy, tin nhắn cuộn bên trong — không còn trang cuộn
+   xuống 2 thẻ thống kê. 2 thẻ thống kê + ghi chú cuối trang bị ẩn ở màn
+   này trong go() (xem dưới). */
+.screen[data-screen="inbox"].active{ display:flex; flex-direction:column; height:calc(100% + 40px); margin-bottom:-40px; }
+.screen[data-screen="inbox"] .chat-wrap{ flex:1 1 auto; min-height:0; height:auto; }
 .chat-list{ width:312px; flex:0 0 312px; border-right:1px solid var(--line); display:flex; flex-direction:column; overflow:hidden; background:var(--card); }
 .chat-list-head{ padding:12px; border-bottom:1px solid var(--line); flex:none; }
 .chat-search{ display:flex; align-items:center; gap:8px; background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:0 13px; }
@@ -2353,6 +2361,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 @media (max-width:760px){
   .chat-wrap{ height:calc(100dvh - 200px); min-height:480px; }
+  /* Hộp thư full màn hình (01/12): ≤760px #content không còn chiều cao cố
+     định (overflow:visible, .stage mới là khung cuộn) nên không dùng flex
+     100% được — khung chat lấy chiều cao dvh trực tiếp, trừ topbar 2 hàng
+     (~120px) + thanh tabbar dưới (88px) + padding dưới (32px) ≈ 240px, trừ
+     hao 32px cho mép bo, còn 208px để đáy khung chạm đúng mép tabbar. */
+  .screen[data-screen="inbox"].active{ display:block; height:auto; margin-bottom:0; }
+  .screen[data-screen="inbox"] .chat-wrap{ flex:none; height:calc(100dvh - 208px); min-height:480px; }
   .chat-list{ width:100%; flex-basis:100%; border-right:0; }
   .chat-thread{ display:none; }
   .chat-wrap.show-thread .chat-list{ display:none; }
@@ -4363,6 +4378,16 @@ input[type="radio"]{ accent-color:var(--teal); }
         subEl.textContent = data.sub;
         dockStats.innerHTML = data.stats;
         dockDetail.innerHTML = data.detail;
+        /* Hộp thư full màn hình (01/12, anh chốt): ẩn 2 thẻ thống kê (.dock)
+           + ghi chú cuối trang (.foot-note) khi mở màn Hộp thư, để khung
+           chat to xuống hết màn hình, không còn phần dư thừa phía dưới.
+           Các màn khác vẫn hiện 2 thẻ này bình thường. (Dùng style.display
+           vì .dock đã có display:grid trong CSS nên thuộc tính hidden không
+           ẩn được.) */
+        var dockEl = document.querySelector(".dock");
+        if (dockEl) dockEl.style.display = (key === "inbox") ? "none" : "";
+        var footEl = document.querySelector(".foot-note");
+        if (footEl) footEl.style.display = (key === "inbox") ? "none" : "";
         /* Yêu cầu 43: poll nhiệm vụ chạy mọi màn (xem pollTasks) nên go()
            không bật/tắt poll nữa — chỉ vẽ lại danh sách màn tính năng đích
            từ AppState.tasks mới nhất để % Luna đẩy về hiện ngay khi mở màn. */
