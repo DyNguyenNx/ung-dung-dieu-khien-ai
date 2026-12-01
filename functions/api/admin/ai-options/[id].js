@@ -2,7 +2,7 @@
 // chỉ Admin sau mã PIN (01/12/2026, refocus + quản lý AI).
 // Màn đang chọn AI này tự về AI mặc định ở phía client (loadAiOptions).
 // Muse của nhân viên không nằm trong bảng này nên không xoá được ở đây.
-import { json, err, requirePin } from '../../../../_lib/auth.js';
+import { json, err, requirePin } from '../../../_lib/auth.js';
 
 export async function onRequestDelete(context) {
   const { ok, response } = await requirePin(context.env, context.request);

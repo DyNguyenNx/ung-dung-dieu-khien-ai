@@ -5,7 +5,7 @@
 // 'muse' (Muse nhân viên) KHÔNG thêm tay, tự hiện theo kết nối
 // (GET /api/muse/linked). screens: 'all' hoặc danh sách màn (kenh/truyen/
 // anh) cách nhau bằng dấu phẩy.
-import { json, err, requirePin, uuid } from '../../../_lib/auth.js';
+import { json, err, requirePin, uuid } from '../../_lib/auth.js';
 
 const SCREENS = ['kenh', 'truyen', 'anh'];
 

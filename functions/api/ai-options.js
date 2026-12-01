@@ -3,7 +3,7 @@
 // Đọc công khai, chỉ trả name/kind/screens — KHÔNG lộ secret.
 // Bảng ai_options chưa có (migration 012 chưa áp) hoặc rỗng thì trả danh
 // sách seed cứng để app vẫn chạy.
-import { json } from '../../_lib/auth.js';
+import { json } from '../_lib/auth.js';
 
 const FALLBACK_OPTIONS = [
   { id: 'seed-gemini', name: 'Gemini', kind: 'auto', screens: 'all' },
