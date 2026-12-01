@@ -7604,7 +7604,19 @@ input[type="radio"]{ accent-color:var(--teal); }
          KHÔNG dùng /api/muse/connect ở đây vì connect cập nhật last_seen_at,
          sẽ làm lệch "lần cuối Muse hỏi việc"). API chưa sẵn sàng thì vào
          thẳng, không chặn cửa. */
+      /* 01/12/2026 (anh Dy chốt): tên của anh thì bỏ qua bước nhập mã —
+         vào thẳng văn phòng, không hiện Màn A. Bước mã không phải rào chắn
+         bảo mật (đã có nút "Bỏ qua"; Phòng riêng vẫn cần PIN), nên chỉ
+         nhận diện theo tên hiển thị đã chuẩn hoá (không dấu, không phân
+         biệt hoa/thường). */
+      function mcIsAdminName(name) {
+        var n = String(name || "").toLowerCase().replace(/đ/g, "d")
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+        return ["dy", "duy", "duy nguyen", "nguyen duy", "anh dy", "anh duy"].indexOf(n) !== -1;
+      }
       function maybeShowMuseConnect(name) {
+        if (mcIsAdminName(name)) { enterLinkApp(name); return; }
         var saved = mcSaved();
         if (saved && saved.code && saved.staff_name === name && api) {
           apiGet("/api/muse/status?code=" + encodeURIComponent(saved.code)).then(function (res) {
