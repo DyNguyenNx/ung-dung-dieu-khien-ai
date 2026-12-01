@@ -5,15 +5,17 @@
 // Trước đây Muse chỉ HỎI việc qua GET /api/muse/updates mà không có đường
 // báo lại, nên nhiệm vụ cứ nằm ở 'waiting' cho tới khi có người bấm tay.
 // Endpoint này là đường báo lại duy nhất của Muse:
-//   { code, task_id, status: 'running' | 'review', progress?, result_url?, note? }
+//   { code, task_id, status: 'running' | 'completed', progress?, result_url?, note? }
 //   - waiting -> running: nhận việc / bắt đầu làm (progress mặc định 0).
 //   - running -> running: cập nhật % tiến độ (progress 0-100).
-//   - running -> review: hoàn thành, trả kết quả — chờ anh duyệt (KHÔNG tự
-//     thành 'completed'; anh duyệt qua POST /api/tasks/:id/approve).
-//   - Báo xong phải kèm result_url (link kết quả) hoặc note để anh có cái duyệt.
+//   - running -> completed: hoàn thành, trả kết quả — nhiệm vụ hiện "Hoàn
+//     thành" luôn (anh Dy chốt 01/12: "khi hoàn thành thì check hoàn thành";
+//     KHÔNG qua bước chờ duyệt — nút Duyệt trên app hiện không hiện với tài
+//     khoản vào bằng link, nên bước duyệt sẽ làm kẹt nhiệm vụ ở review).
+//   - Báo xong phải kèm result_url (link kết quả) hoặc note.
 // Video dài: Muse báo theo từng CẢNH (nhiệm vụ con); nhiệm vụ cha tự lăn theo:
-//   có cảnh running -> cha running; tất cả cảnh review -> cha review (progress
-//   cha = trung bình % các cảnh). Không cần ai bấm tay.
+//   có cảnh running -> cha running; tất cả cảnh completed -> cha completed
+//   (progress cha = trung bình % các cảnh). Không cần ai bấm tay.
 // Xác thực bằng mã kết nối (findLinkByCode) — chỉ được báo nhiệm vụ giao đúng
 // cho tên nhân viên gắn với mã đó, chỉ feature kenh/truyen/anh.
 import { json, err, nowIso } from '../../_lib/auth.js';
@@ -45,13 +47,15 @@ async function rollupParent(env, parentId) {
   let resultUrl = parent.result_url || null;
   let note = parent.review_note || null;
   if (done.length === kids.length) {
-    status = 'review';
+    // Cha hoàn thành khi TẤT CẢ cảnh đã completed; còn sót cảnh review
+    // (luồng cũ trước 01/12) thì cha dừng ở review để không mất dấu.
+    status = kids.every((k) => k.status === 'completed') ? 'completed' : 'review';
     progress = 100;
     if (!resultUrl) {
       const last = [...kids].reverse().find((k) => k.result_url);
       if (last) resultUrl = last.result_url;
     }
-    note = `Đã xong ${done.length}/${kids.length} cảnh — xem từng cảnh để duyệt.`;
+    note = `Đã xong ${done.length}/${kids.length} cảnh.`;
   } else if (anyRunning && parent.status === 'waiting') {
     status = 'running';
   }
@@ -87,8 +91,8 @@ export async function onRequestPost(context) {
     return err('Nhiệm vụ này không thuộc luồng xây kênh.', 400);
   }
   const to = String(body.status || '').trim();
-  if (to !== 'running' && to !== 'review') {
-    return err("Trạng thái báo chỉ nhận 'running' (đang làm) hoặc 'review' (đã xong, chờ anh duyệt).", 400);
+  if (to !== 'running' && to !== 'completed') {
+    return err("Trạng thái báo chỉ nhận 'running' (đang làm) hoặc 'completed' (đã xong).", 400);
   }
   const from = row.status;
   if (from === 'review' || from === 'completed' || from === 'error') {
@@ -97,12 +101,12 @@ export async function onRequestPost(context) {
   if (from === 'waiting' && to !== 'running') {
     return err('Nhiệm vụ đang chờ — báo running khi bắt đầu làm rồi mới báo xong được.', 409);
   }
-  const progress = parseProgress(body.progress, to === 'review' ? 100 : (row.progress || 0));
+  const progress = parseProgress(body.progress, to === 'completed' ? 100 : (row.progress || 0));
   if (progress === null) return err('Tiến độ phải từ 0 đến 100.', 400);
   const resultUrl = String(body.result_url || '').trim();
   const note = String(body.note || '').trim();
-  if (to === 'review' && !resultUrl && !note) {
-    return err('Báo xong cần kèm link kết quả (result_url) hoặc ghi chú (note) để anh duyệt.', 400);
+  if (to === 'completed' && !resultUrl && !note) {
+    return err('Báo xong cần kèm link kết quả (result_url) hoặc ghi chú (note).', 400);
   }
   await context.env.DB.prepare(
     'UPDATE tasks SET status = ?, progress = ?, result_url = COALESCE(NULLIF(?, \'\'), result_url), review_note = COALESCE(NULLIF(?, \'\'), review_note), updated_at = ? WHERE id = ?',

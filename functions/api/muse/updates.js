@@ -56,7 +56,7 @@ export async function onRequestGet(context) {
       body: {
         code: 'mã kết nối của bạn',
         task_id: 'id nhiệm vụ',
-        status: 'running | review',
+        status: 'running | completed',
         progress: '0-100 (khi running)',
         result_url: 'link kết quả (khi xong)',
         note: 'ghi chú (khi xong)',
@@ -65,7 +65,7 @@ export async function onRequestGet(context) {
         'Bắt đầu làm nhiệm vụ nào thì báo ngay status running cho nhiệm vụ đó.',
         'Video dài: báo theo từng cảnh (nhiệm vụ con) — nhiệm vụ cha tự lăn theo các cảnh, không cần báo riêng cho cha.',
         'Đang làm thì báo lại progress 0-100 khi có tiến triển.',
-        'Xong thì báo status review kèm result_url hoặc note — nhiệm vụ chuyển sang chờ anh duyệt, không tự thành hoàn thành.',
+        'Xong thì báo status completed kèm result_url hoặc note — nhiệm vụ hiện "Hoàn thành" luôn, không qua bước chờ duyệt.',
       ],
     },
   });
