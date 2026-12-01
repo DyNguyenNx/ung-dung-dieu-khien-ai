@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS tasks (
   progress INTEGER NOT NULL DEFAULT 0,
   payload TEXT,
   result_url TEXT,
-  -- Yêu cầu 28 (cầu nối Thư Ký Mỹ Linh): file HTML Luna trả về.
+  -- Yêu cầu 28 (cầu nối Mỹ Linh): file HTML Luna trả về.
   -- result_html = HTML bản mới nhất; result_versions = JSON mảng
   -- [{v, delivered_at, size, note, html}] (đủ bản để Xem demo / Tải HTML từng bản).
   result_html TEXT,

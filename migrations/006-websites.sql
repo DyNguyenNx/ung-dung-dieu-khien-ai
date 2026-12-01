@@ -5,7 +5,7 @@
 -- websites: website khách mà nhân viên thêm ở form "Thêm website mới"
 -- (Chăm sóc web). admin_pass_enc = mật khẩu admin đã mã hóa AES-256-GCM
 -- (xem functions/_lib/credentials.js) — KHÔNG BAO GIỜ lưu mật khẩu dạng thường.
--- Tên đăng nhập (admin_user) lưu thường; mật khẩu chỉ Thư Ký Mỹ Linh giải mã
+-- Tên đăng nhập (admin_user) lưu thường; mật khẩu chỉ Mỹ Linh giải mã
 -- qua GET /api/luna/tasks/:id/credentials để đăng bài hộ nhân viên.
 -- LƯU Ý: file này chỉ có CREATE TABLE / CREATE INDEX, không có lệnh
 -- giao dịch hay pragma nào — D1 Console từ chối SQL chứa lệnh đó

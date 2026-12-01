@@ -1,4 +1,4 @@
-// POST /api/luna/stats — Thư Ký Mỹ Linh đẩy số liệu thống kê theo dự án
+// POST /api/luna/stats — Mỹ Linh đẩy số liệu thống kê theo dự án
 // từ Muse về app (Yêu cầu 31, nguồn 2 của dashboard thống kê theo dự án).
 // Xác thực: header X-Luna-Secret phải khớp secret LUNA_API_SECRET
 // (cùng secret cầu nối YC28/YC30, KHÔNG cơ chế xác thực mới).

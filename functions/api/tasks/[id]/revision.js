@@ -16,7 +16,7 @@ export async function onRequestPost(context) {
   ).bind(context.params.id).first();
   if (!row) return err('Không tìm thấy nhiệm vụ.', 404);
   if (row.feature !== 'designweb' && row.feature !== 'web' && row.feature !== 'page') {
-    return err('Nhiệm vụ này không qua cầu nối Thư Ký Mỹ Linh.', 400);
+    return err('Nhiệm vụ này không qua cầu nối Mỹ Linh.', 400);
   }
   // Yêu cầu 38 (bổ sung): Chăm sóc page CHỈ Admin — chặn cả chủ nhiệm vụ là nhân viên.
   const pg = forbidStaffPage(user, row.feature);
@@ -50,6 +50,6 @@ export async function onRequestPost(context) {
   // Thông báo cho anh Dy (best-effort — Luna lấy ghi chú qua /api/luna/pending).
   await notifyRevision(context.env, { id: row.id, title: row.title, feature: row.feature }, note, user.name || '').catch(() => {});
   return json({ ok: true, task_id: row.id, status: revStatus, message: revStatus === 'waiting'
-    ? 'Đã gửi yêu cầu chỉnh sửa cho Thư Ký Mỹ Linh — AI đang bận nên việc xếp hàng chờ, Mỹ Linh làm khi tới lượt.'
-    : 'Đã gửi yêu cầu chỉnh sửa cho Thư Ký Mỹ Linh — chờ kết quả mới.' });
+    ? 'Đã gửi yêu cầu chỉnh sửa cho Mỹ Linh — AI đang bận nên việc xếp hàng chờ, Mỹ Linh làm khi tới lượt.'
+    : 'Đã gửi yêu cầu chỉnh sửa cho Mỹ Linh — chờ kết quả mới.' });
 }

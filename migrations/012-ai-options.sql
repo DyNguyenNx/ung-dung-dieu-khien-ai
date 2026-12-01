@@ -9,7 +9,7 @@
 -- - 1 dòng = 1 AI Admin có thể thêm/xoá trong Phòng riêng (GET/POST/DELETE
 --   /api/admin/ai-options, chỉ sau mã PIN). Bộ chọn AI ở 3 màn còn lại đọc
 --   từ GET /api/ai-options (công khai, chỉ name/kind/screens).
--- - kind: 'auto' (AI tự động) / 'luna' (Thư Ký Mỹ Linh) / 'muse' (Muse nhân
+-- - kind: 'auto' (AI tự động) / 'luna' (Mỹ Linh) / 'muse' (Muse nhân
 --   viên — KHÔNG thêm tay, chỉ hiện khi có dòng tương ứng trong muse_links;
 --   giá trị 'muse' chỉ để phòng trường hợp seed tay trong D1).
 -- - screens: 'all' (mọi màn) hoặc danh sách màn cách nhau bằng dấu phẩy
@@ -40,4 +40,4 @@ INSERT INTO ai_options (id, name, kind, screens, sort_order, created_at) VALUES
   ('seed-leonardo', 'Leonardo', 'auto', 'anh', 9, 1796083200000),
   ('seed-lightvisual', 'LightVisual', 'auto', 'anh', 10, 1796083200000),
   ('seed-grok', 'Grok', 'auto', 'anh', 11, 1796083200000),
-  ('seed-my-linh', 'Thư Ký Mỹ Linh', 'luna', 'all', 12, 1796083200000);
+  ('seed-my-linh', 'Mỹ Linh', 'luna', 'all', 12, 1796083200000);

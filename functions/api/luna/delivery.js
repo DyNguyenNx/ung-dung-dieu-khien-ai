@@ -1,4 +1,4 @@
-// POST /api/luna/delivery — Thư Ký Mỹ Linh trả kết quả về app (Yêu cầu 28 + 30).
+// POST /api/luna/delivery — Mỹ Linh trả kết quả về app (Yêu cầu 28 + 30).
 // Xác thực: header X-Luna-Secret phải khớp secret LUNA_API_SECRET.
 // Design Web: Body { task_id, html, note? } — html tối đa 1MB, phải là file
 //   HTML hoàn chỉnh. Lưu vào result_html + result_versions, status → 'review'.
@@ -30,10 +30,10 @@ export async function onRequestPost(context) {
   ).bind(taskId).first();
   if (!row) return err('Không tìm thấy nhiệm vụ.', 404);
   if (row.feature !== 'designweb' && row.feature !== 'web' && row.feature !== 'page' && row.feature !== 'chat') {
-    return err('Nhiệm vụ này không qua cầu nối Thư Ký Mỹ Linh.', 400);
+    return err('Nhiệm vụ này không qua cầu nối Mỹ Linh.', 400);
   }
   if (row.status !== 'luna' && row.status !== 'review') {
-    return err(`Nhiệm vụ đang ở trạng thái “${row.status}” — chỉ nhận kết quả khi đang chờ Thư Ký Mỹ Linh hoặc chờ duyệt.`, 409);
+    return err(`Nhiệm vụ đang ở trạng thái “${row.status}” — chỉ nhận kết quả khi đang chờ Mỹ Linh hoặc chờ duyệt.`, 409);
   }
   const note = String(body.note || '').trim().slice(0, 500);
   const now = nowIso();

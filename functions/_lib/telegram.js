@@ -209,7 +209,7 @@ export async function notifyBrief(env, task, owner, clientPhotos, refPhotos) {
 export async function notifyDelivery(env, task, version, kind) {
   const feature = task.feature || 'designweb';
   if (feature === 'designweb') {
-    const text = `✅ Thư Ký Mỹ Linh đã trả bản ${version} cho nhiệm vụ “${task.title}” (mã: ${task.id}).\nMở app → Design Web → bấm Duyệt để trả cho nhân viên.`;
+    const text = `✅ Mỹ Linh đã trả bản ${version} cho nhiệm vụ “${task.title}” (mã: ${task.id}).\nMở app → Design Web → bấm Duyệt để trả cho nhân viên.`;
     return sendTelegramMessage(env, text);
   }
   // Yêu cầu 30: web/page — kind 'posted' (đã tự đăng) hoặc 'content' (trả nội dung).
@@ -220,7 +220,7 @@ export async function notifyDelivery(env, task, version, kind) {
     : kind === 'content'
       ? 'đã trả nội dung để nhân viên tự đăng'
       : 'đã trả kết quả';
-  const text = `✅ Thư Ký Mỹ Linh đã trả bản ${version} (${kindText}) cho nhiệm vụ “${task.title}” (mã: ${task.id}).\nMở app → ${featureName} → bấm Duyệt để trả cho nhân viên.`;
+  const text = `✅ Mỹ Linh đã trả bản ${version} (${kindText}) cho nhiệm vụ “${task.title}” (mã: ${task.id}).\nMở app → ${featureName} → bấm Duyệt để trả cho nhân viên.`;
   return sendTelegramMessage(env, text);
 }
 

@@ -16,7 +16,7 @@ export const FEATURES = {
 };
 export const FEATURE_KEYS = Object.keys(FEATURES);
 export const TASK_STATUSES = ['running', 'completed', 'waiting', 'scheduled', 'error', 'luna', 'review'];
-// 'luna' = đã gửi brief, đang chờ Thư Ký Mỹ Linh vẽ (Yêu cầu 28).
+// 'luna' = đã gửi brief, đang chờ Mỹ Linh vẽ (Yêu cầu 28).
 // 'review' = Luna đã trả file, chờ anh duyệt.
 
 export function json(data, status = 200, headers = {}) {
@@ -258,9 +258,9 @@ export function forbidStaffPage(user, feature) {
   return null;
 }
 
-// ---------- Cầu nối Thư Ký Mỹ Linh (Yêu cầu 28 + 30) ----------
-// Nhiệm vụ qua cầu nối khi AI phụ trách là Thư Ký Mỹ Linh. Video kênh chỉ
-// qua Luna khi nhân viên chọn "Thư Ký Mỹ Linh" ở bộ chọn AI (payload.ai ghi
+// ---------- Cầu nối Mỹ Linh (Yêu cầu 28 + 30) ----------
+// Nhiệm vụ qua cầu nối khi AI phụ trách là Mỹ Linh. Video kênh chỉ
+// qua Luna khi nhân viên chọn "Mỹ Linh" ở bộ chọn AI (payload.ai ghi
 // lúc giao việc).
 export function isLunaAi(ai) {
   return String(ai || '').indexOf('Mỹ Linh') !== -1;

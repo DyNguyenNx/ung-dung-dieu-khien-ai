@@ -236,7 +236,7 @@ export async function onRequestPost(context) {
   }
 
   // Yêu cầu 28 + 30: nhiệm vụ qua cầu nối Luna vào trạng thái 'luna'.
-  // Video kênh: qua Luna khi AI phụ trách là Thư Ký Mỹ Linh.
+  // Video kênh: qua Luna khi AI phụ trách là Mỹ Linh.
   // [refocus 01/12] Nhiệm vụ giao cho Muse của nhân viên (payload.ai =
   // "Muse của {Tên}") vào trạng thái 'waiting' — không chạy mô phỏng,
   // không qua cổng hàng chờ, không gửi brief Telegram; Muse của nhân viên
@@ -263,7 +263,7 @@ export async function onRequestPost(context) {
   // Nhiệm vụ không có AI giữ cổng theo tính năng. 'anh' không còn được miễn:
   // việc ảnh dùng AI khác với việc của Luna nên tự chạy song song; hai việc
   // ảnh cùng AI thì xếp hàng như luật chung. Lỗi thiếu key không qua hàng chờ.
-  // Tin nhắn vào thẳng trạng thái 'luna' (chờ Thư Ký Mỹ Linh đọc), KHÔNG qua
+  // Tin nhắn vào thẳng trạng thái 'luna' (chờ Mỹ Linh đọc), KHÔNG qua
   // cổng xếp hàng — tin nhắn nào cũng phải tới được Luna ngay.
   let initialStatus = isChat ? 'luna' : isMuseTask ? 'waiting' : isLunaTask ? 'luna' : (pollinationsMissingKey ? 'error' : 'running');
   if (!isChat && !isMuseTask && (initialStatus === 'luna' || initialStatus === 'running')) {

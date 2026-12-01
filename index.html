@@ -429,7 +429,7 @@
       .tag.wait{ background:var(--amber-soft); color:var(--amber); }
       .tag.err{ background:var(--red-soft); color:var(--red); }
       .tag.sched{ background:var(--accent-soft); color:var(--navy); }
-      /* Yêu cầu 28: nhiệm vụ Design Web đang chờ Thư Ký Mỹ Linh vẽ. */
+      /* Yêu cầu 28: nhiệm vụ Design Web đang chờ Mỹ Linh vẽ. */
       .tag.luna{ background:var(--hover-lav); color:var(--navy); }
       /* Dòng ghi chú + nút hành động trong thẻ nhiệm vụ Design Web (Yêu cầu 28). */
       .t-note{ font-size:12.5px; color:var(--muted); line-height:1.5; margin-top:6px; }
@@ -2530,7 +2530,7 @@ input[type="radio"]{ accent-color:var(--teal); }
       <nav class="rail" aria-label="Điều hướng chính">
         <div class="mark" aria-hidden="true">
           <img src="/assets/app-logo.png" alt="" />
-          <span class="mark-name">Ứng Dụng Điều Khiển AI<span class="mark-sub">Thư Ký Mỹ Linh</span></span>
+          <span class="mark-name">Ứng Dụng Điều Khiển AI<span class="mark-sub">Mỹ Linh</span></span>
         </div>
         <button class="rail-btn active" type="button" data-go="dashboard" aria-label="Dashboard">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
@@ -2714,7 +2714,7 @@ input[type="radio"]{ accent-color:var(--teal); }
             <!-- ======== Yêu cầu 31: Thống kê theo dự án (CHỈ Admin) ======== -->
             <div class="card" id="projectStatsBlock" data-admin-only hidden style="margin-top:16px;">
               <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15v3"/><path d="M12 10v8"/><path d="M17 6v12"/></svg>Thống kê theo dự án</h2>
-              <p class="hint">Số liệu theo lịch đăng bài / chăm sóc của từng dự án — nguồn trong app + số liệu Thư Ký Mỹ Linh đẩy từ Muse về. Chỉ Admin thấy mục này.</p>
+              <p class="hint">Số liệu theo lịch đăng bài / chăm sóc của từng dự án — nguồn trong app + số liệu Mỹ Linh đẩy từ Muse về. Chỉ Admin thấy mục này.</p>
               <div class="ps-filters">
                 <label class="ps-filter">Dự án
                   <select id="psProject" aria-label="Chọn dự án"></select>
@@ -2822,7 +2822,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           <section class="screen" data-screen="kenh" aria-label="Xây dựng kênh">
             <div class="ai-picker">
               <span class="ai-picker-label"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>AI phụ trách — Xây dựng kênh</span>
-              <span class="ai-picker-note" data-ai-note hidden>Giao cho Thư Ký Mỹ Linh làm</span>
+              <span class="ai-picker-note" data-ai-note hidden>Giao cho Mỹ Linh làm</span>
               <select data-ai-select aria-label="Chọn AI phụ trách Xây dựng kênh">
                 <option>Đang tải danh sách AI…</option>
               </select>
@@ -3151,7 +3151,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           <section class="screen" data-screen="truyen" aria-label="Viết content">
             <div class="ai-picker">
               <span class="ai-picker-label"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>AI phụ trách — Viết content</span>
-              <span class="ai-picker-note" data-ai-note hidden>Giao cho Thư Ký Mỹ Linh làm</span>
+              <span class="ai-picker-note" data-ai-note hidden>Giao cho Mỹ Linh làm</span>
               <select data-ai-select aria-label="Chọn AI phụ trách Viết content">
                 <option>Đang tải danh sách AI…</option>
               </select>
@@ -3353,7 +3353,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           <section class="screen" data-screen="anh" aria-label="Thiết kế hình ảnh">
             <div class="ai-picker">
               <span class="ai-picker-label"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>AI phụ trách — Thiết kế hình ảnh</span>
-              <span class="ai-picker-note" data-ai-note hidden>Giao cho Thư Ký Mỹ Linh làm</span>
+              <span class="ai-picker-note" data-ai-note hidden>Giao cho Mỹ Linh làm</span>
               <select data-ai-select aria-label="Chọn AI phụ trách Thiết kế hình ảnh">
                 <option>Đang tải danh sách AI…</option>
               </select>
@@ -3741,7 +3741,7 @@ input[type="radio"]{ accent-color:var(--teal); }
                 <label for="aiOptKind">Loại</label>
                 <select id="aiOptKind">
                   <option value="auto">AI tự động</option>
-                  <option value="luna">Thư Ký Mỹ Linh</option>
+                  <option value="luna">Mỹ Linh</option>
                 </select>
               </div>
               <div class="field">
@@ -3792,7 +3792,7 @@ input[type="radio"]{ accent-color:var(--teal); }
                'luna' = đã gửi brief, đang chờ Mỹ Linh làm. -->
           <section class="screen" data-screen="inbox" aria-label="Hộp thư">
             <div class="card">
-              <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Hộp thư — Thư Ký Mỹ Linh</h2>
+              <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Hộp thư — Mỹ Linh</h2>
               <p class="hint">Tin Mỹ Linh gửi cho Muse nhân viên và kết quả Mỹ Linh trả về — bấm vào thẻ để xem chi tiết nhiệm vụ.</p>
               <div id="inboxLoading" hidden><div class="sk" style="height:96px; margin-bottom:12px;"></div><div class="sk" style="height:96px;"></div></div>
               <div class="msg-list" id="inboxList"></div>
@@ -3806,7 +3806,7 @@ input[type="radio"]{ accent-color:var(--teal); }
             <!-- Ô nhập tin nhắn (Word Màn 6): cuối màn, cố định; ô cao 44px, nút gửi clay tròn 44px. -->
             <div class="inbox-composer">
               <div class="inbox-composer-row">
-                <input id="inboxInput" type="text" placeholder="Nhắn cho Thư Ký Mỹ Linh…" maxlength="5000" autocomplete="off" />
+                <input id="inboxInput" type="text" placeholder="Nhắn cho Mỹ Linh…" maxlength="5000" autocomplete="off" />
                 <button class="inbox-send" type="button" id="inboxSend" aria-label="Gửi tin nhắn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
               </div>
               <p class="inbox-send-error" id="inboxSendError" hidden></p>
@@ -3867,7 +3867,7 @@ input[type="radio"]{ accent-color:var(--teal); }
             <div class="dock-card dock-solid" id="dockStats"></div>
             <div class="dock-card dock-glass" id="dockDetail"></div>
           </div>
-          <p class="foot-note">Ứng Dụng Điều Khiển AI v2 — Thư Ký Mỹ Linh chỉ huy đội AI.</p>
+          <p class="foot-note">Ứng Dụng Điều Khiển AI v2 — Mỹ Linh chỉ huy đội AI.</p>
         </main>
       </div>
     </div>
@@ -3949,7 +3949,7 @@ input[type="radio"]{ accent-color:var(--teal); }
             <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
             Mở toàn màn hình
           </a>
-          <span class="pa-note">Xem xong thấy chỗ nào chưa ưng thì bấm “Yêu cầu chỉnh sửa” — Thư Ký Mỹ Linh sẽ sửa rồi gửi lại bản mới.</span>
+          <span class="pa-note">Xem xong thấy chỗ nào chưa ưng thì bấm “Yêu cầu chỉnh sửa” — Mỹ Linh sẽ sửa rồi gửi lại bản mới.</span>
         </div>
 
         <form class="edit-form" id="editForm" hidden>
@@ -4043,7 +4043,7 @@ input[type="radio"]{ accent-color:var(--teal); }
         },
         inbox: {
           title: "Hộp thư",
-          sub: "Tin nhắn của Thư Ký Mỹ Linh cho đội",
+          sub: "Tin nhắn của Mỹ Linh cho đội",
           stats: '<div class="d-label">HỘP THƯ</div>' +
                  '<div class="d-big">Tin Mỹ Linh gửi và kết quả Mỹ Linh trả về</div>' +
                  '<div class="d-nums"><div><b>—</b><span>Chưa đọc</span></div><div><b>—</b><span>Đang chờ Mỹ Linh</span></div><div><b>—</b><span>Đã trả kết quả</span></div></div>',
@@ -4265,7 +4265,7 @@ input[type="radio"]{ accent-color:var(--teal); }
         var museStaff = isMuse ? value.slice(9) : "";
         var isLuna = value.indexOf("Mỹ Linh") !== -1;
         var direct = isLuna || isMuse;
-        var display = isLuna ? "Thư Ký Mỹ Linh" : value;
+        var display = isLuna ? "Mỹ Linh" : value;
         var old = cfg.main;
         var nameEl = scr.querySelector(".ai-name");
         if (nameEl) {
@@ -4278,7 +4278,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           roleEl.textContent = isMuse
             ? "Giao trực tiếp cho Muse của " + museStaff + " làm — " + cfg.role + ", không qua AI tự động."
             : direct
-            ? "Giao trực tiếp cho Thư Ký Mỹ Linh làm — " + cfg.role + ", không qua AI tự động."
+            ? "Giao trực tiếp cho Mỹ Linh làm — " + cfg.role + ", không qua AI tự động."
             : "AI chính — " + cfg.role;
         }
         var statusEl = scr.querySelector(".status-dot");
@@ -4309,12 +4309,12 @@ input[type="radio"]{ accent-color:var(--teal); }
         if (note) {
           note.hidden = !direct;
           if (isMuse) note.textContent = "Giao cho Muse của " + museStaff + " làm";
-          else if (isLuna) note.textContent = "Giao cho Thư Ký Mỹ Linh làm";
+          else if (isLuna) note.textContent = "Giao cho Mỹ Linh làm";
         }
         if (!quiet) showToast(isMuse
           ? "Đã giao cho Muse của " + museStaff + " làm."
           : direct
-          ? "Đã giao trực tiếp cho Thư Ký Mỹ Linh làm."
+          ? "Đã giao trực tiếp cho Mỹ Linh làm."
           : "Đã đổi AI phụ trách sang " + display + ".");
       }
       var aiSelects = document.querySelectorAll("[data-ai-select]");
@@ -4342,7 +4342,7 @@ input[type="radio"]{ accent-color:var(--teal); }
         { name: "Leonardo", kind: "auto", screens: "anh" },
         { name: "LightVisual", kind: "auto", screens: "anh" },
         { name: "Grok", kind: "auto", screens: "anh" },
-        { name: "Thư Ký Mỹ Linh", kind: "luna", screens: "all" }
+        { name: "Mỹ Linh", kind: "luna", screens: "all" }
       ];
       function aiOptionApplies(opt, key) {
         var str = String(opt.screens || "all");
@@ -5074,7 +5074,7 @@ input[type="radio"]{ accent-color:var(--teal); }
         idxLine.textContent = articles.length
           ? ("Trạng thái index: đã xin index " + idxReq + " bài · đã index " + idxDone + " bài.")
           : (!hasData
-            ? "Trạng thái index: Chưa có số liệu — Thư Ký Mỹ Linh chưa đẩy bản tổng kết tuần này."
+            ? "Trạng thái index: Chưa có số liệu — Mỹ Linh chưa đẩy bản tổng kết tuần này."
             : "Trạng thái index: chưa có dữ liệu index trong bản tổng kết.");
         if (missingProjects.length) idxLine.textContent += " Chưa có số liệu: " + missingProjects.join(", ") + ".";
         var missWrap = document.getElementById("psMissWrap");
@@ -5085,7 +5085,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           : (hasData ? '<p class="hint">Không có bài trễ / thiếu trong tuần này.</p>' : '');
         var tb = document.getElementById("psTableBody");
         if (!articles.length) {
-          tb.innerHTML = '<tr><td colspan="5" class="ps-no">' + (hasData ? 'Bản tổng kết không liệt kê bài cụ thể.' : 'Chưa có số liệu tuần này — Thư Ký Mỹ Linh chưa đẩy bản tổng kết.') + '</td></tr>';
+          tb.innerHTML = '<tr><td colspan="5" class="ps-no">' + (hasData ? 'Bản tổng kết không liệt kê bài cụ thể.' : 'Chưa có số liệu tuần này — Mỹ Linh chưa đẩy bản tổng kết.') + '</td></tr>';
         } else {
           tb.innerHTML = articles.map(function (a) {
             return '<tr><td>' + escHtml(a.date || '—') + '</td><td>' + escHtml(a.title) + '</td><td>' +
@@ -6432,7 +6432,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           if (task.status === "scheduled") return '<span class="tag sched">Đã lên lịch</span>';
           if (task.status === "error") return '<span class="tag err">Cần xử lý</span>';
           /* Yêu cầu 28: trạng thái riêng của Design Web qua cầu nối Luna. */
-          if (task.status === "luna") return '<span class="tag luna">Chờ Thư Ký Mỹ Linh</span>';
+          if (task.status === "luna") return '<span class="tag luna">Chờ Mỹ Linh</span>';
           if (task.status === "review") return task.feature === "chat" ? '<span class="tag done">Đã trả lời</span>' : '<span class="tag wait">Chờ anh duyệt</span>';
           return '<span class="tag">' + esc(task.status || "") + '</span>';
         }
@@ -6677,7 +6677,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           } else if (task.status === "luna") {
             /* Yêu cầu 28 + 30: đã gửi brief, đang chờ Mỹ Linh làm — không thanh tiến độ
                giả, không nút tải. Gửi lỗi thì hiện nút gửi lại brief. */
-            side += '<div class="t-note">Đã gửi brief — Thư Ký Mỹ Linh ' + (task.feature === "designweb" ? "đang vẽ…" : "đang làm…") + '</div>';
+            side += '<div class="t-note">Đã gửi brief — Mỹ Linh ' + (task.feature === "designweb" ? "đang vẽ…" : "đang làm…") + '</div>';
             /* Yêu cầu 43: tiến độ thật Luna đẩy về (POST /api/luna/progress) —
                hiện thanh + % khi > 0; 0% thì giữ như cũ (chưa có số liệu thật). */
             var lunaPct = Math.max(0, Math.min(99, task.progress || 0));
@@ -6696,13 +6696,13 @@ input[type="radio"]{ accent-color:var(--teal); }
               /* (01/12) Tin nhắn Hộp thư: Luna đã trả lời — không có gì để
                  duyệt, không gọi /api/tasks/:id/approve (server trả 400 vì
                  chat không qua cầu nối). Chỉ xem/tải nội dung tin nhắn. */
-              side += '<div class="t-note">Thư Ký Mỹ Linh đã trả lời tin nhắn.</div>';
+              side += '<div class="t-note">Mỹ Linh đã trả lời tin nhắn.</div>';
               side += '<div class="t-actions"><button type="button" class="btn-ghost btn-sm" data-dl="view-result">Xem tin nhắn</button></div>';
               side += downloadRowHtml(task, me);
             } else {
               /* Yêu cầu 28 + 30 (mở rộng 01/12 cho Muse nhân viên): ai trả kết quả
                  thì ghi đúng tên đó — Luna hay Muse của Zero — chờ anh duyệt. */
-              var deliveredBy = (task.payload && task.payload.ai) || task.assignee_name || "Thư Ký Mỹ Linh";
+              var deliveredBy = (task.payload && task.payload.ai) || task.assignee_name || "Mỹ Linh";
               var resultWord = task.feature === "designweb" ? "bản mới" : "kết quả";
               if (me && me.role === "admin") {
                 side += '<div class="t-note">' + esc(deliveredBy) + ' đã trả ' + resultWord + ' — bấm Duyệt để trả cho nhân viên.</div>';
@@ -6775,7 +6775,7 @@ input[type="radio"]{ accent-color:var(--teal); }
             }
             var p = fd ? apiForm("/api/tasks/" + task.id + "/send-brief", fd)
               : api("/api/tasks/" + task.id + "/send-brief", { method: "POST", body: {} });
-            p.then(function () { toast("Đã gửi lại brief cho Thư Ký Mỹ Linh."); refreshTaskItem(li, task.id); })
+            p.then(function () { toast("Đã gửi lại brief cho Mỹ Linh."); refreshTaskItem(li, task.id); })
               .catch(function (e) { toast(e.message || "Không gửi lại được brief."); resendBtn.disabled = false; });
           });
         }
@@ -7289,7 +7289,7 @@ input[type="radio"]{ accent-color:var(--teal); }
                   overlay.querySelector("#rtEditText").value = "";
                   overlay.querySelector("[data-rt-form]").hidden = true;
                   closeOverlay();
-                  toast("Đã gửi yêu cầu chỉnh sửa cho Thư Ký Mỹ Linh — chờ " + (overlayTask.textMode ? "kết quả mới." : "bản mới."));
+                  toast("Đã gửi yêu cầu chỉnh sửa cho Mỹ Linh — chờ " + (overlayTask.textMode ? "kết quả mới." : "bản mới."));
                   if (window.AppBackend && window.AppBackend.afterTaskChange) window.AppBackend.afterTaskChange();
                   var li = document.querySelector('[data-task-id="' + overlayTask.apiId + '"]');
                   if (li) refreshTaskItem(li, overlayTask.apiId);
@@ -7460,8 +7460,8 @@ input[type="radio"]{ accent-color:var(--teal); }
               }
               if (task.status === "luna") {
                 /* Yêu cầu 28 + 30: nhiệm vụ qua cầu nối Luna — không chạy thanh tiến độ
-                   giả, chờ Thư Ký Mỹ Linh làm thật rồi trả kết quả về app. */
-                toast("Đã gửi brief cho Thư Ký Mỹ Linh: " + d.title + " — chờ kết quả.");
+                   giả, chờ Mỹ Linh làm thật rồi trả kết quả về app. */
+                toast("Đã gửi brief cho Mỹ Linh: " + d.title + " — chờ kết quả.");
                 if (form.reset) form.reset();
               } else if (key === "anh") {
                 /* Yêu cầu 35: Pollinations chạy thật ở server — không chạy mô
@@ -9280,7 +9280,7 @@ input[type="radio"]{ accent-color:var(--teal); }
          Danh sách AI trong bộ chọn ở 3 màn còn lại — chỉ Admin sau mã PIN.
          Muse của nhân viên tự hiện theo kết nối, không thêm/xoá tay ở đây. */
       function aiOptKindLabel(kind) {
-        if (kind === "luna") return "Thư Ký Mỹ Linh";
+        if (kind === "luna") return "Mỹ Linh";
         if (kind === "muse") return "Muse nhân viên";
         return "AI tự động";
       }
@@ -9521,7 +9521,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           if (rt) return rt.length > 140 ? rt.slice(0, 140) + "…" : rt;
           return "Mỹ Linh đã trả kết quả — chờ anh duyệt.";
         }
-        return "Đã gửi brief — Thư Ký Mỹ Linh đang làm…";
+        return "Đã gửi brief — Mỹ Linh đang làm…";
       }
       function renderInbox() {
         var list = $("inboxList"), empty = $("inboxEmpty");
@@ -9577,9 +9577,9 @@ input[type="radio"]{ accent-color:var(--teal); }
           if (isChat) {
             bodyHtml = '<span class="msg-name">' + esc(p.sender_name || t.assignee_name || "Khách vào bằng link") + '</span>' +
               '<span class="msg-txt">' + esc(p.message || "") + '</span>' +
-              (reply ? '<span class="msg-reply"><span class="msg-name">Thư Ký Mỹ Linh</span><span class="msg-txt">' + esc(reply) + '</span></span>' : '');
+              (reply ? '<span class="msg-reply"><span class="msg-name">Mỹ Linh</span><span class="msg-txt">' + esc(reply) + '</span></span>' : '');
           } else {
-            var senderName = t.status === "waiting" ? "Muse của " + (t.assignee_name || "") : "Thư Ký Mỹ Linh";
+            var senderName = t.status === "waiting" ? "Muse của " + (t.assignee_name || "") : "Mỹ Linh";
             bodyHtml = '<span class="msg-name">' + esc(senderName) + '</span>' +
               '<span class="msg-txt">' + esc(inboxSnippet(t)) + " — “" + esc(taskTitle(t)) + "”</span>";
           }
@@ -9647,7 +9647,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           if (nt) { tasksCache.unshift(nt); tasksLoaded = true; }
           input.value = "";
           renderInbox();
-          if (window.showToast) window.showToast("Đã gửi tin cho Thư Ký Mỹ Linh.");
+          if (window.showToast) window.showToast("Đã gửi tin cho Mỹ Linh.");
         }).catch(function (e) {
           if (errEl) { errEl.hidden = false; errEl.textContent = "Không gửi được: " + (e.message || "lỗi mạng"); }
         }).then(function () {

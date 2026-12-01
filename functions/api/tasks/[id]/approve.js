@@ -29,7 +29,7 @@ export async function onRequestPost(context) {
     } catch {
       isMuseTask = false;
     }
-    if (!isMuseTask) return err('Nhiệm vụ này không qua cầu nối Thư Ký Mỹ Linh.', 400);
+    if (!isMuseTask) return err('Nhiệm vụ này không qua cầu nối Mỹ Linh.', 400);
   }
   if (row.status !== 'review') {
     return err(`Nhiệm vụ đang ở trạng thái “${row.status}” — chỉ duyệt được khi đang chờ anh duyệt.`, 409);

@@ -1,8 +1,8 @@
-// POST /api/luna/progress — Thư Ký Mỹ Linh đẩy % tiến độ thật của nhiệm vụ
+// POST /api/luna/progress — Mỹ Linh đẩy % tiến độ thật của nhiệm vụ
 // đang làm (Yêu cầu 43, bổ sung 19:52 17/11/2026).
 // Xác thực: header X-Luna-Secret phải khớp secret LUNA_API_SECRET.
 // Body: { task_id, progress, note? }.
-// Chỉ nhận khi nhiệm vụ ở trạng thái 'luna' (đang chờ Thư Ký Mỹ Linh làm).
+// Chỉ nhận khi nhiệm vụ ở trạng thái 'luna' (đang chờ Mỹ Linh làm).
 // progress là số nguyên 0–99 — 100% chỉ đặt khi giao kết quả qua
 // finish/delivery, không đặt tay qua đây. Chỉ cập nhật progress +
 // updated_at, KHÔNG đổi trạng thái. note (tối đa 500 ký tự) lưu vào
@@ -34,7 +34,7 @@ export async function onRequestPost(context) {
   const row = await context.env.DB.prepare('SELECT t.* FROM tasks t WHERE t.id = ?').bind(taskId).first();
   if (!row) return err('Không tìm thấy nhiệm vụ.', 404);
   if (row.status !== 'luna') {
-    return err(`Nhiệm vụ đang ở trạng thái “${row.status}” — chỉ đẩy tiến độ khi đang chờ Thư Ký Mỹ Linh làm.`, 409);
+    return err(`Nhiệm vụ đang ở trạng thái “${row.status}” — chỉ đẩy tiến độ khi đang chờ Mỹ Linh làm.`, 409);
   }
   let payload = {};
   try {

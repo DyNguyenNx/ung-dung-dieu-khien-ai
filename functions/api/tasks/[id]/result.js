@@ -29,7 +29,7 @@ export async function onRequestGet(context) {
     }
   }
   if (row.feature !== 'designweb' && row.feature !== 'web' && row.feature !== 'page' && row.feature !== 'anh' && row.feature !== 'chat') {
-    return err('Nhiệm vụ này không qua cầu nối Thư Ký Mỹ Linh.', 400);
+    return err('Nhiệm vụ này không qua cầu nối Mỹ Linh.', 400);
   }
   const versions = parseVersionsFull(row);
   const url = new URL(context.request.url);
@@ -81,7 +81,7 @@ export async function onRequestGet(context) {
   // ---------- Design Web: file HTML (Yêu cầu 28, giữ nguyên) ----------
   if (row.feature === 'designweb') {
     if (!row.result_html && !versions.length) {
-      return err('Nhiệm vụ này chưa có file thiết kế — Thư Ký Mỹ Linh chưa trả file.', 404);
+      return err('Nhiệm vụ này chưa có file thiết kế — Mỹ Linh chưa trả file.', 404);
     }
     let html = row.result_html;
     let versionId = versions.length ? versions[versions.length - 1].v : 'v1';
@@ -104,7 +104,7 @@ export async function onRequestGet(context) {
 
   // ---------- Chăm sóc web/page: kết quả text JSON (Yêu cầu 30) ----------
   if (!row.result_text && !versions.length) {
-    return err('Nhiệm vụ này chưa có kết quả — Thư Ký Mỹ Linh chưa trả kết quả.', 404);
+    return err('Nhiệm vụ này chưa có kết quả — Mỹ Linh chưa trả kết quả.', 404);
   }
   let entry = versions.length ? versions[versions.length - 1] : null;
   if (want) {

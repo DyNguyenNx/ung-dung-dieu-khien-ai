@@ -1,4 +1,4 @@
--- Migration 002 — Cầu nối Thư Ký Mỹ Linh cho Chăm sóc web + Chăm sóc page (Yêu cầu 30, 16/11/2026).
+-- Migration 002 — Cầu nối Mỹ Linh cho Chăm sóc web + Chăm sóc page (Yêu cầu 30, 16/11/2026).
 -- Chạy trên D1 live TRƯỚC khi deploy code mới (code mới INSERT/đọc cột result_text).
 --   wrangler d1 execute app-dieu-khien-ai-db --remote --file=migrations/002-luna-bridge-web-page.sql
 --   (hoặc dán vào mục SQL của D1 trên dashboard Cloudflare)

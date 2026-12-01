@@ -1,4 +1,4 @@
-// GET /api/luna/pending — Hộp thư brief cho Thư Ký Mỹ Linh (Yêu cầu 28 + 30).
+// GET /api/luna/pending — Hộp thư brief cho Mỹ Linh (Yêu cầu 28 + 30).
 // ĐÂY LÀ ĐƯỜNG DỮ LIỆU CHÍNH: Luna poll endpoint này định kỳ (như poll clip
 // 15 phút) để lấy việc — KHÔNG phụ thuộc vào tin nhắn Telegram, vì bot không
 // nhận được tin nhắn do bot khác gửi (Bots FAQ, core.telegram.org/bots/faq).

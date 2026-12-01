@@ -1,4 +1,4 @@
-// POST /api/luna/muse-work — Thư Ký Mỹ Linh đẩy việc làm bên Muse vào app (Yêu cầu 43).
+// POST /api/luna/muse-work — Mỹ Linh đẩy việc làm bên Muse vào app (Yêu cầu 43).
 // Xác thực: header X-Luna-Secret phải khớp secret LUNA_API_SECRET.
 // Hai hành động, khóa chống trùng work_key (vd 'bluemax-2026-11-18-dap-ga-xe-i'):
 //   start:  tạo nhiệm vụ thật (status 'luna', chủ = admin đầu tiên) để bảng
@@ -96,7 +96,7 @@ async function handleStart(env, body) {
   const now = nowIso();
   const payload = {
     lines: buildLines(project, kind, title, words, keyword),
-    ai: 'Thư Ký Mỹ Linh',
+    ai: 'Mỹ Linh',
     meta: note,
     muse: { work_key: workKey, project, kind, source: 'muse', started_at: now },
   };
@@ -152,7 +152,7 @@ async function handleFinish(env, body) {
   const row = await env.DB.prepare('SELECT t.* FROM tasks t WHERE t.id = ?').bind(mw.task_id).first();
   if (!row) return err('Không tìm thấy nhiệm vụ.', 404);
   if (row.status !== 'luna' && row.status !== 'review') {
-    return err(`Nhiệm vụ đang ở trạng thái “${row.status}” — chỉ nhận kết quả khi đang chờ Thư Ký Mỹ Linh hoặc chờ duyệt.`, 409);
+    return err(`Nhiệm vụ đang ở trạng thái “${row.status}” — chỉ nhận kết quả khi đang chờ Mỹ Linh hoặc chờ duyệt.`, 409);
   }
   const now = nowIso();
   const versions = parseVersionsFull(row);

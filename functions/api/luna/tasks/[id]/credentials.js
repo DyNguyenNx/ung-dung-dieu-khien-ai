@@ -1,4 +1,4 @@
-// GET /api/luna/tasks/:id/credentials — Thư Ký Mỹ Linh lấy tài khoản admin
+// GET /api/luna/tasks/:id/credentials — Mỹ Linh lấy tài khoản admin
 // của website để đăng bài hộ nhân viên (Yêu cầu 38, 17/11/2026).
 // Xác thực: header X-Luna-Secret (như /api/luna/delivery).
 // Tra nhiệm vụ → chủ nhiệm vụ → payload.lines "Website: ..." → dòng websites

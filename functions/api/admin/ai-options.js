@@ -40,7 +40,7 @@ export async function onRequestPost(context) {
   if (name.length > 100) return err('Tên AI tối đa 100 ký tự.', 400);
   const kind = String(body.kind || 'auto').trim();
   if (kind !== 'auto' && kind !== 'luna') {
-    return err('Loại AI chỉ được là AI tự động hoặc Thư Ký Mỹ Linh — Muse nhân viên tự hiện theo kết nối, không thêm tay.', 400);
+    return err('Loại AI chỉ được là AI tự động hoặc Mỹ Linh — Muse nhân viên tự hiện theo kết nối, không thêm tay.', 400);
   }
   let screens = String(body.screens || 'all').trim();
   if (screens !== 'all') {

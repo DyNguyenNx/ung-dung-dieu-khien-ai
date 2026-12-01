@@ -13,7 +13,7 @@ export async function onRequestPost(context) {
   ).bind(context.params.id).first();
   if (!row) return err('Không tìm thấy nhiệm vụ.', 404);
   if (row.feature !== 'designweb' && row.feature !== 'web' && row.feature !== 'page') {
-    return err('Nhiệm vụ này không qua cầu nối Thư Ký Mỹ Linh.', 400);
+    return err('Nhiệm vụ này không qua cầu nối Mỹ Linh.', 400);
   }
   // Yêu cầu 38 (bổ sung): Chăm sóc page CHỈ Admin — chặn cả chủ nhiệm vụ là nhân viên.
   const pg = forbidStaffPage(user, row.feature);
@@ -22,7 +22,7 @@ export async function onRequestPost(context) {
     return err('Không có quyền gửi lại brief cho nhiệm vụ này.', 403);
   }
   if (row.status !== 'luna') {
-    return err(`Nhiệm vụ đang ở trạng thái “${row.status}” — chỉ gửi lại brief khi đang chờ Thư Ký Mỹ Linh.`, 409);
+    return err(`Nhiệm vụ đang ở trạng thái “${row.status}” — chỉ gửi lại brief khi đang chờ Mỹ Linh.`, 409);
   }
   const ct = context.request.headers.get('Content-Type') || '';
   let clientPhotos = [];
@@ -72,5 +72,5 @@ export async function onRequestPost(context) {
   await context.env.DB.prepare('UPDATE tasks SET payload = ?, updated_at = ? WHERE id = ?')
     .bind(JSON.stringify(payload), nowIso(), context.params.id).run();
   if (!sent.notified) return err('Không gửi được brief sang Telegram: ' + (sent.error || 'lỗi không rõ.'), 502);
-  return json({ ok: true, task_id: row.id, notified: true, photosSent: sent.photosSent, message: 'Đã gửi lại brief cho Thư Ký Mỹ Linh.' });
+  return json({ ok: true, task_id: row.id, notified: true, photosSent: sent.photosSent, message: 'Đã gửi lại brief cho Mỹ Linh.' });
 }

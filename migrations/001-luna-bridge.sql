@@ -1,4 +1,4 @@
--- Migration 001 — Cầu nối Thư Ký Mỹ Linh cho Design Web (Yêu cầu 28, 15/11/2026).
+-- Migration 001 — Cầu nối Mỹ Linh cho Design Web (Yêu cầu 28, 15/11/2026).
 -- Chạy trên D1 live TRƯỚC khi deploy code mới (code mới INSERT/đọc 2 cột mới
 -- và dùng 2 trạng thái mới 'luna' / 'review').
 --   wrangler d1 execute app-dieu-khien-ai-db --remote --file=migrations/001-luna-bridge.sql

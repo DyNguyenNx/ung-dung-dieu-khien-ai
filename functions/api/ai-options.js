@@ -17,7 +17,7 @@ const FALLBACK_OPTIONS = [
   { id: 'seed-leonardo', name: 'Leonardo', kind: 'auto', screens: 'anh' },
   { id: 'seed-lightvisual', name: 'LightVisual', kind: 'auto', screens: 'anh' },
   { id: 'seed-grok', name: 'Grok', kind: 'auto', screens: 'anh' },
-  { id: 'seed-my-linh', name: 'Thư Ký Mỹ Linh', kind: 'luna', screens: 'all' },
+  { id: 'seed-my-linh', name: 'Mỹ Linh', kind: 'luna', screens: 'all' },
 ];
 
 export async function onRequestGet(context) {

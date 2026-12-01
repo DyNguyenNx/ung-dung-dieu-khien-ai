@@ -52,10 +52,10 @@ export async function onRequestPatch(context) {
     if (!TASK_STATUSES.includes(body.status)) return err('Trạng thái không hợp lệ.', 400);
     // Yêu cầu 28 + 30: nhiệm vụ qua cầu nối Luna (designweb/web/page) đang chờ
     // Luna / chờ duyệt thì chỉ Admin mới đổi trạng thái (duyệt qua
-    // POST /api/tasks/:id/approve). Nhân viên không tự chuyển "Chờ Thư Ký
-    // Mỹ Linh" / "Chờ anh duyệt" thành Hoàn thành.
+    // POST /api/tasks/:id/approve). Nhân viên không tự chuyển "Chờ Mỹ Linh"
+    // / "Chờ anh duyệt" thành Hoàn thành.
     if (['designweb', 'web', 'page'].includes(row.feature) && (row.status === 'luna' || row.status === 'review') && (!user || user.role !== 'admin')) {
-      return err(`Nhiệm vụ${FEATURES[row.feature] ? ' ' + FEATURES[row.feature] : ''} đang chờ Thư Ký Mỹ Linh / chờ anh duyệt — chỉ Admin mới đổi trạng thái.`, 403);
+      return err(`Nhiệm vụ${FEATURES[row.feature] ? ' ' + FEATURES[row.feature] : ''} đang chờ Mỹ Linh / chờ anh duyệt — chỉ Admin mới đổi trạng thái.`, 403);
     }
     sets.push('status = ?');
     args.push(body.status);
