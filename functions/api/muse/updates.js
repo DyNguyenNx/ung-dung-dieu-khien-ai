@@ -6,12 +6,16 @@
 // có created_at (tin nhắn: updated_at khi Luna trả lời) sau lần hỏi trước.
 // - new_tasks: nhiệm vụ xây kênh (kenh/truyen/anh) — không tính tin nhắn,
   // không tính nhiệm vụ cũ web/page/designweb (đã ẩn khỏi app từ 01/12).
-// - new_messages: tin hộp thư feature='chat' mà Luna đã trả lời
+// - new_messages: tin hộp thư CŨ feature='chat' mà Luna đã trả lời
 //   (status='review', updated_at sau lần hỏi trước) — tin nhân viên tự gửi
 //   cho Luna không tính là việc mới của Muse.
+// - new_chat (01/12): tin trong KHUNG CHAT mới (phòng chung + tin riêng
+//   của đúng Muse đó + phòng Sếp Dy nếu được mời), tạo sau lần hỏi trước,
+//   TRỪ tin của chính Muse đó gửi (không tự báo tin mình).
 // Mã sai / chưa kết nối / đã thu hồi → 401.
 import { json, err } from '../../_lib/auth.js';
 import { findLinkByCode } from '../../_lib/muse-links.js';
+import { chatMessageRow } from '../../_lib/chat-rooms.js';
 
 export async function onRequestGet(context) {
   const url = new URL(context.request.url);
@@ -32,6 +36,20 @@ export async function onRequestGet(context) {
      WHERE assignee_name = ? AND feature = 'chat' AND status = 'review' AND updated_at > ?
      ORDER BY updated_at ASC LIMIT 50`,
   ).bind(name, baselineIso).all();
+  // Tin trong khung chat mới: phòng chung + tin riêng của đúng Muse này +
+  // phòng Sếp Dy nếu được mời; chỉ tin của người khác gửi (không tính tin
+  // chính Muse này gửi). Phòng nào cũng lấy được vì baseline là mili-giây.
+  const invited = await context.env.DB.prepare(
+    'SELECT 1 FROM room_members WHERE room = ? AND member_name = ?',
+  ).bind('sep-dy', name).first();
+  const chatRooms = ['chung', 'rieng:' + name];
+  if (invited) chatRooms.push('sep-dy');
+  const placeholders = chatRooms.map(() => '?').join(',');
+  const { results: newChat } = await context.env.DB.prepare(
+    `SELECT * FROM chat_messages
+     WHERE room IN (${placeholders}) AND created_at > ? AND sender_name != ?
+     ORDER BY created_at ASC LIMIT 50`,
+  ).bind(...chatRooms, baselineMs, name).all();
   const now = Date.now();
   await context.env.DB.prepare('UPDATE muse_links SET last_seen_at = ? WHERE id = ?')
     .bind(now, row.id).run();
@@ -40,12 +58,14 @@ export async function onRequestGet(context) {
     detail_url: `/api/tasks/${t.id}`,
   }));
   const messages = newMessages || [];
+  const chat = (newChat || []).map(chatMessageRow);
   return json({
     ok: true,
     staff_name: name,
-    has_new: tasks.length > 0 || messages.length > 0,
+    has_new: tasks.length > 0 || messages.length > 0 || chat.length > 0,
     new_tasks: tasks,
     new_messages: messages,
+    new_chat: chat,
     last_seen_at: new Date(now).toISOString(),
     // Đường báo tiến độ (01/12): Muse tự báo khi nhận việc / đang làm / xong
     // — app tự cập nhật trạng thái, không cần ai bấm tay. Lấy brief đầy đủ
@@ -66,6 +86,25 @@ export async function onRequestGet(context) {
         'Video dài: báo theo từng cảnh (nhiệm vụ con) — nhiệm vụ cha tự lăn theo các cảnh, không cần báo riêng cho cha.',
         'Đang làm thì báo lại progress 0-100 khi có tiến triển.',
         'Xong thì báo status completed kèm result_url hoặc note — nhiệm vụ hiện "Hoàn thành" luôn, không qua bước chờ duyệt.',
+      ],
+    },
+    // Đường chat (01/12): Muse gửi tin vào khung chat — phòng chung để hỏi
+    // chung, tin riêng 'rieng:<tên của bạn>' để nói riêng với Mỹ Linh.
+    // Tin mới trong khung chat hiện trong new_chat ở trên (không nằm trong
+    // new_messages — đó là hộp thư cũ).
+    chat: {
+      method: 'POST',
+      url: '/api/muse/chat',
+      body: {
+        code: 'mã kết nối của bạn',
+        room: "chung | rieng:<tên của bạn> | sep-dy (khi được mời)",
+        body: 'nội dung tin nhắn',
+      },
+      rooms_you_can_send_to: chatRooms,
+      rules: [
+        'Hỏi chung trong phòng chung; hỏi riêng Mỹ Linh thì gửi vào tin riêng của bạn.',
+        'Gửi tin không làm trôi trạng thái tin mới — chỉ lần hỏi /api/muse/updates mới cập nhật last_seen_at.',
+        'Đính kèm file: tải file lên trước qua POST /api/chat/upload (form multipart: file + room + sender_name là tên của bạn) rồi gửi kèm attachment trả về trong body.',
       ],
     },
   });

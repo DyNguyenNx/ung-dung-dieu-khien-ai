@@ -22,3 +22,15 @@ database_id = "d466ce9d-73cf-4aee-863a-1a3dd8a4f55e"
 binding = "DB"
 database_name = "app-dieu-khien-ai-preview"
 database_id = "5c95aacf-c7c9-4b13-af15-139a50df3d60"
+
+# Kho file khung chat (R2, 01/12/2026): file tải lên từ máy tính trong khung
+# chat lưu vào bucket này. Production dùng chat-files, preview dùng bucket
+# riêng chat-files-preview để file test không lẫn vào kho thật. Tạo bucket
+# trên Dashboard (R2 → Create bucket) TRƯỚC khi deploy có binding này,
+# nếu không deployment sẽ lỗi vì bucket chưa tồn tại.
+[[r2_buckets]]
+binding = "CHAT_FILES"
+bucket_name = "chat-files"
+[[env.preview.r2_buckets]]
+binding = "CHAT_FILES"
+bucket_name = "chat-files-preview"

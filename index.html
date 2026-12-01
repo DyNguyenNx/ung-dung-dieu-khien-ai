@@ -405,7 +405,7 @@
       }
       .step.done .s-dot{ background:var(--accent); border-color:var(--accent); color:#fff; }
       .step.now .s-dot{ border-color:var(--accent); color:var(--navy); background:var(--accent-soft); box-shadow:0 0 0 5px rgba(106,72,215,.14); }
-      .step .s-name{ font-size:13.5px; font-weight:700; color:var(--ink); line-height:1.35; }
+      .step .s-name{ font-size:13.5px; font-weight:700; color:var(--ink); line-height:1.35; white-space:nowrap; }
       .step .s-by{ font-size:12px; color:var(--muted); margin-top:2px; line-height:1.4; }
       .step.todo .s-name{ color:var(--muted); }
 
@@ -2175,6 +2175,123 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .inbox-send-error{ margin:8px 0 0; font-size:12px; color:#B03340; font-weight:600; }
 .inbox-send-error[hidden]{ display:none; }
 
+/* ---------- Khung chat trong Hộp thư (01/12/2026) ----------
+   Bố cục Zalo/Telegram: danh sách trái 312px + khung chat co giãn + thanh
+   Lưu trữ dọc phải 324px. Nội dung app tối đa 1200px nên thanh Lưu trữ chỉ
+   nằm cạnh khung chat từ 1460px trở lên (ở 1440px khung chat còn ~516px);
+   dưới 1460px thanh là ngăn kéo phủ từ mép phải, khung chat giữ nguyên bề
+   rộng, không tràn, không bóp mất nội dung. Mobile (≤760px): hiện danh sách
+   trước, bấm vào mới mở khung chat, có nút quay lại. */
+.chat-wrap{ display:flex; height:calc(100dvh - 160px); min-height:540px; background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; position:relative; }
+.chat-list{ width:312px; flex:0 0 312px; border-right:1px solid var(--line); display:flex; flex-direction:column; overflow:hidden; background:var(--card); }
+.chat-list-head{ padding:16px 16px 10px; border-bottom:1px solid var(--line); }
+.chat-list-head h2{ margin:0; font-size:20px; }
+.chat-list-head .hint{ margin:4px 0 0; }
+.chat-convs{ flex:1; overflow-y:auto; }
+.conv-sec{ padding:12px 16px 6px; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.conv{ display:flex; gap:10px; align-items:center; width:100%; padding:11px 14px; background:none; border:0; border-bottom:1px solid var(--line); cursor:pointer; text-align:left; }
+.conv:hover{ background:var(--teal-soft); }
+.conv.active{ background:var(--teal-soft); }
+.conv .cbody{ flex:1; min-width:0; }
+.conv .cname{ display:block; font-size:14px; font-weight:600; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.conv .prev{ display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12.5px; color:var(--muted); margin-top:2px; }
+.conv .cside{ flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; gap:4px; }
+.conv .ctime{ font-size:11px; color:var(--muted); }
+.conv .cbadge{ min-width:20px; height:20px; padding:0 6px; border-radius:999px; background:#E11D48; color:#fff; font-size:11px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; }
+.chat-thread{ flex:1; min-width:0; display:flex; flex-direction:column; position:relative; background:var(--bg); }
+.chat-thread-head{ display:flex; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid var(--line); background:var(--card); }
+.chat-back{ display:none; width:36px; height:36px; border:0; background:none; font-size:24px; line-height:1; color:var(--ink); cursor:pointer; }
+.chat-thread-title{ flex:1; min-width:0; }
+.chat-thread-title #chatThreadName{ font-size:16px; font-weight:600; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.chat-thread-sub{ font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.chat-archive-btn{ flex:0 0 auto; height:36px; padding:0 14px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:13px; font-weight:600; cursor:pointer; }
+.chat-invite{ padding:12px 16px; border-bottom:1px solid var(--line); background:#FFFBEB; }
+.chat-invite .invite-head{ font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:8px; }
+.chat-invite .invite-row{ display:flex; gap:8px; }
+.chat-invite .invite-row input{ flex:1; min-width:0; height:40px; padding:0 12px; border:1px solid var(--line); border-radius:12px; font-size:14px; }
+.chat-invite .invite-list{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.chat-invite .invite-chip{ display:inline-flex; align-items:center; gap:6px; padding:6px 8px 6px 12px; border-radius:999px; background:var(--teal-soft); color:var(--ink); font-size:13px; font-weight:600; }
+.chat-invite .invite-chip button{ border:0; background:none; font-size:16px; line-height:1; cursor:pointer; color:var(--muted); }
+.chat-invite .hint{ margin:8px 0 0; }
+.chat-thread-empty{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; color:var(--muted); }
+.chat-thread-empty h3{ color:var(--ink); margin:12px 0 4px; }
+.chat-msgs{ flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; }
+.msg{ display:flex; gap:8px; max-width:78%; margin-bottom:10px; align-items:flex-start; }
+.msg.mine{ align-self:flex-end; flex-direction:row-reverse; }
+.msg.grouped{ margin-bottom:4px; }
+.msg .bubble-wrap{ min-width:0; }
+.msg .mname{ font-size:12px; font-weight:600; color:var(--teal); margin:0 0 3px 2px; }
+.msg .bubble{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:10px 12px; font-size:14.5px; line-height:1.55; color:var(--ink); overflow-wrap:anywhere; }
+.msg.mine .bubble{ background:var(--teal-soft); border-color:transparent; }
+.msg .mtime{ font-size:11px; color:var(--muted); margin:3px 2px 0; }
+.msg.mine .mtime{ text-align:right; }
+.msg.flash .bubble{ outline:3px solid var(--teal); outline-offset:2px; }
+.chat-avatar{ width:32px; height:32px; border-radius:50%; object-fit:cover; flex:0 0 32px; display:block; }
+.chat-avatar.conv-av{ width:40px; height:40px; flex-basis:40px; }
+.chat-avatar.thread-av{ width:40px; height:40px; flex-basis:40px; }
+.chat-avatar.mention-av{ width:22px; height:22px; flex-basis:22px; }
+.chat-avatar-fb{ background:var(--teal); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; }
+.chat-avatar-spacer{ width:32px; flex:0 0 32px; }
+.mention{ color:var(--teal); font-weight:700; }
+.chat-img{ display:block; }
+.chat-img img{ display:block; max-width:320px; width:100%; border-radius:12px; }
+.chat-video{ display:block; max-width:320px; width:100%; border-radius:12px; }
+.chat-file-name{ display:block; font-size:12.5px; color:var(--muted); margin-top:6px; overflow-wrap:anywhere; }
+.chat-link{ display:flex; gap:8px; align-items:center; color:var(--teal); text-decoration:none; font-weight:600; }
+.chat-file{ display:flex; gap:8px; align-items:center; }
+.chat-file-ic{ font-size:20px; }
+.chat-file-open{ color:var(--teal); font-weight:600; font-size:13px; white-space:nowrap; }
+.chat-drop{ position:absolute; inset:0; z-index:20; background:rgba(15,181,163,.12); border:2px dashed var(--teal); border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700; color:var(--teal); pointer-events:none; }
+.chat-staged{ display:flex; flex-wrap:wrap; gap:8px; padding:10px 16px 0; }
+.chat-staged[hidden]{ display:none; }
+.staged-item{ display:inline-flex; align-items:center; gap:8px; padding:6px 8px; border:1px solid var(--line); border-radius:12px; background:var(--card); font-size:12.5px; max-width:100%; }
+.staged-thumb{ width:36px; height:36px; object-fit:cover; border-radius:8px; }
+.staged-name{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:220px; }
+.staged-x{ border:0; background:none; font-size:18px; line-height:1; cursor:pointer; color:var(--muted); }
+.staged-clear{ border:0; background:none; color:var(--teal); font-weight:600; font-size:13px; cursor:pointer; }
+.chat-composer{ display:flex; gap:8px; align-items:center; padding:12px 16px; border-top:1px solid var(--line); background:var(--card); position:relative; }
+.chat-composer input[type="text"]{ flex:1; min-width:0; height:44px; padding:0 14px; border:1px solid var(--line); border-radius:999px; font-size:14.5px; background:var(--bg); }
+.chat-pin{ flex:0 0 44px; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--bg); color:var(--ink); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+.chat-mention{ position:absolute; left:16px; right:16px; bottom:64px; z-index:30; background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:0 12px 32px rgba(15,23,42,.16); overflow:hidden; max-height:220px; overflow-y:auto; }
+.chat-mention[hidden]{ display:none; }
+.mention-item{ display:flex; align-items:center; gap:10px; width:100%; padding:10px 12px; background:none; border:0; border-bottom:1px solid var(--line); cursor:pointer; font-size:14px; color:var(--ink); text-align:left; }
+.mention-item:last-child{ border-bottom:0; }
+.mention-item:hover{ background:var(--teal-soft); }
+.chat-archive{ width:324px; flex:0 0 324px; border-left:1px solid var(--line); display:flex; flex-direction:column; background:var(--card); overflow:hidden; }
+.chat-archive[hidden]{ display:none; }
+.chat-archive-head{ display:flex; align-items:center; gap:8px; padding:14px 16px 10px; }
+.chat-archive-head h3{ margin:0; font-size:16px; flex:1; }
+.chat-archive-head span{ font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.chat-archive-close{ border:0; background:none; font-size:20px; line-height:1; cursor:pointer; color:var(--muted); }
+.chat-archive-tabs{ display:flex; gap:6px; padding:0 16px 10px; border-bottom:1px solid var(--line); }
+.chat-archive-tabs button{ flex:1; height:34px; border-radius:999px; border:1px solid var(--line); background:var(--bg); font-size:12.5px; font-weight:600; color:var(--ink); cursor:pointer; padding:0 6px; }
+.chat-archive-tabs button.active{ background:var(--teal-soft); border-color:var(--teal); color:var(--teal); }
+.chat-archive-body{ flex:1; overflow-y:auto; padding:10px 12px; }
+.arch-item{ display:flex; gap:10px; align-items:center; width:100%; padding:8px; background:none; border:0; border-bottom:1px solid var(--line); cursor:pointer; text-align:left; }
+.arch-item:hover{ background:var(--teal-soft); }
+.arch-thumb{ width:52px; height:52px; object-fit:cover; border-radius:10px; flex:0 0 52px; }
+.arch-ic{ width:52px; height:52px; flex:0 0 52px; border-radius:10px; background:var(--teal-soft); color:var(--teal); display:inline-flex; align-items:center; justify-content:center; font-size:22px; }
+.arch-meta{ min-width:0; flex:1; }
+.arch-name{ display:block; font-size:13.5px; font-weight:600; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.arch-sub{ display:block; font-size:12px; color:var(--muted); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+@media (max-width:1459px){
+  /* Thanh Lưu trữ thành ngăn kéo phủ từ mép phải — khung chat giữ nguyên bề rộng. */
+  .chat-wrap.archive-open .chat-archive{ position:absolute; top:0; right:0; bottom:0; z-index:40; width:min(330px, 88vw); flex-basis:auto; box-shadow:-16px 0 40px rgba(15,23,42,.18); }
+}
+@media (max-width:1080px){
+  .chat-wrap{ height:calc(100dvh - 190px); }
+}
+@media (max-width:760px){
+  .chat-wrap{ height:calc(100dvh - 200px); min-height:480px; }
+  .chat-list{ width:100%; flex-basis:100%; border-right:0; }
+  .chat-thread{ display:none; }
+  .chat-wrap.show-thread .chat-list{ display:none; }
+  .chat-wrap.show-thread .chat-thread{ display:flex; }
+  .chat-back{ display:block; }
+  .msg{ max-width:88%; }
+  .chat-img img, .chat-video{ max-width:100%; }
+}
+
 /* ---------- Thẻ dự án / skill / kho: kính, viền trái màu ---------- */
 .pj-card, .skill-card{
   background:var(--glass); border:1px solid var(--glass-line);
@@ -2558,7 +2675,7 @@ input[type="radio"]{ accent-color:var(--teal); }
         </button>
         <button class="rail-btn" type="button" data-go="admin-room" aria-label="Phòng riêng của Admin">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span class="tip">Phòng riêng</span>
+          <span class="tip">Phòng riêng của Admin</span>
         </button>
         <button class="rail-btn" type="button" data-go="autojob" aria-label="Cài đặt">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
@@ -3791,25 +3908,60 @@ input[type="radio"]{ accent-color:var(--teal); }
                endpoint tin nhắn riêng; 'review' = Mỹ Linh đã trả kết quả (chưa đọc),
                'luna' = đã gửi brief, đang chờ Mỹ Linh làm. -->
           <section class="screen" data-screen="inbox" aria-label="Hộp thư">
-            <div class="card">
-              <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Hộp thư — Mỹ Linh</h2>
-              <p class="hint">Tin Mỹ Linh gửi cho Muse nhân viên và kết quả Mỹ Linh trả về — bấm vào thẻ để xem chi tiết nhiệm vụ.</p>
-              <div id="inboxLoading" hidden><div class="sk" style="height:96px; margin-bottom:12px;"></div><div class="sk" style="height:96px;"></div></div>
-              <div class="msg-list" id="inboxList"></div>
-              <div class="empty" id="inboxEmpty" hidden>
-                <div class="empty-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
-                <h3>Chưa có tin nhắn nào.</h3>
-                <p>Mỹ Linh sẽ gửi prompt vào đây.</p>
+            <!-- KHUNG CHAT (01/12/2026): danh sách cuộc trò chuyện + khung chat
+                 kiểu Zalo + thanh Lưu trữ dọc bên phải. -->
+            <div class="chat-wrap" id="chatWrap">
+              <!-- Cột trái: danh sách cuộc trò chuyện -->
+              <aside class="chat-list" id="chatListPanel" aria-label="Danh sách cuộc trò chuyện">
+                <div class="chat-list-head">
+                  <h2>Hộp thư</h2>
+                  <p class="hint">Phòng chat chung · tin riêng · phòng Sếp Dy.</p>
+                </div>
+                <div class="chat-convs" id="chatConvs"></div>
+              </aside>
+              <!-- Khung chat -->
+              <div class="chat-thread" id="chatThreadPanel">
+                <div class="chat-thread-head" id="chatThreadHead" style="display:none;">
+                  <button class="chat-back" id="chatBack" type="button" aria-label="Quay lại danh sách">‹</button>
+                  <span id="chatThreadAvatarWrap"></span>
+                  <div class="chat-thread-title">
+                    <div id="chatThreadName">Phòng chat chung</div>
+                    <div class="chat-thread-sub" id="chatThreadSub"></div>
+                  </div>
+                  <button class="chat-archive-btn" id="chatArchiveBtn" type="button" style="display:none;">Lưu trữ</button>
+                </div>
+                <div class="chat-invite" id="chatInvite" hidden></div>
+                <div class="chat-thread-empty" id="chatThreadEmpty">
+                  <div class="empty-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+                  <h3>Chọn một cuộc trò chuyện để bắt đầu.</h3>
+                  <p>Phòng chat chung là nơi Mỹ Linh, Diễm Quỳnh và anh Dy nói chuyện cùng nhau.</p>
+                </div>
+                <div class="chat-msgs" id="chatMsgs"></div>
+                <div class="chat-drop" id="chatDrop" hidden><span>Thả file vào đây để gửi</span></div>
+                <div class="chat-staged" id="chatStaged" hidden></div>
+                <div class="chat-composer">
+                  <input type="file" id="chatFileInput" multiple hidden>
+                  <button class="chat-pin" id="chatPin" type="button" aria-label="Đính kèm file từ máy tính"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+                  <input id="chatInput" type="text" placeholder="Nhắn tin… (gõ @ để tag tên)" maxlength="5000" autocomplete="off">
+                  <button class="inbox-send" type="button" id="chatSend" aria-label="Gửi tin nhắn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
+                  <div class="chat-mention" id="chatMention" hidden></div>
+                </div>
+                <p class="inbox-send-error" id="chatSendError" hidden></p>
               </div>
-              <p class="hint" id="inboxError" hidden></p>
-            </div>
-            <!-- Ô nhập tin nhắn (Word Màn 6): cuối màn, cố định; ô cao 44px, nút gửi clay tròn 44px. -->
-            <div class="inbox-composer">
-              <div class="inbox-composer-row">
-                <input id="inboxInput" type="text" placeholder="Nhắn cho Mỹ Linh…" maxlength="5000" autocomplete="off" />
-                <button class="inbox-send" type="button" id="inboxSend" aria-label="Gửi tin nhắn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
-              </div>
-              <p class="inbox-send-error" id="inboxSendError" hidden></p>
+              <!-- Thanh Lưu trữ dọc bên phải -->
+              <aside class="chat-archive" id="chatArchive" hidden aria-label="Kho lưu trữ">
+                <div class="chat-archive-head">
+                  <h3>Lưu trữ</h3>
+                  <span id="chatArchiveRoom"></span>
+                  <button class="chat-archive-close" id="chatArchiveClose" type="button" aria-label="Đóng kho lưu trữ">×</button>
+                </div>
+                <div class="chat-archive-tabs" id="chatArchiveTabs">
+                  <button type="button" data-tab="images" class="active">Ảnh &amp; video</button>
+                  <button type="button" data-tab="files">File</button>
+                  <button type="button" data-tab="links">Link</button>
+                </div>
+                <div class="chat-archive-body" id="chatArchiveBody"></div>
+              </aside>
             </div>
           </section>
 
@@ -6078,9 +6230,14 @@ input[type="radio"]{ accent-color:var(--teal); }
                 '<div class="d-nums"><div><b>' + d.total + '</b><span>Tổng nhiệm vụ</span></div><div><b>' + runN + '</b><span>Đang chạy</span></div><div><b>' + revN + '</b><span>Chờ duyệt</span></div></div>';
             }
             if (SCREENS.inbox) {
+              /* [khung-chat 01/12] Số Hộp thư lấy từ khung chat mới
+                 (window.chatDock do poll 10s của Hộp thư duy trì) — hộp thư
+                 cũ bằng nhiệm vụ feature 'chat' đã bỏ, không đếm từ tasks
+                 nữa. Chưa poll lần nào thì hiện 0 thay vì số cũ sai. */
+              var cd = window.chatDock || { unread: 0, roomsNew: 0, rooms: 0 };
               SCREENS.inbox.stats = '<div class="d-label">HỘP THƯ</div>' +
-                '<div class="d-big">' + unreadN + ' tin chưa đọc — ' + lunaN + ' đang chờ Mỹ Linh</div>' +
-                '<div class="d-nums"><div><b>' + unreadN + '</b><span>Chưa đọc</span></div><div><b>' + lunaN + '</b><span>Đang chờ Mỹ Linh</span></div><div><b>' + myDoneN + '</b><span>Đã trả kết quả</span></div></div>';
+                '<div class="d-big">' + cd.unread + ' tin chưa đọc — ' + cd.roomsNew + ' phòng có tin mới</div>' +
+                '<div class="d-nums"><div><b>' + cd.unread + '</b><span>Chưa đọc</span></div><div><b>' + cd.roomsNew + '</b><span>Phòng có tin mới</span></div><div><b>' + (cd.rooms || 0) + '</b><span>Phòng chat</span></div></div>';
             }
             var rows = document.querySelectorAll('[data-screen="dashboard"] .prog-row');
             FEATURE_KEYS.forEach(function (key, i) {
@@ -9496,174 +9653,751 @@ input[type="radio"]{ accent-color:var(--teal); }
         });
       }
 
-      /* ---------- Màn 6: Hộp thư (nhiệm vụ qua cầu nối Luna) ---------- */
-      var inboxLoaded = false;
-      var inboxLoading = false;
-      /* ---------- Màn 6: Hộp thư (nhiệm vụ qua cầu nối Luna + tin nhắn chat) ---------- */
-      var inboxLoaded = false;
-      var inboxLoading = false;
-      function isChatTask(t) {
-        return t && t.feature === "chat" && t.payload && t.payload.kind === "chat";
-      }
-      function inboxSenderName() {
+      /* ---------- Màn 6: Hộp thư — KHUNG CHAT (01/12/2026) ----------
+         Thay hẳn thẻ tin cũ bằng khung chat kiểu Zalo/Telegram (phác thảo Word
+         "Khung chat trong Hộp thư" đã duyệt + gallery v2):
+         - 3 loại phòng: 'chung' (phòng chat chung) / 'rieng:<tên>' (tin riêng
+           Mỹ Linh với từng người — chỉ 2 người trong cuộc + anh Dy xem được)
+           / 'sep-dy' (phòng riêng của Sếp Dy — chỉ người được anh mời vào).
+         - Bong bóng kiểu chat: tin mình phải/nền teal nhạt, tin người khác
+           trái/nền trắng, avatar + tên + giờ; tin liên tiếp cùng người gộp
+           1 nhóm (tên + avatar chỉ hiện 1 lần, giờ dưới tin cuối).
+         - Gõ @ mở bảng gợi ý tag thành viên (KHÔNG có nút @ — anh chốt
+           15:15); @Tên trong bong bóng tô đậm xanh.
+         - Đính kèm: nút ghim mở hộp chọn file của máy (nhiều file), kéo-thả
+           file vào khung chat, dán bằng Ctrl+V; file hiện vùng chờ trước khi
+           gửi; file đã gửi tự gom vào Kho lưu trữ (R2).
+         - Kho lưu trữ dọc bên phải kiểu Zalo: tab Ảnh & video / File / Link;
+           bấm 1 mục nhảy tới đúng tin gốc. Từ 1460px trở lên thanh nằm cạnh
+           khung chat; dưới đó là ngăn kéo phủ từ mép phải (nội dung app tối
+           đa 1200px nên 1180px của gallery không đủ chỗ — khung chat sẽ bị
+           bóp còn ~336px ở 1280px).
+         - Poll 10s khi đang mở Hộp thư (gộp luôn điểm treo "hộp thư không tự
+           cập nhật trong phiên" từ 30/11); dock Hộp thư đếm tin chưa đọc thật.
+         - Lịch sử mở đầu phòng chung = 3 tin thật đã gửi qua Hộp thư cũ
+           (thông báo 13:27 + Diễm Quỳnh hỏi 14:43 + Mỹ Linh trả lời 14:48),
+           seed từ migration 013. */
+      var chatRoomsCache = [];
+      var chatCurrentRoom = "";
+      var chatMsgsCache = [];
+      var chatLastTs = 0;
+      var chatMembersCache = [];
+      var chatLinkedCache = [];
+      var chatMembersLoaded = false;
+      var chatPollTimer = null;
+      var chatStagedFiles = [];
+      var chatSending = false;
+      var chatArchiveTab = "images";
+      var chatArchiveOpen = false;
+      var CHAT_POLL_MS = 10000;
+
+      function chatMe() {
         var n = "";
         try { n = window.localStorage.getItem("luna_display_name") || ""; } catch (e) {}
         if (!n && window.AppState && window.AppState.me) n = window.AppState.me.name || "";
         return n || "Khách vào bằng link";
       }
-      function inboxSnippet(t) {
-        var p = t.payload || {};
-        if (t.status === "waiting") {
-          return "Đã giao cho Muse của " + (t.assignee_name || "") + " — đang chờ Muse nhận việc.";
-        }
-        if (t.status === "review") {
-          var rt = (t.result_text || (p && p.result_text) || "").toString();
-          if (rt) return rt.length > 140 ? rt.slice(0, 140) + "…" : rt;
-          return "Mỹ Linh đã trả kết quả — chờ anh duyệt.";
-        }
-        return "Đã gửi brief — Mỹ Linh đang làm…";
+      function chatIsAdmin() {
+        if (window.AppState && window.AppState.me && window.AppState.me.role === "admin") return true;
+        try {
+          if (window.mcIsAdminName) return !!window.mcIsAdminName(chatMe());
+        } catch (e) {}
+        return false;
       }
-      function renderInbox() {
-        var list = $("inboxList"), empty = $("inboxEmpty");
-        if (!list) return;
-        /* [ket-noi-muse 30/11] Badge "Mới" chỉ trên thẻ chưa đọc CỦA NGƯỜI
-           ĐANG DÙNG (assignee_name khớp tên hiển thị) — không đếm chung. */
-        var me = inboxSenderName();
-        function inboxIsMine(t) { return !!me && (t.assignee_name || "") === me; }
-        function inboxIsUnread(t) {
-          if (isChatTask(t)) {
-            var pp = t.payload || {};
-            var rp = t.status === "review" && (t.result_text || "");
-            return !!rp && !pp.read;
-          }
-          /* Việc giao Muse đang chờ nhận: chưa đọc cho tới khi người nhận mở thẻ. */
-          if (t.status === "waiting") return !((t.payload || {}).read);
-          return t.status === "review";
+      function chatReadMap() {
+        try { return JSON.parse(window.localStorage.getItem("luna_chat_read") || "{}") || {}; } catch (e) { return {}; }
+      }
+      function chatSaveReadMap(m) {
+        try { window.localStorage.setItem("luna_chat_read", JSON.stringify(m)); } catch (e) {}
+      }
+      function chatMarkRoomRead(room, uptoMs) {
+        var m = chatReadMap();
+        var cur = m[room] || 0;
+        if (uptoMs > cur) { m[room] = uptoMs; chatSaveReadMap(m); }
+      }
+      function chatFmtTime(ms) {
+        var d = new Date(ms || 0);
+        if (isNaN(d.getTime())) return "";
+        var now = new Date();
+        var hh = String(d.getHours()).padStart(2, "0"), mm = String(d.getMinutes()).padStart(2, "0");
+        var sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+        if (sameDay) return hh + ":" + mm;
+        return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + " " + hh + ":" + mm;
+      }
+      function chatRoomLabel(room) {
+        if (room === "chung") return "Phòng chat chung";
+        if (room === "sep-dy") return "Phòng riêng của Sếp Dy";
+        if (room.indexOf("rieng:") === 0) return "Mỹ Linh · " + room.slice(6);
+        return room;
+      }
+      function chatRoomPeer(room) {
+        return room.indexOf("rieng:") === 0 ? room.slice(6) : "";
+      }
+      function chatAvatarFor(kind, name) {
+        if (kind === "luna") return "/assets/luna-avatar.webp";
+        if (kind === "admin") return "/assets/avatar-anh-dy.jpg";
+        for (var i = 0; i < chatMembersCache.length; i++) {
+          if (chatMembersCache[i].name === name && chatMembersCache[i].avatar_url) return chatMembersCache[i].avatar_url;
         }
-        /* [refocus 01/12 — B4] Việc giao Muse (waiting) cũng vào Hộp thư, nhưng
-           CHỈ của đúng người nhận — nếu không, nhân viên sẽ thấy việc của nhau. */
-        var items = tasksCache.filter(function (t) { return !t.parent_task_id && (t.status === "luna" || t.status === "review" || (t.status === "waiting" && inboxIsMine(t))); });
-        list.innerHTML = "";
-        if (!items.length) { if (empty) empty.hidden = false; return; }
+        return "";
+      }
+      function chatAvatarHtml(kind, name, cls) {
+        var url = chatAvatarFor(kind, name);
+        var initial = (name || "?").trim().charAt(0).toUpperCase();
+        if (url) return '<img class="chat-avatar ' + (cls || "") + '" src="' + esc(url) + '" alt="' + esc(name || "") + '" data-fb="' + esc(initial) + '">';
+        return '<span class="chat-avatar chat-avatar-fb ' + (cls || "") + '">' + esc(initial) + "</span>";
+      }
+      /* Ảnh đại diện lỗi (file chưa có / link hỏng) thì đổi thành chữ cái đầu
+         — bắt ở cấp document vì avatar được vẽ bằng innerHTML. */
+      document.addEventListener("error", function (e) {
+        var t = e.target;
+        if (t && t.classList && t.classList.contains("chat-avatar") && t.tagName === "IMG") {
+          var fb = document.createElement("span");
+          fb.className = t.className + " chat-avatar-fb";
+          fb.textContent = t.getAttribute("data-fb") || "?";
+          if (t.parentNode) t.parentNode.replaceChild(fb, t);
+        }
+      }, true);
+      function chatPreviewText(m) {
+        if (!m) return "Chưa có tin nhắn nào.";
+        var a = m.attachment;
+        var who = (m.sender_name || "") + ": ";
+        if (a) {
+          var label = a.kind === "image" ? "[Ảnh]" : a.kind === "video" ? "[Video]" : a.kind === "link" ? "[Link]" : "[File]";
+          return who + label + " " + (a.name || "");
+        }
+        return who + (m.body || "");
+      }
+      function chatMentionNames() {
+        var names = ["Mỹ Linh", "Dy"];
+        for (var i = 0; i < chatMembersCache.length; i++) {
+          if (names.indexOf(chatMembersCache[i].name) < 0) names.push(chatMembersCache[i].name);
+        }
+        for (var j = 0; j < chatLinkedCache.length; j++) {
+          if (names.indexOf(chatLinkedCache[j]) < 0) names.push(chatLinkedCache[j]);
+        }
+        return names;
+      }
+      function chatRenderMentions(text) {
+        var out = esc(text || "");
+        var names = chatMentionNames().slice().sort(function (a, b) { return b.length - a.length; });
+        names.forEach(function (n) {
+          var needle = "@" + esc(n);
+          out = out.split(needle).join('<span class="mention">' + needle + "</span>");
+        });
+        return out;
+      }
+
+      /* ---------- Danh sách cuộc trò chuyện ---------- */
+      function chatLoadMembers() {
+        var a = api();
+        if (!a) return Promise.resolve();
+        return Promise.all([
+          a("/api/chat/members").then(function (r) { chatMembersCache = r.members || []; }).catch(function () {}),
+          a("/api/muse/linked").then(function (r) { chatLinkedCache = r.linked || []; }).catch(function () {}),
+        ]).then(function () { chatMembersLoaded = true; });
+      }
+      function chatLoadRecent() {
+        var a = api();
+        if (!a) return Promise.resolve([]);
+        var me = encodeURIComponent(chatMe());
+        var readMap = chatReadMap();
+        var readParam = Object.keys(readMap).map(function (r) { return encodeURIComponent(r) + ":" + readMap[r]; }).join(",");
+        var url = "/api/chat?recent=1&me=" + me + (readParam ? "&read=" + encodeURIComponent(readParam) : "");
+        return a(url).then(function (res) {
+          chatRoomsCache = (res.rooms || []).filter(function (r) { return r.visible !== false; });
+          chatRenderConvs();
+          chatUpdateDock();
+          return chatRoomsCache;
+        }).catch(function () { return chatRoomsCache; });
+      }
+      function chatRenderConvs() {
+        var box = $("chatConvs");
+        if (!box) return;
+        var me = chatMe();
+        var isAdmin = chatIsAdmin();
+        var chung = chatRoomsCache.filter(function (r) { return r.room === "chung"; });
+        var sep = chatRoomsCache.filter(function (r) { return r.room === "sep-dy"; });
+        var rieng = chatRoomsCache.filter(function (r) { return r.room.indexOf("rieng:") === 0; });
+        /* Tin riêng: nhân viên chỉ thấy phòng của mình; anh Dy + Mỹ Linh thấy
+           tất cả. Hàng "nhắn riêng mới" chỉ hiện cho anh Dy (Mỹ Linh nhắn
+           riêng qua cầu nối của mình). */
+        var html = "";
+        function convHtml(r, opts) {
+          opts = opts || {};
+          var label = opts.label || chatRoomLabel(r.room);
+          var peer = chatRoomPeer(r.room);
+          var avKind = r.room === "chung" ? "luna" : r.room === "sep-dy" ? "admin" : "muse";
+          var avName = r.room === "chung" ? "Mỹ Linh" : r.room === "sep-dy" ? "Dy" : peer;
+          var avHtml = r.room === "chung"
+            ? '<img class="chat-avatar conv-av" src="/assets/app-logo.png" alt="Phòng chat chung">'
+            : chatAvatarHtml(avKind, avName, "conv-av");
+          var last = r.last;
+          var preview = opts.preview || chatPreviewText(last);
+          var time = last ? chatFmtTime(last.created_at) : "";
+          var unread = r.unread || 0;
+          var active = chatCurrentRoom === r.room ? " active" : "";
+          return '<button type="button" class="conv' + active + '" data-room="' + esc(r.room) + '">' +
+            avHtml +
+            '<span class="cbody"><span class="cname">' + esc(label) + "</span>" +
+            '<span class="prev">' + esc(preview) + "</span></span>" +
+            '<span class="cside"><span class="ctime">' + esc(time) + "</span>" +
+            (unread > 0 ? '<span class="cbadge">' + (unread > 99 ? "99+" : unread) + "</span>" : "") +
+            "</span></button>";
+        }
+        if (chung.length) html += '<div class="conv-sec">Phòng chung</div>' + chung.map(function (r) { return convHtml(r); }).join("");
+        if (sep.length) {
+          html += '<div class="conv-sec">Phòng riêng của Sếp Dy</div>' + sep.map(function (r) {
+            return convHtml(r, { preview: r.last ? chatPreviewText(r.last) : "Chỉ người được anh mời mới vào được." });
+          }).join("");
+        }
+        if (rieng.length) html += '<div class="conv-sec">Tin nhắn riêng</div>' + rieng.map(function (r) { return convHtml(r); }).join("");
+        if (isAdmin) {
+          var existing = {};
+          rieng.forEach(function (r) { existing[chatRoomPeer(r.room)] = true; });
+          var fresh = chatLinkedCache.filter(function (n) { return !existing[n]; });
+          if (fresh.length) {
+            html += '<div class="conv-sec">Nhắn riêng mới</div>' + fresh.map(function (n) {
+              return '<button type="button" class="conv conv-new" data-room="rieng:' + esc(n) + '">' +
+                chatAvatarHtml("muse", n, "conv-av") +
+                '<span class="cbody"><span class="cname">Mỹ Linh · ' + esc(n) + '</span>' +
+                '<span class="prev">Nhắn riêng với ' + esc(n) + " — chỉ 2 người + anh xem được.</span></span></button>";
+            }).join("");
+          }
+        }
+        box.innerHTML = html || '<div class="empty" style="padding:18px;"><h3>Chưa có cuộc trò chuyện nào.</h3><p>Mở phòng chat chung để bắt đầu nhé.</p></div>';
+        var btns = box.querySelectorAll(".conv");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].addEventListener("click", function () { chatOpenRoom(this.getAttribute("data-room")); });
+        }
+      }
+      /* ---------- Mở phòng + tải tin ---------- */
+      function chatOpenRoom(room) {
+        if (!room) return;
+        chatCurrentRoom = room;
+        chatMsgsCache = [];
+        chatLastTs = 0;
+        chatArchiveOpen = false;
+        chatRenderConvs();
+        var wrap = $("chatWrap");
+        if (wrap) wrap.classList.add("show-thread");
+        var head = $("chatThreadHead");
+        if (head) head.style.display = "";
+        var empty = $("chatThreadEmpty");
         if (empty) empty.hidden = true;
-        var myUnread = items.filter(function (t) { return inboxIsMine(t) && inboxIsUnread(t); }).length;
-        var myWait = items.filter(function (t) { return inboxIsMine(t) && t.status === "luna"; }).length;
-        var myDone = items.filter(function (t) { return inboxIsMine(t) && t.status === "review"; }).length;
-        /* Dock Hộp thư đếm tin chưa đọc của đúng người này — cập nhật ngay khi
-           mở hộp thư / gửi tin / đánh dấu đã đọc, không chờ nhịp dashboard. */
+        var nameEl = $("chatThreadName"), subEl = $("chatThreadSub");
+        if (nameEl) nameEl.textContent = chatRoomLabel(room);
+        if (subEl) {
+          subEl.textContent = room === "chung" ? "Mỹ Linh · Diễm Quỳnh · anh Dy"
+            : room === "sep-dy" ? "Chỉ người được anh mời mới vào được"
+            : "Chỉ 2 người trong cuộc + anh Dy xem được";
+        }
+        var avWrap = $("chatThreadAvatarWrap");
+        if (avWrap) {
+          var kind = room === "chung" ? "luna" : room === "sep-dy" ? "admin" : "muse";
+          var nm = room === "chung" ? "Mỹ Linh" : room === "sep-dy" ? "Dy" : chatRoomPeer(room);
+          avWrap.innerHTML = room === "chung"
+            ? '<img class="chat-avatar thread-av" src="/assets/app-logo.png" alt="Phòng chat chung">'
+            : chatAvatarHtml(kind, nm, "thread-av");
+        }
+        chatRenderInvite();
+        chatLoadRoom(false);
+        chatUpdateArchiveBtn();
+      }
+      function chatLoadRoom(append) {
+        var a = api();
+        if (!a || !chatCurrentRoom) return Promise.resolve();
+        var url = "/api/chat?room=" + encodeURIComponent(chatCurrentRoom) + "&me=" + encodeURIComponent(chatMe()) + "&since=" + (append ? chatLastTs : 0) + "&limit=200";
+        return a(url).then(function (res) {
+          var msgs = res.messages || [];
+          if (append) {
+            msgs.forEach(function (m) { if (!chatMsgsCache.some(function (x) { return x.id === m.id; })) chatMsgsCache.push(m); });
+          } else {
+            chatMsgsCache = msgs;
+          }
+          chatMsgsCache.sort(function (x, y) { return x.created_at - y.created_at; });
+          if (chatMsgsCache.length) chatLastTs = chatMsgsCache[chatMsgsCache.length - 1].created_at;
+          chatRenderMsgs();
+          if (chatMsgsCache.length) chatMarkRoomRead(chatCurrentRoom, chatLastTs);
+          chatLoadRecent();
+        }).catch(function (e) {
+          var errEl = $("chatSendError");
+          if (errEl && !append) { errEl.hidden = false; errEl.textContent = "Không tải được tin nhắn: " + (e.message || "lỗi mạng"); }
+        });
+      }
+
+      /* ---------- Vẽ bong bóng ---------- */
+      function chatAttachHtml(a) {
+        if (!a) return "";
+        if (a.kind === "image") {
+          return '<a class="chat-img" href="' + esc(a.url) + '" target="_blank" rel="noopener"><img src="' + esc(a.url) + '" alt="' + esc(a.name || "Ảnh") + '" loading="lazy"></a>' +
+            '<span class="chat-file-name">' + esc(a.name || "Ảnh") + "</span>";
+        }
+        if (a.kind === "video") {
+          return '<video class="chat-video" src="' + esc(a.url) + '" controls preload="metadata"></video>' +
+            '<span class="chat-file-name">' + esc(a.name || "Video") + "</span>";
+        }
+        if (a.kind === "link") {
+          return '<a class="chat-link" href="' + esc(a.url) + '" target="_blank" rel="noopener"><span class="chat-link-ic">↗</span><span class="chat-file-name">' + esc(a.name || a.url) + "</span></a>";
+        }
+        return '<span class="chat-file"><span class="chat-file-ic">▣</span><span class="chat-file-name">' + esc(a.name || "File") + "</span>" +
+          '<a class="chat-file-open" href="' + esc(a.url) + '" target="_blank" rel="noopener">Mở / Tải xuống</a></span>';
+      }
+      function chatRenderMsgs() {
+        var box = $("chatMsgs");
+        if (!box) return;
+        var me = chatMe();
+        var empty = $("chatThreadEmpty");
+        if (!chatMsgsCache.length) {
+          box.innerHTML = "";
+          if (empty) empty.hidden = false;
+          return;
+        }
+        if (empty) empty.hidden = true;
+        var html = "";
+        for (var i = 0; i < chatMsgsCache.length; i++) {
+          var m = chatMsgsCache[i];
+          var prev = chatMsgsCache[i - 1];
+          var grouped = prev && prev.sender_name === m.sender_name && (m.created_at - prev.created_at) < 5 * 60 * 1000;
+          var mine = m.sender_name === me;
+          var next = chatMsgsCache[i + 1];
+          var lastInGroup = !next || next.sender_name !== m.sender_name || (next.created_at - m.created_at) >= 5 * 60 * 1000;
+          html += '<div class="msg' + (mine ? " mine" : "") + (grouped ? " grouped" : "") + '" data-msg-id="' + esc(m.id) + '">' +
+            (grouped ? '<span class="chat-avatar-spacer"></span>' : chatAvatarHtml(m.sender_kind, m.sender_name)) +
+            '<div class="bubble-wrap">' +
+            (grouped ? "" : '<div class="mname">' + esc(m.sender_name) + "</div>") +
+            '<div class="bubble">' +
+            (m.attachment ? chatAttachHtml(m.attachment) : "") +
+            (m.body ? '<div class="mtext">' + chatRenderMentions(m.body).replace(/\n/g, "<br>") + "</div>" : "") +
+            "</div>" +
+            (lastInGroup ? '<div class="mtime">' + esc(chatFmtTime(m.created_at)) + "</div>" : "") +
+            "</div></div>";
+        }
+        box.innerHTML = html;
+        box.scrollTop = box.scrollHeight;
+      }
+      function chatJumpToMessage(id) {
+        var box = $("chatMsgs");
+        if (!box) return;
+        var el = box.querySelector('[data-msg-id="' + id + '"]');
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.classList.add("flash");
+          setTimeout(function () { el.classList.remove("flash"); }, 2400);
+          return;
+        }
+        /* Tin chưa tải (ở xa đầu danh sách): tải lại toàn phòng rồi nhảy tới. */
+        chatLoadRoom(false).then(function () {
+          var el2 = box.querySelector('[data-msg-id="' + id + '"]');
+          if (el2) {
+            el2.scrollIntoView({ behavior: "smooth", block: "center" });
+            el2.classList.add("flash");
+            setTimeout(function () { el2.classList.remove("flash"); }, 2400);
+          }
+        });
+        chatCloseArchive();
+      }
+      /* ---------- Dock Hộp thư: số thật từ khung chat ---------- */
+      function chatUpdateDock() {
+        var unread = 0, roomsNew = 0;
+        chatRoomsCache.forEach(function (r) {
+          var u = r.unread || 0;
+          unread += u;
+          if (u > 0) roomsNew++;
+        });
+        window.chatDock = { unread: unread, roomsNew: roomsNew, rooms: chatRoomsCache.length };
         if (window.SCREENS && window.SCREENS.inbox) {
           window.SCREENS.inbox.stats = '<div class="d-label">HỘP THƯ</div>' +
-            '<div class="d-big">' + myUnread + ' tin chưa đọc — ' + myWait + ' đang chờ Mỹ Linh</div>' +
-            '<div class="d-nums"><div><b>' + myUnread + '</b><span>Chưa đọc</span></div><div><b>' + myWait + '</b><span>Đang chờ Mỹ Linh</span></div><div><b>' + myDone + '</b><span>Đã trả kết quả</span></div></div>';
+            '<div class="d-big">' + unread + ' tin chưa đọc — ' + roomsNew + ' phòng có tin mới</div>' +
+            '<div class="d-nums"><div><b>' + unread + '</b><span>Chưa đọc</span></div><div><b>' + roomsNew + '</b><span>Phòng có tin mới</span></div><div><b>' + chatRoomsCache.length + '</b><span>Phòng chat</span></div></div>';
           var ds = document.getElementById("dockStats");
           var inboxSec = document.querySelector('.screen[data-screen="inbox"]');
           if (ds && inboxSec && inboxSec.classList.contains("active")) ds.innerHTML = window.SCREENS.inbox.stats;
         }
-        items.forEach(function (t) {
-          var isChat = isChatTask(t);
-          var p = t.payload || {};
-          /* Trả lời của Luna cho tin nhắn: result_text (giao qua /api/luna/delivery). */
-          var reply = (isChat && t.status === "review" && (t.result_text || "")) ? String(t.result_text) : "";
-          var read = !!p.read;
-          var unread = !isChat ? inboxIsUnread(t) : !!reply && !read;
-          var mine = inboxIsMine(t);
-          var b = document.createElement("button");
-          b.type = "button";
-          b.className = "msg-card" + (unread ? "" : " read") + (isChat && !reply ? " mine" : "");
-          b.setAttribute("data-filter", taskTitle(t));
-          var chip = t.status === "waiting" ? "Đang chờ" : (unread ? "Chưa đọc" : (isChat && !reply ? "Đã gửi" : "Đã nhận"));
-          var chipCls = (t.status === "waiting" || unread) ? "wait" : "done";
-          var bodyHtml;
-          if (isChat) {
-            bodyHtml = '<span class="msg-name">' + esc(p.sender_name || t.assignee_name || "Khách vào bằng link") + '</span>' +
-              '<span class="msg-txt">' + esc(p.message || "") + '</span>' +
-              (reply ? '<span class="msg-reply"><span class="msg-name">Mỹ Linh</span><span class="msg-txt">' + esc(reply) + '</span></span>' : '');
-          } else {
-            var senderName = t.status === "waiting" ? "Muse của " + (t.assignee_name || "") : "Mỹ Linh";
-            bodyHtml = '<span class="msg-name">' + esc(senderName) + '</span>' +
-              '<span class="msg-txt">' + esc(inboxSnippet(t)) + " — “" + esc(taskTitle(t)) + "”</span>";
+        /* Badge trên nút Hộp thư ở sidebar/tabbar (nếu có). */
+        var badge = document.getElementById("chatDockBadge");
+        if (badge) {
+          badge.hidden = unread <= 0;
+          badge.textContent = unread > 99 ? "99+" : String(unread);
+        }
+      }
+
+      /* ---------- Ô nhập: gửi tin + @-tag + đính kèm ---------- */
+      function chatFmtBytes(n) {
+        if (!n && n !== 0) return "";
+        if (n < 1024) return n + " B";
+        if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+        return (n / (1024 * 1024)).toFixed(1) + " MB";
+      }
+      function chatStageFiles(files) {
+        var added = 0;
+        for (var i = 0; i < files.length; i++) {
+          var f = files[i];
+          if (!f || !f.name) continue;
+          if (f.size > 100 * 1024 * 1024) {
+            chatShowError("File " + f.name + " nặng quá 100 MB — hãy nén nhỏ lại.");
+            continue;
           }
-          b.innerHTML =
-            '<span class="msg-dot" aria-hidden="true"></span>' +
-            '<span>' + bodyHtml + '</span>' +
-            '<span class="msg-time">' + esc(fmtTime(t.updated_at || t.created_at)) + "</span>" +
-            '<span class="msg-chip">' + (unread && mine ? '<span class="new-badge"><span class="nb-dot"></span>Mới <b class="nb-count">' + myUnread + '</b></span>' : "") + '<span class="tag ' + chipCls + '">' + chip + "</span></span>";
-          b.addEventListener("click", function () {
-            /* Tin nhắn có trả lời chưa đọc: bấm để đánh dấu đã đọc (lưu vào
-               payload.read — tin vẫn ở trong hộp thư). Tin nhắn chưa có trả
-               lời thì không có gì để mở. */
-            if (isChat) {
-              if (reply && !read) markInboxRead(t);
-              return;
-            }
-            /* Việc giao Muse đang chờ: mở thẻ là đã đọc → hết badge "Mới". */
-            if (t.status === "waiting" && !read) markInboxRead(t);
-            if (window.openTaskDetail) window.openTaskDetail(t.id);
+          chatStagedFiles.push(f);
+          added++;
+        }
+        if (added) chatRenderStaged();
+      }
+      function chatRenderStaged() {
+        var box = $("chatStaged");
+        if (!box) return;
+        if (!chatStagedFiles.length) { box.hidden = true; box.innerHTML = ""; return; }
+        box.hidden = false;
+        var html = "";
+        chatStagedFiles.forEach(function (f, idx) {
+          var isImg = (f.type || "").indexOf("image/") === 0;
+          var thumb = "";
+          if (isImg) {
+            var u = "";
+            try { u = URL.createObjectURL(f); } catch (e) {}
+            if (u) thumb = '<img class="staged-thumb" src="' + esc(u) + '" alt="">';
+          }
+          html += '<span class="staged-item">' + thumb +
+            '<span class="staged-name">' + esc(f.name) + ' · ' + esc(chatFmtBytes(f.size)) + "</span>" +
+            '<button type="button" class="staged-x" data-idx="' + idx + '" aria-label="Bỏ file">×</button></span>';
+        });
+        html += '<button type="button" class="staged-clear" id="chatStagedClear">Bỏ hết</button>';
+        box.innerHTML = html;
+        var xs = box.querySelectorAll(".staged-x");
+        for (var i = 0; i < xs.length; i++) {
+          xs[i].addEventListener("click", function () {
+            chatStagedFiles.splice(parseInt(this.getAttribute("data-idx"), 10), 1);
+            chatRenderStaged();
           });
-          list.appendChild(b);
+        }
+        var cl = $("chatStagedClear");
+        if (cl) cl.addEventListener("click", function () { chatStagedFiles = []; chatRenderStaged(); });
+      }
+      function chatShowError(msg) {
+        var errEl = $("chatSendError");
+        if (errEl) { errEl.hidden = false; errEl.textContent = msg; }
+      }
+      function chatClearError() {
+        var errEl = $("chatSendError");
+        if (errEl) errEl.hidden = true;
+      }
+      function chatUploadFile(file, room) {
+        var fd = new FormData();
+        fd.append("file", file);
+        fd.append("room", room);
+        fd.append("sender_name", chatMe());
+        return fetch("/api/chat/upload", { method: "POST", body: fd }).then(function (res) {
+          return res.json().then(function (d) {
+            if (!res.ok) throw new Error((d && d.error) || ("Lỗi tải file (" + res.status + ")"));
+            return d.attachment;
+          });
         });
       }
-      /* Đánh dấu đã đọc một tin nhắn có trả lời của Luna (PATCH payload.read). */
-      function markInboxRead(t) {
-        var a = api();
-        if (!a) return;
-        var p = {};
-        var src = t.payload || {};
-        for (var k in src) { if (Object.prototype.hasOwnProperty.call(src, k)) p[k] = src[k]; }
-        p.read = true;
-        a("/api/tasks/" + encodeURIComponent(t.id), { method: "PATCH", body: { payload: p } }).then(function (res) {
-          var nt = res && res.task;
-          if (nt) {
-            for (var i = 0; i < tasksCache.length; i++) { if (tasksCache[i].id === nt.id) { tasksCache[i] = nt; break; } }
-          } else { t.payload = p; }
-          renderInbox();
-        }).catch(function () { /* Giữ nguyên trạng thái chưa đọc. */ });
-      }
-      /* ---------- Gửi tin nhắn trong Hộp thư (Word Màn 6) ---------- */
-      var inboxSending = false;
-      function sendInboxMessage() {
-        var input = $("inboxInput"), btn = $("inboxSend"), errEl = $("inboxSendError");
-        if (!input || inboxSending) return;
+      function chatSendMessage() {
+        var input = $("chatInput"), btn = $("chatSend");
+        if (!input || chatSending) return;
         var text = (input.value || "").trim();
-        if (!text) {
-          if (errEl) { errEl.hidden = false; errEl.textContent = "Nhập tin nhắn trước khi gửi."; }
+        if (!text && !chatStagedFiles.length) {
+          chatShowError("Nhập tin nhắn hoặc đính kèm file trước khi gửi.");
           input.focus();
           return;
         }
-        var a = api();
-        if (!a) {
-          if (errEl) { errEl.hidden = false; errEl.textContent = "Chưa gửi được — thử mở lại app."; }
+        if (!chatCurrentRoom) {
+          chatShowError("Chọn một cuộc trò chuyện trước đã.");
           return;
         }
-        if (errEl) errEl.hidden = true;
-        inboxSending = true;
+        var a = api();
+        if (!a) { chatShowError("Chưa gửi được — thử mở lại app."); return; }
+        chatClearError();
+        chatSending = true;
         if (btn) btn.disabled = true;
-        var sender = inboxSenderName();
-        /* Backend lấy tên người gửi từ body.assignee_name (khách link) rồi
-           ghi đè payload.sender_name = assigneeName — phải gửi kèm ở đây,
-           nếu không tên sẽ rơi về mặc định "Khách vào bằng link". */
-        a("/api/tasks", { method: "POST", body: { feature: "chat", assignee_name: sender, title: text.length > 100 ? text.slice(0, 100) + "…" : text, payload: { kind: "chat", message: text, sender_name: sender } } }).then(function (res) {
-          var nt = res && res.task;
-          if (nt) { tasksCache.unshift(nt); tasksLoaded = true; }
-          input.value = "";
-          renderInbox();
-          if (window.showToast) window.showToast("Đã gửi tin cho Mỹ Linh.");
-        }).catch(function (e) {
-          if (errEl) { errEl.hidden = false; errEl.textContent = "Không gửi được: " + (e.message || "lỗi mạng"); }
+        var room = chatCurrentRoom;
+        var files = chatStagedFiles.slice();
+        var me = chatMe();
+        /* Tải file lên trước (tuần tự cho chắc), rồi gửi tin chữ + mỗi file
+           1 tin riêng — đúng mô hình 1 attachment / 1 tin của server. */
+        var chain = Promise.resolve([]);
+        files.forEach(function (f) {
+          chain = chain.then(function (atts) {
+            return chatUploadFile(f, room).then(function (att) { atts.push(att); return atts; });
+          });
+        });
+        chain.then(function (atts) {
+          var posts = [];
+          if (text) posts.push(a("/api/chat", { method: "POST", body: { room: room, body: text, sender_name: me } }));
+          atts.forEach(function (att) {
+            posts.push(a("/api/chat", { method: "POST", body: { room: room, body: "", sender_name: me, attachment: att } }));
+          });
+          return Promise.all(posts);
         }).then(function () {
-          inboxSending = false;
+          input.value = "";
+          chatStagedFiles = [];
+          chatRenderStaged();
+          chatHideMention();
+          return chatLoadRoom(true);
+        }).then(function () {
+          if (window.showToast) window.showToast("Đã gửi tin.");
+        }).catch(function (e) {
+          chatShowError("Không gửi được: " + (e.message || "lỗi mạng"));
+        }).then(function () {
+          chatSending = false;
           if (btn) btn.disabled = false;
           input.focus();
         });
       }
-      function wireInboxComposer() {
-        var btn = $("inboxSend"), input = $("inboxInput");
-        if (btn) btn.addEventListener("click", sendInboxMessage);
-        if (input) input.addEventListener("keydown", function (e) {
-          if (e.key === "Enter") { e.preventDefault(); sendInboxMessage(); }
+      /* Gõ @ mở bảng gợi ý tag (KHÔNG có nút @ — anh chốt 15:15). */
+      function chatMentionQuery() {
+        var input = $("chatInput");
+        if (!input) return null;
+        var pos = input.selectionStart || 0;
+        var before = (input.value || "").slice(0, pos);
+        var at = before.lastIndexOf("@");
+        if (at < 0) return null;
+        var q = before.slice(at + 1);
+        if (/[\s\n]/.test(q)) return null;
+        return { at: at, q: q };
+      }
+      function chatShowMention() {
+        var box = $("chatMention");
+        var input = $("chatInput");
+        if (!box || !input) return;
+        var mq = chatMentionQuery();
+        if (!mq) { chatHideMention(); return; }
+        var names = chatMentionNames().filter(function (n) {
+          return n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").indexOf(mq.q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")) === 0;
+        });
+        if (!names.length) { chatHideMention(); return; }
+        box.innerHTML = names.map(function (n) {
+          return '<button type="button" class="mention-item" data-name="' + esc(n) + '">' + chatAvatarHtml(n === "Mỹ Linh" ? "luna" : n === "Dy" ? "admin" : "muse", n, "mention-av") + "<span>" + esc(n) + "</span></button>";
+        }).join("");
+        box.hidden = false;
+        var items = box.querySelectorAll(".mention-item");
+        for (var i = 0; i < items.length; i++) {
+          items[i].addEventListener("click", function () { chatInsertMention(this.getAttribute("data-name")); });
+        }
+      }
+      function chatHideMention() {
+        var box = $("chatMention");
+        if (box) box.hidden = true;
+      }
+      function chatInsertMention(name) {
+        var input = $("chatInput");
+        if (!input) return;
+        var mq = chatMentionQuery();
+        if (!mq) return;
+        var pos = input.selectionStart || 0;
+        var v = input.value || "";
+        input.value = v.slice(0, mq.at) + "@" + name + " " + v.slice(pos);
+        input.focus();
+        var np = mq.at + name.length + 2;
+        try { input.setSelectionRange(np, np); } catch (e) {}
+        chatHideMention();
+      }
+      function wireChatComposer() {
+        var btn = $("chatSend"), input = $("chatInput"), pin = $("chatPin"), fileInput = $("chatFileInput");
+        if (btn) btn.addEventListener("click", chatSendMessage);
+        if (input) {
+          input.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") { e.preventDefault(); chatSendMessage(); return; }
+            if (e.key === "Escape") { chatHideMention(); return; }
+            if (e.key === "Tab" || e.key === "ArrowDown" || e.key === "ArrowUp") {
+              var box = $("chatMention");
+              if (box && !box.hidden) {
+                var items = box.querySelectorAll(".mention-item");
+                if (items.length) { e.preventDefault(); chatInsertMention(items[0].getAttribute("data-name")); }
+              }
+            }
+          });
+          input.addEventListener("input", chatShowMention);
+          input.addEventListener("paste", function (e) {
+            var files = (e.clipboardData && e.clipboardData.files) || [];
+            if (files.length) { e.preventDefault(); chatStageFiles(files); }
+          });
+        }
+        if (pin && fileInput) {
+          pin.addEventListener("click", function () { fileInput.click(); });
+          fileInput.addEventListener("change", function () {
+            chatStageFiles(fileInput.files || []);
+            fileInput.value = "";
+          });
+        }
+        /* Kéo-thả file từ máy vào khung chat. */
+        var thread = $("chatThreadPanel");
+        var drop = $("chatDrop");
+        if (thread) {
+          ["dragenter", "dragover"].forEach(function (ev) {
+            thread.addEventListener(ev, function (e) {
+              e.preventDefault();
+              if (drop) drop.hidden = false;
+            });
+          });
+          ["dragleave", "drop"].forEach(function (ev) {
+            thread.addEventListener(ev, function (e) {
+              e.preventDefault();
+              if (ev === "drop" && e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+                chatStageFiles(e.dataTransfer.files);
+              }
+              if (drop) drop.hidden = true;
+            });
+          });
+        }
+      }
+
+      /* ---------- Kho lưu trữ dọc bên phải ---------- */
+      function chatUpdateArchiveBtn() {
+        var btn = $("chatArchiveBtn");
+        if (btn) btn.style.display = chatCurrentRoom ? "" : "none";
+      }
+      function chatOpenArchive() {
+        if (!chatCurrentRoom) return;
+        chatArchiveOpen = true;
+        var wrap = $("chatWrap"), arch = $("chatArchive");
+        if (wrap) wrap.classList.add("archive-open");
+        if (arch) arch.hidden = false;
+        var roomEl = $("chatArchiveRoom");
+        if (roomEl) roomEl.textContent = chatRoomLabel(chatCurrentRoom);
+        chatLoadArchive();
+      }
+      function chatCloseArchive() {
+        chatArchiveOpen = false;
+        var wrap = $("chatWrap"), arch = $("chatArchive");
+        if (wrap) wrap.classList.remove("archive-open");
+        if (arch) arch.hidden = true;
+      }
+      function chatLoadArchive() {
+        var a = api();
+        if (!a || !chatCurrentRoom) return;
+        var body = $("chatArchiveBody");
+        if (body) body.innerHTML = '<p class="hint" style="padding:12px;">Đang tải…</p>';
+        a("/api/chat/archive?room=" + encodeURIComponent(chatCurrentRoom)).then(function (res) {
+          var items = [];
+          if (chatArchiveTab === "images") items = (res.images || []).concat(res.videos || []);
+          else if (chatArchiveTab === "files") items = res.files || [];
+          else items = res.links || [];
+          var tabs = $("chatArchiveTabs");
+          if (tabs) {
+            var btns = tabs.querySelectorAll("button");
+            for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("active", btns[i].getAttribute("data-tab") === chatArchiveTab);
+          }
+          if (!items.length) {
+            if (body) body.innerHTML = '<p class="hint" style="padding:12px;">Chưa có gì trong mục này.</p>';
+            return;
+          }
+          if (body) {
+            body.innerHTML = items.map(function (it) {
+              var thumb = it.kind === "image"
+                ? '<img class="arch-thumb" src="' + esc(it.url) + '" alt="" loading="lazy">'
+                : '<span class="arch-ic">' + (it.kind === "video" ? "▶" : it.kind === "link" ? "↗" : "▣") + "</span>";
+              return '<button type="button" class="arch-item" data-msg="' + esc(it.message_id) + '">' + thumb +
+                '<span class="arch-meta"><span class="arch-name">' + esc(it.name || "File") + '</span>' +
+                '<span class="arch-sub">' + esc(it.sender_name || "") + " · " + esc(chatFmtTime(it.created_at)) + "</span></span></button>";
+            }).join("");
+            var els = body.querySelectorAll(".arch-item");
+            for (var j = 0; j < els.length; j++) {
+              els[j].addEventListener("click", function () { chatJumpToMessage(this.getAttribute("data-msg")); });
+            }
+          }
+        }).catch(function () {
+          if (body) body.innerHTML = '<p class="hint" style="padding:12px;">Không tải được kho lưu trữ.</p>';
         });
       }
-      wireInboxComposer();
+      /* ---------- Phòng riêng của Sếp Dy: mời vào phòng ---------- */
+      function chatRenderInvite() {
+        var panel = $("chatInvite");
+        if (!panel) return;
+        if (chatCurrentRoom !== "sep-dy" || !chatIsAdmin()) { panel.hidden = true; panel.innerHTML = ""; return; }
+        panel.hidden = false;
+        panel.innerHTML = '<div class="invite-head">Mời vào phòng riêng của Sếp Dy</div>' +
+          '<div class="invite-row"><input id="chatInviteInput" type="text" placeholder="Tên người được mời, vd Diễm Quỳnh" autocomplete="off">' +
+          '<button type="button" class="pill-btn" id="chatInviteBtn">Mời vào phòng</button></div>' +
+          '<div class="invite-list" id="chatInviteList"><p class="hint">Đang tải danh sách…</p></div>' +
+          '<p class="hint">Chỉ người được mời mới vào được phòng này. Gõ @ + "vào phòng anh" trong phòng chung KHÔNG tính là lời mời — phải bấm "Mời vào phòng" ở đây.</p>';
+        var btn = $("chatInviteBtn"), input = $("chatInviteInput");
+        if (btn) btn.addEventListener("click", function () { chatDoInvite(); });
+        if (input) input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); chatDoInvite(); } });
+        chatLoadInvites();
+      }
+      function chatLoadInvites() {
+        var a = api();
+        var list = $("chatInviteList");
+        if (!a || !list) return;
+        a("/api/admin/room-members?room=sep-dy").then(function (res) {
+          var ms = res.members || [];
+          list.innerHTML = ms.length ? ms.map(function (m) {
+            return '<span class="invite-chip">' + esc(m.member_name) +
+              '<button type="button" data-member="' + esc(m.member_name) + '" aria-label="Thu hồi">×</button></span>';
+          }).join("") : '<p class="hint">Chưa mời ai.</p>';
+          var xs = list.querySelectorAll("button[data-member]");
+          for (var i = 0; i < xs.length; i++) {
+            xs[i].addEventListener("click", function () {
+              var name = this.getAttribute("data-member");
+              a("/api/admin/room-members?room=sep-dy&member=" + encodeURIComponent(name), { method: "DELETE" }).then(function () {
+                chatLoadInvites();
+                chatLoadRecent();
+              }).catch(function (e) { chatShowError("Không thu hồi được: " + (e.message || "lỗi mạng")); });
+            });
+          }
+        }).catch(function () {
+          list.innerHTML = '<p class="hint">Cần nhập mã PIN phòng riêng trước rồi quay lại đây để mời người vào phòng.</p>' +
+            '<button type="button" class="pill-btn" id="chatInvitePin">Mở Phòng riêng nhập PIN</button>';
+          var pb = $("chatInvitePin");
+          if (pb) pb.addEventListener("click", function () { if (window.go) window.go("admin-room"); });
+        });
+      }
+      function chatDoInvite() {
+        var a = api();
+        var input = $("chatInviteInput");
+        if (!a || !input) return;
+        var name = (input.value || "").trim();
+        if (!name) { input.focus(); return; }
+        a("/api/admin/room-members", { method: "POST", body: { room: "sep-dy", member_name: name } }).then(function () {
+          input.value = "";
+          chatLoadInvites();
+          chatLoadRecent();
+          if (window.showToast) window.showToast("Đã mời " + name + " vào phòng riêng của Sếp Dy.");
+        }).catch(function (e) { chatShowError("Không mời được: " + (e.message || "lỗi mạng")); });
+      }
+      /* ---------- Poll 10s khi đang mở Hộp thư ---------- */
+      function chatPoll() {
+        var sec = document.querySelector('.screen[data-screen="inbox"]');
+        if (!sec || !sec.classList.contains("active") || document.hidden) return;
+        chatLoadRecent().then(function () {
+          if (chatCurrentRoom) chatLoadRoom(true);
+        });
+      }
+      function chatStartPoll() {
+        if (chatPollTimer) return;
+        chatPollTimer = setInterval(chatPoll, CHAT_POLL_MS);
+      }
+      function chatStopPoll() {
+        if (chatPollTimer) { clearInterval(chatPollTimer); chatPollTimer = null; }
+      }
+      function chatInit() {
+        var back = $("chatBack");
+        if (back) back.addEventListener("click", function () {
+          var wrap = $("chatWrap");
+          if (wrap) wrap.classList.remove("show-thread");
+        });
+        var archBtn = $("chatArchiveBtn");
+        if (archBtn) archBtn.addEventListener("click", function () {
+          if (chatArchiveOpen) chatCloseArchive(); else chatOpenArchive();
+        });
+        var archClose = $("chatArchiveClose");
+        if (archClose) archClose.addEventListener("click", chatCloseArchive);
+        var tabs = $("chatArchiveTabs");
+        if (tabs) {
+          var btns = tabs.querySelectorAll("button");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].addEventListener("click", function () {
+              chatArchiveTab = this.getAttribute("data-tab");
+              chatLoadArchive();
+            });
+          }
+        }
+        wireChatComposer();
+        chatLoadMembers().then(function () { chatLoadRecent(); });
+      }
+      chatInit();
       /* M4: hiện tên file brief đã chọn (thay cho "No file chosen" của trình duyệt).
          LƯU Ý: helper fileName() nằm ở IIFE khác nên không gọi được ở đây —
          đọc thẳng inp.files[0].name. */
@@ -9676,43 +10410,22 @@ input[type="radio"]{ accent-color:var(--teal); }
           if (nm) nm.textContent = fn ? "Đã chọn: " + fn : "Chưa chọn file nào";
         });
       });
-      function loadInbox() {
-        if (inboxLoading) return;
-        var a = api();
-        var loading = $("inboxLoading"), err = $("inboxError");
-        if (!a) {
-          if (err) { err.hidden = false; err.textContent = "Chưa tải được — thử mở lại app."; }
-          return;
-        }
-        inboxLoading = true;
-        if (loading) loading.hidden = false;
-        if (err) err.hidden = true;
-        a("/api/tasks?limit=100").then(function (res) {
-          tasksCache = res.tasks || [];
-          tasksLoaded = true;
-          inboxLoaded = true;
-          renderInbox();
-          renderTasks();
-        }).catch(function (e) {
-          if (err) { err.hidden = false; err.textContent = "Không tải được hộp thư: " + (e.message || "lỗi mạng"); }
-        }).then(function () {
-          inboxLoading = false;
-          if (loading) loading.hidden = true;
+      /* Mở màn Hộp thư thì tải danh sách + bắt đầu poll 10s; rời màn thì dừng
+         poll (gộp điểm treo "hộp thư không tự cập nhật trong phiên" 30/11). */
+      watchScreen("inbox", function () {
+        chatLoadMembers().then(function () { return chatLoadRecent(); }).then(function () {
+          if (chatCurrentRoom) chatLoadRoom(true);
         });
-      }
-
-      /* ---------- Mở màn thì tải dữ liệu (theo dõi class .active) ---------- */
-      function watchScreen(key, onOpen) {
-        var sec = document.querySelector('.screen[data-screen="' + key + '"]');
+        chatStartPoll();
+      });
+      /* Dừng poll khi rời màn Hộp thư (theo dõi class .active). */
+      (function () {
+        var sec = document.querySelector('.screen[data-screen="inbox"]');
         if (!sec || !window.MutationObserver) return;
         new MutationObserver(function () {
-          if (sec.classList.contains("active")) onOpen();
+          if (!sec.classList.contains("active")) chatStopPoll();
         }).observe(sec, { attributes: true, attributeFilter: ["class"] });
-        if (sec.classList.contains("active")) onOpen();
-      }
-      watchScreen("tasks", function () { loadTasks(false); });
-      watchScreen("inbox", function () { if (!inboxLoaded) loadInbox(); else renderInbox(); });
-
+      })();
       /* ---------- "Dựng video" trên sidebar/tabbar: mở màn kênh rồi cuộn tới brief ---------- */
       document.addEventListener("click", function (e) {
         var b = e.target && e.target.closest ? e.target.closest("[data-scroll-brief]") : null;
