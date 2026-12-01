@@ -9695,6 +9695,15 @@ input[type="radio"]{ accent-color:var(--teal); }
         if (!n && window.AppState && window.AppState.me) n = window.AppState.me.name || "";
         return n || "Khách vào bằng link";
       }
+      /* Tên của anh có nhiều dạng (Dy, MrDy, Anh Dy, Nguyễn Dy...): bất kỳ tên
+         nào chứa 'dy' hoặc 'duy' (sau khi chuẩn hoá, bỏ dấu/cách) đều là anh
+         — anh chốt 01/12, không phụ thuộc hàm mcIsAdminName ở script khác. */
+      function chatIsAnhName(name) {
+        var n = String(name || "").toLowerCase().replace(/đ/g, "d")
+          .normalize("NFD").replace(/[̀-ͯ]/g, "")
+          .replace(/[^a-z0-9]/g, "");
+        return n.indexOf("dy") !== -1 || n.indexOf("duy") !== -1;
+      }
       function chatIsAdmin() {
         if (window.AppState && window.AppState.me && window.AppState.me.role === "admin") return true;
         try {
@@ -9992,7 +10001,7 @@ input[type="radio"]{ accent-color:var(--teal); }
           var m = chatMsgsCache[i];
           var prev = chatMsgsCache[i - 1];
           var grouped = prev && prev.sender_name === m.sender_name && (m.created_at - prev.created_at) < 5 * 60 * 1000;
-          var mine = m.sender_name === me || (window.mcIsAdminName && window.mcIsAdminName(me) && window.mcIsAdminName(m.sender_name));
+          var mine = m.sender_name === me || (chatIsAnhName(me) && chatIsAnhName(m.sender_name));
           var next = chatMsgsCache[i + 1];
           var lastInGroup = !next || next.sender_name !== m.sender_name || (next.created_at - m.created_at) >= 5 * 60 * 1000;
           html += '<div class="msg' + (mine ? " mine" : "") + (grouped ? " grouped" : "") + '" data-msg-id="' + esc(m.id) + '">' +
