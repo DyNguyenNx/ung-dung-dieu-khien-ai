@@ -46,8 +46,7 @@ export async function onRequestPost(context) {
     if (response) return response;
     if (url) {
       await context.env.DB.prepare(
-        'INSERT INTO app_settings (key, value, updated_at) VALUES (?, ?, ?) ' +
-        'ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at',
+        'INSERT OR REPLACE INTO app_settings (key, value, updated_at) VALUES (?, ?, ?)',
       ).bind('avatar:admin', url, now).run();
     } else {
       await context.env.DB.prepare('DELETE FROM app_settings WHERE key = ?').bind('avatar:admin').run();
@@ -62,8 +61,7 @@ export async function onRequestPost(context) {
     }
     if (url) {
       await context.env.DB.prepare(
-        'INSERT INTO app_settings (key, value, updated_at) VALUES (?, ?, ?) ' +
-        'ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at',
+        'INSERT OR REPLACE INTO app_settings (key, value, updated_at) VALUES (?, ?, ?)',
       ).bind('avatar:luna', url, now).run();
     } else {
       await context.env.DB.prepare('DELETE FROM app_settings WHERE key = ?').bind('avatar:luna').run();
