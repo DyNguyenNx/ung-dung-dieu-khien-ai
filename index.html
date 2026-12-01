@@ -8052,7 +8052,10 @@ input[type="radio"]{ accent-color:var(--teal); }
 
       /* Ảnh đại diện tự đổi (01/12, anh chốt 17:34): mỗi tài khoản đổi ảnh
          của chính mình trong màn Cài đặt. Admin (anh) lưu qua mã PIN phòng
-         riêng; nhân viên lưu qua mã kết nối đã lưu trong trình duyệt. */
+         riêng; nhân viên lưu qua mã kết nối đã lưu trong trình duyệt.
+         Kiểu Zalo (anh dặn 19:12, đã tra cách Zalo đổi avatar): bấm thẳng
+         vào ảnh đại diện để chọn ảnh mới, xem trước trong khung tròn rồi
+         bấm Lưu — không cần ô chọn file riêng. */
       var AV_MAX_BYTES = 5 * 1024 * 1024;
       var avPendingFile = null;
       function avWho() {
@@ -8083,12 +8086,15 @@ input[type="radio"]{ accent-color:var(--teal); }
         avPendingFile = null;
         body.innerHTML =
           '<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">' +
-            '<img id="av-current" src="" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid #D8F3EF;display:none;" />' +
-            '<div id="av-fallback" style="width:72px;height:72px;border-radius:50%;background:#0FB5A3;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600;">?</div>' +
+            '<div id="av-pick" title="Bấm để đổi ảnh" style="position:relative;width:72px;height:72px;flex:none;cursor:pointer;">' +
+              '<img id="av-current" src="" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid #D8F3EF;display:none;" />' +
+              '<div id="av-fallback" style="width:72px;height:72px;border-radius:50%;background:#0FB5A3;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600;">?</div>' +
+              '<span style="position:absolute;right:0;bottom:0;width:24px;height:24px;border-radius:50%;background:#0FB5A3;display:flex;align-items:center;justify-content:center;border:2px solid #fff;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>' +
+            '</div>' +
             '<div><div id="av-name" style="font-weight:600;"></div>' +
             '<div class="hint" id="av-status"></div></div>' +
           '</div>' +
-          '<div class="field"><label>Chọn ảnh mới</label><input id="av-file" type="file" accept="image/*" /></div>' +
+          '<input id="av-file" type="file" accept="image/*" style="display:none;" />' +
           '<div class="form-foot"><button class="btn-run" type="button" id="av-save">Lưu ảnh đại diện</button> ' +
           '<button class="btn-run" type="button" id="av-clear" style="background:#fff;color:#1E293B;border:1px solid #CBD5E1;">Gỡ về mặc định</button></div>';
         $("av-name").textContent = w.name;
@@ -8110,6 +8116,8 @@ input[type="radio"]{ accent-color:var(--teal); }
             try { avShowCurrent(URL.createObjectURL(f), w.name); } catch (e) {}
           }
         });
+        var pick = $("av-pick");
+        if (pick) pick.addEventListener("click", function () { var f = $("av-file"); if (f) f.click(); });
         var saveBtn = $("av-save");
         if (saveBtn) saveBtn.addEventListener("click", avSave);
         var clearBtn = $("av-clear");
