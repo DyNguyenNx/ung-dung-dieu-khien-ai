@@ -332,6 +332,7 @@
       .bar > i.amber{ background:var(--amber-fill); }
       .prog-row{
         display:grid; grid-template-columns:150px 1fr 46px; align-items:center; gap:14px;
+        min-height:44px;
         padding:11px 10px; border-radius:14px;
         border:0; background:transparent; width:100%; text-align:left;
         font-family:inherit;
@@ -4255,7 +4256,7 @@ input[type="radio"]{ accent-color:var(--teal); }
         var scr = document.querySelector('.screen[data-screen="' + key + '"]');
         if (!cfg || !scr) return;
         var isMuse = value.indexOf("Muse của ") === 0;
-        var museStaff = isMuse ? value.slice(10) : "";
+        var museStaff = isMuse ? value.slice(9) : "";
         var isLuna = value.indexOf("Mỹ Linh") !== -1;
         var direct = isLuna || isMuse;
         var display = isLuna ? "Thư Ký Mỹ Linh" : value;
@@ -7310,7 +7311,7 @@ input[type="radio"]{ accent-color:var(--teal); }
              nhận là nhân viên đó để Muse của họ hỏi app là thấy việc. */
           var aiSel = scr ? scr.querySelector("[data-ai-select]") : null;
           var aiVal = aiSel ? aiSel.value : "";
-          var museStaff = aiVal.indexOf("Muse của ") === 0 ? aiVal.slice(10) : "";
+          var museStaff = aiVal.indexOf("Muse của ") === 0 ? aiVal.slice(9) : "";
           var postBody = { feature: key, title: d.title, payload: d };
           if (museStaff) postBody.assignee_name = museStaff;
           var btn = form.querySelector(".btn-run");
@@ -7593,6 +7594,9 @@ input[type="radio"]{ accent-color:var(--teal); }
         var form = $("mcConnectForm"); if (form) form.hidden = true;
         var ok = $("mcSuccessBox"); if (ok) ok.hidden = false;
         var nm = $("mcSuccessName"); if (nm) nm.textContent = name;
+        /* Nối xong thì nạp lại bộ chọn AI ngay — khỏi cần tải lại trang
+           mới thấy lựa chọn "Muse của …" (M2, QA refocus 01/12). */
+        if (window.loadAiOptions) window.loadAiOptions();
       }
       function mcBackToName() {
         var connCard = $("museConnectCard"); if (connCard) connCard.hidden = true;
@@ -8561,7 +8565,7 @@ input[type="radio"]{ accent-color:var(--teal); }
              Muse đó làm, bất kể ô Người nhận đang ghi tên nào. */
           var kenhSel = document.querySelector('.screen[data-screen="kenh"] [data-ai-select]');
           var kenhAi = kenhSel ? kenhSel.value : "";
-          if (kenhAi.indexOf("Muse của ") === 0) assignee = kenhAi.slice(10);
+          if (kenhAi.indexOf("Muse của ") === 0) assignee = kenhAi.slice(9);
           var projectId = $("vb-project").value || "";
           if (!prompt) return fail("Thiếu prompt — nhập prompt hiện hành của video (mục 2).");
           if (!duration || duration < 1) return fail("Nhập thời lượng video (giây) — mục 5.");
@@ -8606,7 +8610,9 @@ input[type="radio"]{ accent-color:var(--teal); }
             if (btn) btn.disabled = false;
             return fail("Không gọi được API /api/tasks (backend chưa chạy) — nhiệm vụ chưa được tạo. Kiểm tra lại khi backend chạy.");
           }
+          var submitted = false;
           apiCall("/api/tasks", "POST", body).then(function (res) {
+            submitted = true;
             var task = res.task || {};
             var list = scr.querySelector('ul.tasks[data-tasks="kenh"]');
             if (list && window.AppRuntime && window.AppRuntime.renderTaskItem) {
@@ -8630,7 +8636,13 @@ input[type="radio"]{ accent-color:var(--teal); }
           }).catch(function (e) {
             toast("Không giao được việc: " + (e.message || "API chưa trả về."));
             if (err) { err.hidden = false; err.textContent = "Không giao được việc: " + (e.message || "API chưa trả về — backend có thể chưa chạy."); }
-          }).then(function () { updateAssignLock(); });
+          }).then(function () {
+            updateAssignLock();
+            /* Giao xong thì form reset trống — validator chạy lại sẽ hiện
+               "Còn thiếu: …" dù việc đã tạo xong (M1, QA refocus 01/12).
+               Nút vẫn khóa đúng (form trống), chỉ ẩn hộp lỗi. */
+            if (submitted && err) err.hidden = true;
+          });
           return true;
         }
       };
@@ -9545,7 +9557,6 @@ input[type="radio"]{ accent-color:var(--teal); }
       }
       watchScreen("tasks", function () { loadTasks(false); });
       watchScreen("inbox", function () { if (!inboxLoaded) loadInbox(); else renderInbox(); });
-      watchScreen("create", fillAiSelect);
 
       /* ---------- "Dựng video" trên sidebar/tabbar: mở màn kênh rồi cuộn tới brief ---------- */
       document.addEventListener("click", function (e) {
